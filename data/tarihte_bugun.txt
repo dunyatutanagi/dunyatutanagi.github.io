@@ -56,7 +56,7 @@
 04-22|1915|Ypres'te ilk büyük çaplı zehirli gaz saldırısı yapıldı.|İkinci Ypres Muharebesi
 04-25|1915|İtilaf kuvvetleri Gelibolu Yarımadası'na çıkarma yaptı.|Gelibolu Seferi
 04-26|1937|İspanya İç Savaşı'nda Guernica kasabası bombalandı.|Guernica bombardımanı
-04-29|1916|Kut'ül Amare'de kuşatılan İngiliz kuvvetleri Osmanlı ordusuna teslim oldu.|Kut'ül Amare Kuşatması
+04-29|1916|Kut'ül Amare'de kuşatılan İngiliz kuvvetleri Osmanlı ordusuna teslim oldu.|Kut'ül Amare Kuşatması|005-kut-ul-amare-kusatmasi-1915-1916
 04-30|1975|Saygon düştü; Vietnam Savaşı sona erdi.|Saygon'un düşüşü
 05-02|1945|Berlin Kızıl Ordu'ya teslim oldu.|Berlin Muharebesi
 05-04|1942|Mercan Denizi Muharebesi başladı; uçak gemileri ilk kez birbirini görmeden savaştı.|Mercan Denizi Muharebesi

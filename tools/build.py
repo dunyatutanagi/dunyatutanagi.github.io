@@ -32,6 +32,13 @@ SERIES = [
     ("Rakamlarla", "Bir savaşı sayılarla anlamak."),
 ]
 
+CATS = ["Muharebeler", "Silahlar ve teknoloji", "Taktik ve strateji", "Komutanlar", "Asker hayatı"]
+CAT_MAP = {"silahlar": "Silahlar ve teknoloji", "silahlar ve teknoloji": "Silahlar ve teknoloji", "teknoloji": "Silahlar ve teknoloji",
+           "muharebeler": "Muharebeler", "savaşlar": "Muharebeler", "muharebeler ve kuşatmalar": "Muharebeler",
+           "taktik": "Taktik ve strateji", "taktikler": "Taktik ve strateji", "taktik ve strateji": "Taktik ve strateji",
+           "komutanlar": "Komutanlar", "asker hayatı": "Asker hayatı"}
+SERIES_CAT = {"Nasıl çalışır?": "Silahlar ve teknoloji", "X mi, Y mi?": "Silahlar ve teknoloji", "Bir taktik, bir dakika": "Taktik ve strateji"}
+
 e = html.escape
 MARQ = "".join(f"<span>{e(s)}</span><i>✦</i>" for s, _ in SERIES)
 NOW = dt.datetime.now(TZ)
@@ -48,12 +55,21 @@ def wiki(term):
     return "https://tr.wikipedia.org/w/index.php?search=" + urllib.parse.quote(term)
 
 
+def normalize(d):
+    """Kategoriyi sabit listeye oturt; Türk tarihi ayrı bir işaret."""
+    raw = (d.get("category") or "").strip()
+    turk = d.get("turk_tarihi") or "türk" in raw.lower() or "osmanlı" in raw.lower()
+    cat = CAT_MAP.get(raw.lower()) or SERIES_CAT.get(d.get("series", "")) or "Muharebeler"
+    d["category"], d["turk"] = cat, bool(turk)
+    return d
+
+
 def load():
     items = []
     for p in sorted((DATA / "konular").glob("*.json")):
         d = json.loads(p.read_text(encoding="utf-8"))
         d.setdefault("id", p.stem)
-        items.append(d)
+        items.append(normalize(d))
     items.sort(key=lambda d: d.get("date", ""), reverse=True)
     return items
 
@@ -63,8 +79,12 @@ def load_today_events():
     for line in (DATA / "tarihte_bugun.txt").read_text(encoding="utf-8").splitlines():
         if not line.strip() or line.startswith("#"):
             continue
-        md, y, text, term = line.split("|")
-        ev.append({"md": md, "y": int(y), "yt": year_text(y), "t": text, "w": wiki(term)})
+        parts = line.split("|")
+        md, y, text, term = parts[:4]
+        x = {"md": md, "y": int(y), "yt": year_text(y), "t": text, "q": term, "w": wiki(term)}
+        if len(parts) > 4 and parts[4].strip():
+            x["k"] = parts[4].strip()
+        ev.append(x)
     ev.sort(key=lambda x: (x["md"], x["y"]))
     return ev
 
@@ -111,8 +131,8 @@ def page(title, body, desc="", depth=0, extra_head="", path=""):
 def follow_card(up=""):
     yt = f'<a class="btn ghost" href="{YOUTUBE}">YouTube</a>' if YOUTUBE else ""
     return f"""<section class="follow reveal"><img src="{up}logo.png" alt="">
-<div><b>Her hafta içi yeni bir konu</b><p>Kısa videolar için takip et, konu önerini mesajla yaz.</p>
-<a class="btn" href="{INSTAGRAM}">Instagram'da takip et</a>{yt}</div></section>"""
+<div><b>Her hafta içi yeni video</b><p>Tarih, bir dakikada.</p>
+<a class="btn" href="{INSTAGRAM}">Takip et</a>{yt}</div></section>"""
 
 
 def thumb(d, up=""):
@@ -126,25 +146,37 @@ def has_video(d):
     return bool(d.get("youtube_id") or d.get("video"))
 
 
-def card(d, up=""):
-    meta = " · ".join(x for x in [d.get("series", ""), year_text(d.get("year"))] if x)
+def event_date(d, events):
+    """Konu bir 'Tarihte bugün' olayına bağlıysa o günün tarihi (ör. '29 Nisan 1916')."""
+    for x in events:
+        if x.get("k") == d["id"]:
+            return f'{int(x["md"][3:])} {AYLAR[int(x["md"][:2]) - 1]} {x["yt"]}', x["md"]
+    return "", ""
+
+
+def card(d, up="", events=()):
+    when, _ = event_date(d, events)
+    meta = " · ".join(x for x in [d.get("category", ""), when or year_text(d.get("year"))] if x)
     q = (d.get("title", "") + " " + d.get("topic", "") + " " + d.get("summary", "") + " " + d.get("place", "")).lower()
-    badge = '<span class="badge">▶ Video</span>' if has_video(d) else ""
-    return f"""<a class="card reveal" href="{up}konu/{e(d['id'])}.html" data-cat="{e(d.get('category', ''))}" data-q="{e(q)}">
-<div class="thumb">{thumb(d, up)}{badge}</div><div class="cb"><span class="meta">{e(meta)}</span><h3>{e(d.get('title', ''))}</h3><p>{e(d.get('summary', ''))}</p></div></a>"""
+    badges = ('<span class="badge">▶ Video</span>' if has_video(d) else "") + ('<span class="badge tr">Türk tarihi</span>' if d.get("turk") else "")
+    return f"""<a class="card reveal" href="{up}konu/{e(d['id'])}.html" data-cat="{e(d.get('category', ''))}" data-turk="{1 if d.get('turk') else 0}" data-q="{e(q)}">
+<div class="thumb">{thumb(d, up)}<div class="badges">{badges}</div></div><div class="cb"><span class="meta">{e(meta)}</span><h3>{e(d.get('title', ''))}</h3><p>{e(d.get('summary', ''))}</p></div></a>"""
 
 
-def today_block(events, big=False):
-    """Bugünün olayları. Derleme anında İstanbul tarihine göre yazılır, tarayıcı da kendi tarihine göre yeniler."""
+def today_block(events, items, up="", big=False):
+    """Günün olayı. HTML derleme günüyle gelir; tarayıcı kendi tarihine göre yeniden çizer ve Vikipedi'den fotoğraf çeker."""
     md = NOW.strftime("%m-%d")
-    todays = [x for x in events if x["md"] == md]
-    items = "".join(f'<li><b>{e(x["yt"])}</b> {e(x["t"])} <a href="{e(x["w"])}" rel="nofollow">Oku</a></li>' for x in todays)
-    if not items:
-        items = '<li class="none">Bugün için kayıtlı olay yok.</li>'
-    cls = "today big" if big else "today"
-    return f"""<section class="{cls} reveal" data-events="{e(json.dumps(events, ensure_ascii=False))}">
-<p class="kicker">Tarihte bugün · <span class="today-date">{NOW.day} {AYLAR[NOW.month - 1]}</span></p><ul class="today-list">{items}</ul>
-<p class="next"></p>{'' if big else '<a class="more-link" href="tarihte-bugun.html">Tüm takvim →</a>'}</section>"""
+    todays = [x for x in events if x["md"] == md] or [x for x in events if x["md"] > md][:1] or events[:1]
+    x = todays[0]
+    konu = {d["id"]: {"t": d.get("title", ""), "s": d.get("summary", ""), "img": (d.get("images") or [{}])[0].get("src", "")} for d in items}
+    data = e(json.dumps({"ev": events, "konu": konu, "up": up}, ensure_ascii=False))
+    nav = '<div class="daynav"><button class="prev" aria-label="Önceki gün">‹</button><button class="go-today">Bugün</button><button class="next" aria-label="Sonraki gün">›</button></div>' if big else ""
+    return f"""<section class="tday{' big' if big else ''}" data-tb="{data}">
+<div class="tday-img"><img alt="" hidden><span class="tday-year">{e(x["yt"])}</span></div>
+<div class="tday-body"><p class="kicker"><span class="tday-label">Tarihte bugün</span> · <span class="tday-date">{NOW.day} {AYLAR[NOW.month - 1]}</span></p>
+<h2 class="tday-text">{e(x["t"])}</h2><p class="tday-ext"></p>
+<div class="tday-links"><a class="btn tday-more" href="{e(x["w"])}" rel="nofollow">Devamını oku</a></div>
+<div class="tday-dots"></div>{nav}</div></section>"""
 
 
 def weekly_quiz(items):
@@ -170,37 +202,47 @@ def quiz_html(qs, up="", show_topic=False):
     return out
 
 
-def build_index(items, events, soon):
-    cats = sorted({d.get("category", "") for d in items if d.get("category")})
+def library(items, events):
+    present = [c for c in CATS if any(d["category"] == c for d in items)]
     chips = '<button class="chip on" data-cat="">Tümü</button>' + "".join(
-        f'<button class="chip" data-cat="{e(c)}">{e(c)}</button>' for c in cats)
-    cards = "\n".join(card(d) for d in items)
+        f'<button class="chip" data-cat="{e(c)}">{e(c)}</button>' for c in present)
+    if any(d.get("turk") for d in items):
+        chips += '<button class="chip turk" data-turk="1">Türk tarihi</button>'
+    secs = ""
+    for c in present:
+        cs = "\n".join(card(d, "", events) for d in items if d["category"] == c)
+        n = sum(1 for d in items if d["category"] == c)
+        secs += f'<section class="catsec" data-cat="{e(c)}"><h3 class="cath">{e(c)} <small>{n}</small></h3><div class="grid">{cs}</div></section>'
+    return f"""<section class="lib" id="konular"><h2>Konular</h2><input id="q" type="search" placeholder="Ara: Cannae, denizaltı, Çanakkale..." aria-label="Konu ara">
+<div class="chips">{chips}</div>{secs}
+<p class="empty" id="empty" hidden>Sonuç yok.</p></section>"""
+
+
+def build_index(items, events, soon):
     feat = ""
     if items:
         d = next((x for x in items if has_video(x)), items[0])
-        meta = " · ".join(x for x in [d.get("series", ""), d.get("category", ""), year_text(d.get("year"))] if x)
+        when, _ = event_date(d, events)
+        meta = " · ".join(x for x in [d.get("category", ""), when or year_text(d.get("year"))] if x)
         feat = f"""<a class="featured reveal" href="konu/{e(d['id'])}.html"><div class="fimg">{thumb(d)}{'<span class="play">▶</span>' if has_video(d) else ''}</div>
-<div class="fb"><p class="kicker">Öne çıkan</p><span class="meta">{e(meta)}</span><h2>{e(d.get('title', ''))}</h2><p>{e(d.get('summary', ''))}</p>
-<span class="btn">{'İzle ve oku' if has_video(d) else 'Oku'}</span></div></a>"""
+<div class="fb"><p class="kicker">Son video</p><span class="meta">{e(meta)}</span><h2>{e(d.get('title', ''))}</h2><p>{e(d.get('summary', ''))}</p>
+<span class="btn">{'İzle' if has_video(d) else 'Oku'}</span></div></a>"""
     nq = len(weekly_quiz(items))
-    series = "".join(f'<div class="sr reveal"><b>{e(s)}</b><span>{e(t)}</span></div>' for s, t in SERIES)
+    nvid = sum(1 for d in items if has_video(d))
     soon_html = "".join(f'<li class="reveal"><span class="meta">{e(x["series"])}</span><b>{e(x["topic"])}</b><small>{e(x.get("angle", ""))}</small></li>' for x in soon)
-    soon_sec = f'<section class="soon"><h2>Yakında</h2><p class="lede">Sıradaki videolar. Görmek istediğin bir konu varsa Instagram\'dan yaz.</p><ul>{soon_html}</ul></section>' if soon else ""
+    soon_sec = f'<section class="soon"><h2>Sıradaki videolar</h2><ul>{soon_html}</ul></section>' if soon else ""
     body = f"""<main>
-<section class="hero"><div class="eye"><span class="ring"></span><span class="ring r2"></span><img src="logo.png" alt="Dünya Tutanağı logosu: altın çerçeveli göz"><span class="beam"></span></div>
-<h1 class="up d1"><span class="stamp">DÜNYA TUTANAĞI</span></h1><p class="sub up d2"><span id="typer" data-text="Askeri tarih, bir dakikada.">Askeri tarih, bir dakikada.</span><span class="caret"></span></p>
-<p class="up d3">Savaşlar, silahlar, taktikler ve tarihin dönüm noktaları; herkesin anlayacağı sade bir dille. Her konunun kısa videosu, okuması 3 dakikalık yazısı, kaynakları ve küçük bir testi burada.</p>
-<div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram'da takip et</a><a class="btn ghost" href="#konular">Konulara göz at</a></div>
-<div class="stats up d4"><div><b data-count="{len(items)}">0</b><span>konu</span></div><div><b data-count="{len(events)}">0</b><span>tarihte bugün olayı</span></div><div><b data-count="{sum(len(d.get('quiz', [])) for d in items)}">0</b><span>test sorusu</span></div></div></section>
-{feat}
-<div class="duo">{today_block(events)}
-<a class="weekly reveal" href="haftanin-testi.html"><p class="kicker">Haftanın testi</p><h3>{nq} soruda bu haftayı ne kadar hatırlıyorsun?</h3><p>Bitirince puan kartını hikâyende paylaş, arkadaşlarına meydan oku.</p><span class="btn">Teste başla</span></a></div>
+<p class="datebar up d1"><span class="live"></span><span class="todaystr">{NOW.day} {AYLAR[NOW.month - 1]} {NOW.year}</span></p>
+{today_block(events, items)}
+<section class="hero mini"><div class="eye"><span class="ring"></span><span class="ring r2"></span><img src="logo.png" alt="Dünya Tutanağı logosu: altın çerçeveli göz"><span class="beam"></span></div>
+<div><h1 class="up d1"><span class="stamp">DÜNYA TUTANAĞI</span></h1><p class="sub up d2"><span id="typer" data-text="Askeri tarih, bir dakikada.">Askeri tarih, bir dakikada.</span><span class="caret"></span></p>
+<p class="up d3">Savaşlar, silahlar, taktikler ve tarihin dönüm noktaları.</p>
+<div class="stats up d4"><div><b data-count="{len(items)}">0</b><span>konu</span></div><div><b data-count="{nvid}">0</b><span>video</span></div><div><b data-count="{sum(len(d.get('quiz', [])) for d in items)}">0</b><span>soru</span></div></div>
+<div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn ghost" href="#konular">Konular</a></div></div></section>
+<div class="duo">{feat}
+<a class="weekly reveal" href="haftanin-testi.html"><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3><span class="btn">Başla</span></a></div>
 <div class="marquee" aria-hidden="true"><div>{MARQ}{MARQ}</div></div>
-<section class="lib" id="konular"><h2>Konular</h2><input id="q" type="search" placeholder="Ara: Cannae, denizaltı, Çanakkale..." aria-label="Konu ara">
-<div class="chips">{chips}</div>
-<div class="grid" id="grid">{cards}</div>
-<p class="empty" id="empty" hidden>Bu aramaya uyan konu yok. Yeni konular her hafta içi ekleniyor.</p></section>
-<section class="series"><h2>Seriler</h2><div class="sgrid">{series}</div></section>
+{library(items, events)}
 {soon_sec}
 {follow_card()}
 </main>"""
@@ -208,7 +250,7 @@ def build_index(items, events, soon):
                 "Dünya Tutanağı: savaşlar, silahlar ve taktikler hakkında herkesin anlayacağı dilde kısa askeri tarih videoları ve yazıları.")
 
 
-def build_konu(d, items):
+def build_konu(d, items, events):
     up = "../"
     imgs = d.get("images", [])
     video = ""
@@ -245,8 +287,9 @@ def build_konu(d, items):
         qs = [dict(q, topic=d.get("title", ""), id=d["id"]) for q in d["quiz"]]
         quiz = f'<section class="quiz reveal"><h2>Kendini dene</h2>{quiz_html(qs, up)}<p class="score" hidden></p></section>'
     more = [x for x in items if x["id"] != d["id"]][:3]
-    more_html = f'<section class="more"><h2>Bunları da oku</h2><div class="grid">{"".join(card(x, up) for x in more)}</div></section>' if more else ""
-    meta = " · ".join(x for x in [d.get("series", ""), d.get("category", ""), d.get("place", ""), year_text(d.get("year"))] if x)
+    more_html = f'<section class="more"><h2>Bunları da oku</h2><div class="grid">{"".join(card(x, up, events) for x in more)}</div></section>' if more else ""
+    when, _ = event_date(d, events)
+    meta = " · ".join(x for x in [d.get("category", ""), "Türk tarihi" if d.get("turk") else "", d.get("place", ""), when or year_text(d.get("year"))] if x)
     minutes = max(1, round(sum(len(p.split()) for p in paras) / 180))
     body = f"""<main class="article">
 <p class="meta up d1">{e(meta)} · {minutes} dk okuma</p>
@@ -269,7 +312,7 @@ def build_map(items):
             "lat": d["lat"], "lon": d["lon"]} for d in items if d.get("lat") is not None and d.get("lon") is not None]
     head = ('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
             '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>')
-    body = f"""<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">Konuların geçtiği yerler. Bir noktaya dokun, konuyu aç. Her yeni videoyla yeni noktalar ekleniyor. ({len(pts)} yer)</p>
+    body = f"""<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">{len(pts)} yer</p>
 <div id="map" class="up d3"></div></main>
 <script>
 window.addEventListener('load', function () {{
@@ -286,34 +329,36 @@ pts.forEach(p => L.marker([p.lat, p.lon], {{icon}}).addTo(m).bindPopup(`<b>${{es
 
 def build_timeline(items, events):
     rows = [(int(d["year"]), 0, f"""<li class="reveal own"><span class="yr">{e(year_text(d['year']))}</span><a href="konu/{e(d['id'])}.html"><b>{e(d.get('title', ''))}</b></a>
-<small>{e(d.get('year_label', '') or d.get('place', ''))} · sitede konusu var</small></li>""") for d in items if d.get("year") not in (None, "")]
+<small>{e(d.get('year_label', '') or d.get('place', ''))}</small></li>""") for d in items if d.get("year") not in (None, "")]
     rows += [(x["y"], 1, f"""<li class="reveal"><span class="yr">{e(x['yt'])}</span><span>{e(x['t'])}</span>
 <small>{int(x['md'][3:])} {AYLAR[int(x['md'][:2]) - 1]} · <a href="{e(x['w'])}" rel="nofollow">Vikipedi</a></small></li>""") for x in events]
     rows.sort(key=lambda r: (r[0], r[1]))
-    body = f"""<main><h1 class="up d1">Zaman çizelgesi</h1><p class="up d2">MÖ 216'dan bugüne savaş tarihi, eskiden yeniye. Altın çerçeveliler sitedeki konular.</p>
+    body = f"""<main><h1 class="up d1">Zaman çizelgesi</h1><p class="up d2">MÖ 216'dan bugüne.</p>
 <ol class="tl">{"".join(r[2] for r in rows)}</ol></main>"""
     return page("Zaman çizelgesi | Dünya Tutanağı", body, "Askeri tarih olayları, eskiden yeniye.", path="zaman.html")
 
 
-def build_today(events):
+def build_today(events, items):
     by_month = {}
     for x in events:
         by_month.setdefault(int(x["md"][:2]), []).append(x)
     cal = ""
     for m in range(1, 13):
-        lis = "".join(f'<li data-md="{x["md"]}"><span class="d">{int(x["md"][3:])} {AYLAR[m - 1]}</span><b>{e(x["yt"])}</b> {e(x["t"])} <a href="{e(x["w"])}" rel="nofollow">Oku</a></li>' for x in by_month.get(m, []))
+        lis = "".join(f'<li data-md="{x["md"]}"><button class="d" data-md="{x["md"]}">{int(x["md"][3:])} {AYLAR[m - 1]}</button><b>{e(x["yt"])}</b> {e(x["t"])} '
+                      + (f'<a class="own" href="konu/{e(x["k"])}.html">Videosu var ▶</a>' if x.get("k") else f'<a href="{e(x["w"])}" rel="nofollow">Oku</a>') + '</li>'
+                      for x in by_month.get(m, []))
         cal += f'<details class="month reveal" data-m="{m:02d}"><summary>{AYLAR[m - 1]} <small>{len(by_month.get(m, []))} olay</small></summary><ul>{lis}</ul></details>'
-    body = f"""<main><h1 class="up d1">Tarihte bugün</h1><p class="up d2">Her gün yenilenir: bugün tarihte hangi savaş, hangi dönüm noktası yaşandı?</p>
-{today_block(events, big=True)}
+    body = f"""<main><p class="datebar up d1"><span class="live"></span><span class="todaystr">{NOW.day} {AYLAR[NOW.month - 1]} {NOW.year}</span></p>
+{today_block(events, items, big=True)}
 <h2>Takvim</h2>{cal}</main>"""
-    return page("Tarihte bugün | Dünya Tutanağı", body, "Askeri tarihte bugün ne oldu? Her gün yenilenen savaş tarihi takvimi.", path="tarihte-bugun.html")
+    return page("Tarihte bugün | Dünya Tutanağı", body, "Askeri tarihte bugün ne oldu? Savaş tarihi takvimi.", path="tarihte-bugun.html")
 
 
 def build_weekly(items):
     qs = weekly_quiz(items)
     week = NOW.strftime("%G-%V")
-    body = f"""<main class="article"><p class="meta up d1">Haftanın testi · {NOW.isocalendar()[1]}. hafta</p><h1 class="up d2">Bu haftayı ne kadar hatırlıyorsun?</h1>
-<p class="lead up d3">Videolarımızdan {len(qs)} soru. Bitirince puan kartını indir, Instagram hikâyende paylaş ve @dunyatutanagi'yi etiketle.</p>
+    body = f"""<main class="article"><p class="meta up d1">Haftanın testi · {NOW.isocalendar()[1]}. hafta</p><h1 class="up d2">Kaçını bilirsin?</h1>
+<p class="lead up d3">{len(qs)} soru.</p>
 <section class="quiz weeklyquiz" data-week="{e(week)}">{quiz_html(qs, "", show_topic=True)}<p class="score" hidden></p>
 <div class="share" hidden><canvas id="card" width="1080" height="1920"></canvas><div class="sharebtns"><button class="btn" id="shareBtn">Puan kartını paylaş</button><a class="btn ghost" id="dlBtn" download="dunyatutanagi-puan.png" href="#">İndir</a></div></div></section>
 {follow_card()}</main>"""
@@ -336,11 +381,11 @@ def main():
         shutil.rmtree(OUT_KONU)
     OUT_KONU.mkdir()
     for d in items:
-        (OUT_KONU / f"{d['id']}.html").write_text(build_konu(d, items), encoding="utf-8")
+        (OUT_KONU / f"{d['id']}.html").write_text(build_konu(d, items, events), encoding="utf-8")
     (ROOT / "index.html").write_text(build_index(items, events, soon), encoding="utf-8")
     (ROOT / "harita.html").write_text(build_map(items), encoding="utf-8")
     (ROOT / "zaman.html").write_text(build_timeline(items, events), encoding="utf-8")
-    (ROOT / "tarihte-bugun.html").write_text(build_today(events), encoding="utf-8")
+    (ROOT / "tarihte-bugun.html").write_text(build_today(events, items), encoding="utf-8")
     (ROOT / "haftanin-testi.html").write_text(build_weekly(items), encoding="utf-8")
     build_misc(items)
     print(f"{len(items)} konu, {len(events)} tarihte bugün olayı üretildi")

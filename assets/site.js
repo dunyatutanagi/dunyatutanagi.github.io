@@ -1,21 +1,25 @@
-// Arama ve kategori filtresi (ana sayfa)
+// Arama, kategori ve Türk tarihi filtresi (ana sayfa)
 (function () {
-  const q = document.getElementById('q'), grid = document.getElementById('grid');
-  if (!q || !grid) return;
-  let cat = '';
+  const q = document.getElementById('q'); if (!q) return;
+  let cat = '', turk = false;
   const tr = s => s.toLocaleLowerCase('tr');
   function apply() {
-    const t = tr(q.value.trim()); let n = 0;
-    grid.querySelectorAll('.card').forEach(c => {
-      const show = (!cat || c.dataset.cat === cat) && (!t || c.dataset.q.includes(t));
-      c.hidden = !show; if (show) n++;
+    const t = tr(q.value.trim()); let total = 0;
+    document.querySelectorAll('.catsec').forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll('.card').forEach(c => {
+        const show = (!cat || c.dataset.cat === cat) && (!turk || c.dataset.turk === '1') && (!t || c.dataset.q.includes(t));
+        c.hidden = !show; if (show) n++;
+      });
+      sec.hidden = n === 0; total += n;
     });
-    document.getElementById('empty').hidden = n > 0;
+    document.getElementById('empty').hidden = total > 0;
   }
   q.addEventListener('input', apply);
   document.querySelectorAll('.chip').forEach(b => b.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(x => x.classList.remove('on'));
-    b.classList.add('on'); cat = b.dataset.cat; apply();
+    if (b.dataset.turk) { turk = !turk; b.classList.toggle('on', turk); }
+    else { document.querySelectorAll('.chip:not(.turk)').forEach(x => x.classList.remove('on')); b.classList.add('on'); cat = b.dataset.cat; }
+    apply();
   }));
 })();
 // Quiz (konu sayfası)
@@ -79,28 +83,6 @@ window.dtSparkle = function () {
     document.body.appendChild(s); setTimeout(() => s.remove(), 1500);
   }
 };
-// Tarihte bugün: tarayıcının tarihine göre yenile, kayıt yoksa en yakın olayı göster
-(function () {
-  const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
-  const now = new Date(), md = String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0');
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  document.querySelectorAll('.today[data-events]').forEach(box => {
-    let ev; try { ev = JSON.parse(box.dataset.events); } catch (_) { return; }
-    box.querySelector('.today-date').textContent = now.getDate() + ' ' + AY[now.getMonth()];
-    const list = box.querySelector('.today-list'), todays = ev.filter(x => x.md === md);
-    const li = x => `<li><b>${esc(x.yt)}</b> ${esc(x.t)} <a href="${esc(x.w)}" rel="nofollow">Oku</a></li>`;
-    if (todays.length) { list.innerHTML = todays.map(li).join(''); box.querySelector('.next').textContent = ''; return; }
-    const up = ev.filter(x => x.md > md).concat(ev.filter(x => x.md <= md));
-    const nx = up[0]; if (!nx) return;
-    const [m, d] = nx.md.split('-').map(Number);
-    list.innerHTML = `<li class="none">Bugün için kayıtlı olay yok. Yaklaşan:</li>` + up.filter(x => x.md === nx.md).map(li).join('');
-    box.querySelector('.next').textContent = d + ' ' + AY[m - 1] + ' tarihinde.';
-  });
-  document.querySelectorAll('.month').forEach(mo => {
-    if (mo.dataset.m === md.slice(0, 2)) mo.open = true;
-    mo.querySelectorAll('li[data-md]').forEach(l => { if (l.dataset.md === md) l.classList.add('is-today'); });
-  });
-})();
 // Haftanın testi: paylaşılabilir puan kartı (1080x1920, Instagram hikâyesi boyutu)
 (function () {
   const quiz = document.querySelector('.weeklyquiz'); if (!quiz) return;
@@ -140,4 +122,85 @@ window.dtSparkle = function () {
     };
     logo.src = 'logo.png';
   }
+})();
+
+// Tarihte bugün: günün tarihine göre olay, Vikipedi fotoğrafı ve özeti; birden fazla olay varsa döner
+(function () {
+  const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
+  const pad = n => String(n).padStart(2, '0');
+  const now = new Date();
+  document.querySelectorAll('.todaystr').forEach(x => x.textContent = now.getDate() + ' ' + AY[now.getMonth()] + ' ' + now.getFullYear() + ', ' + GUN[now.getDay()]);
+  const box = document.querySelector('.tday'); if (!box) return;
+  let D; try { D = JSON.parse(box.dataset.tb); } catch (_) { return; }
+  const ev = D.ev, up = D.up || '', cache = {};
+  const $ = s => box.querySelector(s);
+  const img = $('.tday-img img');
+  async function wiki(term) {
+    if (cache[term]) return cache[term];
+    const key = 'wk:' + term;
+    try { const c = sessionStorage.getItem(key); if (c) return cache[term] = JSON.parse(c); } catch (_) {}
+    const u = 'https://tr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch=' + encodeURIComponent(term) +
+      '&prop=pageimages|extracts|info&inprop=url&exintro=1&explaintext=1&exsentences=2&piprop=thumbnail&pithumbsize=1000';
+    try {
+      const r = await (await fetch(u)).json();
+      const p = r.query && Object.values(r.query.pages)[0];
+      const out = p ? { img: p.thumbnail && p.thumbnail.source, ext: p.extract || '', url: p.fullurl } : {};
+      try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (_) {}
+      return cache[term] = out;
+    } catch (_) { return {}; }
+  }
+  let day = new Date(now), list = [], idx = 0, timer = null;
+  function eventsFor(d) {
+    const md = pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    const exact = ev.filter(x => x.md === md);
+    if (exact.length) return { list: exact, exact: true };
+    const next = ev.find(x => x.md > md) || ev[0];
+    return { list: ev.filter(x => x.md === next.md), exact: false };
+  }
+  async function show(i) {
+    idx = i; const x = list[i]; if (!x) return;
+    box.classList.add('swap');
+    const [m, d] = x.md.split('-').map(Number);
+    const isToday = day.toDateString() === now.toDateString();
+    $('.tday-label').textContent = x._exact ? (isToday ? 'Tarihte bugün' : 'Tarihte') : 'Yaklaşan';
+    $('.tday-date').textContent = d + ' ' + AY[m - 1];
+    $('.tday-year').textContent = x.yt;
+    $('.tday-text').textContent = x.t;
+    $('.tday-ext').textContent = '';
+    const k = x.k && D.konu[x.k];
+    const more = $('.tday-more');
+    if (k) { more.href = up + 'konu/' + x.k + '.html'; more.textContent = 'Videoyu izle'; more.removeAttribute('rel'); }
+    else { more.href = x.w; more.textContent = 'Devamını oku'; more.rel = 'nofollow'; }
+    $('.tday-dots').innerHTML = list.length > 1 ? list.map((_, j) => `<button class="${j === i ? 'on' : ''}" data-i="${j}" aria-label="Olay ${j + 1}"></button>`).join('') : '';
+    $('.tday-dots').querySelectorAll('button').forEach(b => b.onclick = () => { show(+b.dataset.i); loop(); });
+    setTimeout(() => box.classList.remove('swap'), 350);
+    let src = k && k.img ? up + k.img : '';
+    const w = await wiki(x.q);
+    if (list[idx] !== x) return;
+    $('.tday-ext').textContent = (k && k.s) || w.ext || '';
+    if (!k && w.url) more.href = w.url;
+    src = src || w.img || '';
+    if (src) { img.onload = () => { img.hidden = false; box.classList.add('has-img'); }; img.src = src; }
+    else { img.hidden = true; box.classList.remove('has-img'); }
+  }
+  function loop() { clearInterval(timer); if (list.length > 1) timer = setInterval(() => show((idx + 1) % list.length), 9000); }
+  function load(d) {
+    day = d; const r = eventsFor(d); list = r.list.map(x => Object.assign({}, x, { _exact: r.exact }));
+    show(0); loop();
+  }
+  window.dtTarih = md => { const [m, d] = md.split('-').map(Number); load(new Date(now.getFullYear(), m - 1, d)); box.scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  const nav = box.querySelector('.daynav');
+  if (nav) {
+    nav.querySelector('.prev').onclick = () => { const d = new Date(day); d.setDate(d.getDate() - 1); load(d); };
+    nav.querySelector('.next').onclick = () => { const d = new Date(day); d.setDate(d.getDate() + 1); load(d); };
+    nav.querySelector('.go-today').onclick = () => load(new Date(now));
+  }
+  load(new Date(now));
+  document.querySelectorAll('.month').forEach(mo => {
+    const md = pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+    if (mo.dataset.m === md.slice(0, 2)) mo.open = true;
+    mo.querySelectorAll('li[data-md]').forEach(l => { if (l.dataset.md === md) l.classList.add('is-today'); });
+    mo.querySelectorAll('button.d').forEach(b => b.onclick = () => window.dtTarih(b.dataset.md));
+  });
 })();
