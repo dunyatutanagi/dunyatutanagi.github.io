@@ -32,11 +32,12 @@ SERIES = [
     ("Rakamlarla", "Bir savaşı sayılarla anlamak."),
 ]
 
-CATS = ["Muharebeler", "Silahlar ve teknoloji", "Taktik ve strateji", "Komutanlar", "Asker hayatı"]
+CATS = ["Muharebeler", "Silahlar ve teknoloji", "Taktik ve strateji", "Komutanlar", "Asker hayatı", "Keşifler", "Felaketler"]
 CAT_MAP = {"silahlar": "Silahlar ve teknoloji", "silahlar ve teknoloji": "Silahlar ve teknoloji", "teknoloji": "Silahlar ve teknoloji",
            "muharebeler": "Muharebeler", "savaşlar": "Muharebeler", "muharebeler ve kuşatmalar": "Muharebeler",
            "taktik": "Taktik ve strateji", "taktikler": "Taktik ve strateji", "taktik ve strateji": "Taktik ve strateji",
-           "komutanlar": "Komutanlar", "asker hayatı": "Asker hayatı"}
+           "komutanlar": "Komutanlar", "asker hayatı": "Asker hayatı",
+           "keşifler": "Keşifler", "keşif": "Keşifler", "felaketler": "Felaketler", "felaket": "Felaketler"}
 SERIES_CAT = {"Nasıl çalışır?": "Silahlar ve teknoloji", "X mi, Y mi?": "Silahlar ve teknoloji", "Bir taktik, bir dakika": "Taktik ve strateji"}
 
 e = html.escape
