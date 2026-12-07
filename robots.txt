@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dunyatutanagi.github.io/sitemap.xml

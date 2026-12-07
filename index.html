@@ -4,32 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dünya Tutanağı: askeri tarih kısa videoları</title>
-<meta name="description" content="Dünya Tutanağı: savaşlar, silahlar ve taktikler hakkında herkesin anlayacağı dilde kısa askeri tarih videoları.">
-<style>
-  :root { --bg:#0f1e1f; --ink:#081617; --gold:#f6c14e; --orange:#e8622c; --cream:#f3e6c8; --teal:#8fb3b0; }
-  * { box-sizing: border-box; }
-  body { margin:0; background:radial-gradient(ellipse at top, #173232, var(--bg) 60%); color:var(--cream);
-         font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; min-height:100vh;
-         display:flex; flex-direction:column; align-items:center; }
-  main { max-width:640px; padding:56px 24px 32px; text-align:center; }
-  img { width:min(360px, 80vw); height:auto; }
-  h1 { font-size:2.2rem; letter-spacing:.04em; margin:24px 0 8px; }
-  .sub { color:var(--gold); font-weight:700; margin:0 0 24px; }
-  p { line-height:1.6; color:#d9ccb0; }
-  a.btn { display:inline-block; margin:8px; padding:12px 22px; border-radius:999px; background:var(--gold);
-          color:var(--ink); font-weight:800; text-decoration:none; }
-  footer { margin-top:auto; padding:24px; font-size:.9rem; color:var(--teal); }
-  footer a { color:var(--teal); }
-</style>
+<meta name="description" content="Dünya Tutanağı: savaşlar, silahlar ve taktikler hakkında herkesin anlayacağı dilde kısa askeri tarih videoları ve yazıları.">
+<meta property="og:title" content="Dünya Tutanağı: askeri tarih kısa videoları">
+<meta property="og:description" content="Dünya Tutanağı: savaşlar, silahlar ve taktikler hakkında herkesin anlayacağı dilde kısa askeri tarih videoları ve yazıları.">
+<meta property="og:image" content="https://dunyatutanagi.github.io/logo.png">
+<meta name="theme-color" content="#0f1e1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/site.css">
+
 </head>
 <body>
+<header class="top"><a class="brand" href="index.html"><img src="logo.png" alt="">DÜNYA TUTANAĞI</a>
+<nav><a href="index.html">Konular</a><a href="harita.html">Harita</a><a href="zaman.html">Zaman çizelgesi</a></nav></header>
 <main>
-  <img src="logo.png" alt="Dünya Tutanağı logosu: altın çerçeveli göz">
-  <h1>DÜNYA TUTANAĞI</h1>
-  <p class="sub">Askeri tarih, bir dakikada.</p>
-  <p>Savaşlar, silahlar, taktikler ve tarihin dönüm noktaları; herkesin anlayacağı sade bir dille, haritalar
-     ve arşiv görselleriyle anlatılan kısa videolar.</p>
-  <a class="btn" href="https://www.instagram.com/dunyatutanagi/">Instagram</a></main>
-<footer><a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · © Dünya Tutanağı</footer>
+<section class="hero"><img src="logo.png" alt="Dünya Tutanağı logosu: altın çerçeveli göz">
+<h1>DÜNYA TUTANAĞI</h1><p class="sub">Askeri tarih, bir dakikada.</p>
+<p>Savaşlar, silahlar, taktikler ve tarihin dönüm noktaları; herkesin anlayacağı sade bir dille. Her konunun kısa videosu, okuması 3 dakikalık yazısı, kaynakları ve küçük bir testi burada.</p>
+<a class="btn" href="https://www.instagram.com/dunyatutanagi/">Instagram</a></section>
+<section class="lib"><input id="q" type="search" placeholder="Ara: Cannae, denizaltı, Çanakkale..." aria-label="Konu ara">
+<div class="chips"><button class="chip on" data-cat="">Tümü</button><button class="chip" data-cat="Silahlar ve teknoloji">Silahlar ve teknoloji</button></div>
+<div class="grid" id="grid"><a class="card" href="konu/001-reaktif-zirh.html" data-cat="Silahlar ve teknoloji" data-q="tanktaki kutular ne işe yarar? reaktif zırh bazı tankların üstündeki tuğla gibi kutular süs değil: vurulunca patlayıp gelen mermiyi bozan reaktif zırh. lübnan">
+<div class="ph"><img src="logo.png" alt=""></div><div class="cb"><span class="meta">Nasıl çalışır? · 1982</span><h3>Tanktaki kutular ne işe yarar?</h3><p>Bazı tankların üstündeki tuğla gibi kutular süs değil: vurulunca patlayıp gelen mermiyi bozan reaktif zırh.</p></div></a></div>
+<p class="empty" id="empty" hidden>Bu aramaya uyan konu yok. Yeni konular her hafta içi ekleniyor.</p>
+<p class="count">1 konu · yenileri her hafta içi ekleniyor</p></section>
+</main>
+<script src="assets/site.js"></script>
+<footer><a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="https://www.instagram.com/dunyatutanagi/">Instagram</a> · © Dünya Tutanağı</footer>
 </body>
 </html>

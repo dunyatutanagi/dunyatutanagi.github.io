@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harita | Dünya Tutanağı</title>
+<meta name="description" content="Askeri tarih olaylarının haritası.">
+<meta property="og:title" content="Harita | Dünya Tutanağı">
+<meta property="og:description" content="Askeri tarih olaylarının haritası.">
+<meta property="og:image" content="https://dunyatutanagi.github.io/logo.png">
+<meta name="theme-color" content="#0f1e1f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"><script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="index.html"><img src="logo.png" alt="">DÜNYA TUTANAĞI</a>
+<nav><a href="index.html">Konular</a><a href="harita.html">Harita</a><a href="zaman.html">Zaman çizelgesi</a></nav></header>
+<main class="wide"><h1>Harita</h1><p>Konuların geçtiği yerler. Bir noktaya dokun, konuyu aç. (1 yer)</p>
+<div id="map"></div></main>
+<script>
+const pts = [{"id": "001-reaktif-zirh", "t": "Tanktaki kutular ne işe yarar?", "p": "Lübnan", "y": "1982", "lat": 33.85, "lon": 35.86}];
+const m = L.map('map').setView([38, 30], 3);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap'}).addTo(m);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+pts.forEach(p => L.marker([p.lat, p.lon]).addTo(m).bindPopup(`<b>${esc(p.t)}</b><br>${esc(p.p)} ${esc(p.y)}<br><a href="konu/${esc(p.id)}.html">Konuyu aç</a>`));
+</script>
+<footer><a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="https://www.instagram.com/dunyatutanagi/">Instagram</a> · © Dünya Tutanağı</footer>
+</body>
+</html>
