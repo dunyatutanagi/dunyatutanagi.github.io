@@ -311,15 +311,17 @@ def build_konu(d, items, events):
 def build_map(items):
     pts = [{"id": d["id"], "t": d.get("title", ""), "p": d.get("place", ""), "y": year_text(d.get("year")),
             "lat": d["lat"], "lon": d["lon"]} for d in items if d.get("lat") is not None and d.get("lon") is not None]
-    head = ('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
-            '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>')
+    head = '<link rel="stylesheet" href="assets/leaflet/leaflet.css"><script src="assets/leaflet/leaflet.js"></script>'
     body = f"""<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">{len(pts)} yer</p>
-<div id="map" class="up d3"></div></main>
+<div id="map"></div></main>
 <script>
 window.addEventListener('load', function () {{
 const pts = {json.dumps(pts, ensure_ascii=False)};
 const m = L.map('map').setView([36, 32], 4);
-L.tileLayer('https://{{s}}.basemaps.cartocdn.com/dark_all/{{z}}/{{x}}/{{y}}{{r}}.png', {{maxZoom: 18, attribution: '&copy; OpenStreetMap &copy; CARTO'}}).addTo(m);
+let errs = 0, osm = false;
+const carto = L.tileLayer('https://{{s}}.basemaps.cartocdn.com/dark_all/{{z}}/{{x}}/{{y}}{{r}}.png', {{maxZoom: 18, attribution: '&copy; OpenStreetMap &copy; CARTO'}}).addTo(m);
+carto.on('tileerror', () => {{ if (++errs > 3 && !osm) {{ osm = true; m.removeLayer(carto);
+  L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 18, className: 'osm-dark', attribution: '&copy; OpenStreetMap'}}).addTo(m); }} }});
 const esc = s => String(s).replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
 const icon = L.divIcon({{className: 'pin', html: '<span></span>', iconSize: [22, 22]}});
 pts.forEach(p => L.marker([p.lat, p.lon], {{icon}}).addTo(m).bindPopup(`<b>${{esc(p.t)}}</b><br>${{esc(p.p)}} ${{esc(p.y)}}<br><a href="konu/${{esc(p.id)}}.html">Konuyu aç</a>`));

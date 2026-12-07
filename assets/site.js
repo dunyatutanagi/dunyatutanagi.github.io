@@ -251,6 +251,6 @@ window.dtSparkle = function () {
   function set(v) { on = v; btn.classList.toggle('on', on); try { localStorage.setItem('dt-muzik', on ? '1' : '0'); } catch (_) {} on ? start() : stop(); }
   btn.onclick = () => set(!on);
   // Daha önce açtıysa, sayfadaki ilk dokunuşta devam et (tarayıcılar dokunmadan ses çaldırmıyor)
-  let want = false; try { want = localStorage.getItem('dt-muzik') === '1'; } catch (_) {}
-  if (want) { btn.classList.add('on'); const go = e => { if (e.target.closest && e.target.closest('.music')) return; if (!on) set(true); removeEventListener('pointerdown', go); }; addEventListener('pointerdown', go); }
+  let want = true; try { want = localStorage.getItem('dt-muzik') !== '0'; } catch (_) {}
+  if (want) { btn.classList.add('on'); const go = e => { if (e.target.closest && e.target.closest('.music')) return; if (!on) set(true); removeEventListener('pointerdown', go); removeEventListener('keydown', go); }; addEventListener('pointerdown', go); addEventListener('keydown', go); }
 })();
