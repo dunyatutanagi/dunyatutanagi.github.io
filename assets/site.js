@@ -204,3 +204,53 @@ window.dtSparkle = function () {
     mo.querySelectorAll('button.d').forEach(b => b.onclick = () => window.dtTarih(b.dataset.md));
   });
 })();
+// Fon müziği: Web Audio ile üretilen hafif, sinematik bir pad (dosya yok, telif yok). Varsayılan kapalı; seçim hatırlanır.
+(function () {
+  const btn = document.createElement('button');
+  btn.className = 'music'; btn.setAttribute('aria-label', 'Müziği aç/kapat');
+  btn.innerHTML = '<span class="bars"><i></i><i></i><i></i><i></i></span>';
+  document.body.appendChild(btn);
+  let ctx = null, master = null, on = false, timer = null;
+  const CH = [[110, 164.81, 220, 261.63], [98, 146.83, 196, 233.08], [87.31, 130.81, 174.61, 220], [82.41, 123.47, 164.81, 207.65]];
+  function start() {
+    ctx = ctx || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === 'suspended') ctx.resume();
+    master = ctx.createGain(); master.gain.value = 0;
+    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 900;
+    const dl = ctx.createDelay(); dl.delayTime.value = .45; const fb = ctx.createGain(); fb.gain.value = .35;
+    dl.connect(fb); fb.connect(dl); lp.connect(master); lp.connect(dl); dl.connect(master); master.connect(ctx.destination);
+    // derin drone
+    const d = ctx.createOscillator(), dg = ctx.createGain(); d.type = 'sine'; d.frequency.value = 55; dg.gain.value = .18; d.connect(dg); dg.connect(lp); d.start();
+    // rüzgâr
+    const buf = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate), data = buf.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    const n = ctx.createBufferSource(); n.buffer = buf; n.loop = true;
+    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 500; bp.Q.value = .8;
+    const ng = ctx.createGain(); ng.gain.value = .025; n.connect(bp); bp.connect(ng); ng.connect(master); n.start();
+    const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = .07; lg.gain.value = 300; lfo.connect(lg); lg.connect(bp.frequency); lfo.start();
+    let k = 0;
+    function chord() {
+      const t = ctx.currentTime;
+      CH[k++ % CH.length].forEach((f, i) => {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = i % 2 ? 'triangle' : 'sine'; o.frequency.value = f; o.detune.value = (Math.random() - .5) * 8;
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(.05, t + 3); g.gain.linearRampToValueAtTime(0, t + 9.5);
+        o.connect(g); g.connect(lp); o.start(t); o.stop(t + 10);
+      });
+    }
+    chord(); timer = setInterval(chord, 8000);
+    master.gain.linearRampToValueAtTime(.55, ctx.currentTime + 2.5);
+    master._nodes = [d, n, lfo];
+  }
+  function stop() {
+    clearInterval(timer); if (!master) return;
+    const m = master, t = ctx.currentTime; m.gain.cancelScheduledValues(t); m.gain.setValueAtTime(m.gain.value, t); m.gain.linearRampToValueAtTime(0, t + 1);
+    setTimeout(() => { m._nodes.forEach(x => { try { x.stop(); } catch (_) {} }); m.disconnect(); }, 1200);
+    master = null;
+  }
+  function set(v) { on = v; btn.classList.toggle('on', on); try { localStorage.setItem('dt-muzik', on ? '1' : '0'); } catch (_) {} on ? start() : stop(); }
+  btn.onclick = () => set(!on);
+  // Daha önce açtıysa, sayfadaki ilk dokunuşta devam et (tarayıcılar dokunmadan ses çaldırmıyor)
+  let want = false; try { want = localStorage.getItem('dt-muzik') === '1'; } catch (_) {}
+  if (want) { btn.classList.add('on'); const go = e => { if (e.target.closest && e.target.closest('.music')) return; if (!on) set(true); removeEventListener('pointerdown', go); }; addEventListener('pointerdown', go); }
+})();
