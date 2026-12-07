@@ -3,7 +3,7 @@
   "title": "147 gün süren kuşatma: Kut'ül Amare",
   "topic": "Kut'ül Amare Kuşatması (1915-1916)",
   "series": "Tarihte bugün",
-  "category": "Türk Tarihi",
+  "category": "Muharebeler",
   "date": "2026-12-07",
   "year": 1916,
   "year_label": "1916: İngiliz garnizonunun teslimi",
@@ -90,5 +90,6 @@
       "answer": 1,
       "explain": "Teslim 29 Nisan 1916 tarihinde gerçekleşti."
     }
-  ]
+  ],
+  "turk_tarihi": true
 }
