@@ -1,0 +1,93 @@
+{
+  "id": "007-pearl-harbor-baskini-1941",
+  "title": "Pearl Harbor: Uçak gemileri neden limanda değildi?",
+  "topic": "Pearl Harbor Baskını (1941)",
+  "series": "Tarihte bugün",
+  "category": "Muharebeler",
+  "date": "2026-12-07",
+  "year": 1941,
+  "year_label": "1941: ABD savaşa giriyor",
+  "place": "Pearl Harbor, Hawaii",
+  "lat": 21.36,
+  "lon": -157.95,
+  "summary": "7 Aralık 1941'de Japonya, Hawaii'deki Pearl Harbor üssüne baskın yaptı; ama asıl hedefi olan Amerikan uçak gemileri o sabah limanda değildi.",
+  "article": [
+    "1941'de Japonya ile ABD arasındaki gerilim, Pasifik'teki petrol ve hammadde yüzünden tırmanmıştı. Japon komutanlar, Güneydoğu Asya'ya ilerlerken Amerikan Pasifik Filosu'nun onları durdurmasından çekiniyordu.",
+    "Çözüm olarak cesur bir plan hazırlandı: filoyu, Hawaii'deki Pearl Harbor üssünde tek bir sürpriz darbeyle etkisiz bırakmak. Altı Japon uçak gemisi, fark edilmemek için kuzeyden, uzun ve sessiz bir rotayla Hawaii'ye yaklaştı.",
+    "7 Aralık 1941 Pazar sabahı, adadaki bir radar istasyonu yaklaşan büyük bir uçak grubunu gördü. Ancak uyarı, beklenen Amerikan uçakları sanılarak ciddiye alınmadı.",
+    "Kısa süre sonra iki dalga hâlinde gelen yüzlerce Japon uçağı limana saldırdı. Sığ liman suyuna göre değiştirilmiş torpidolar ve bombalar, sıra hâlinde demirli zırhlıları ağır biçimde vurdu.",
+    "Ne var ki Japonların en çok önemsediği hedefler, yani Amerikan uçak gemileri o sabah limanda değildi. Pasifik'teki üç uçak gemisi de başka görevlerdeydi ve saldırıdan sağ çıktı.",
+    "Baskın ertesi gün ABD'nin savaş ilan etmesine yol açtı ve ülke İkinci Dünya Savaşı'na girdi. Kurtulan uçak gemileri, birkaç ay sonra Pasifik'teki dengeleri değiştirecek muharebelerde belirleyici rol oynadı."
+  ],
+  "key_facts": [
+    "Tarih: 7 Aralık 1941, Pazar sabahı",
+    "Japon kuvveti: 6 uçak gemisi",
+    "Saldırı iki dalga hâlinde yapıldı",
+    "Amerikan uçak gemileri o sabah limanda değildi",
+    "Sonuç: ABD İkinci Dünya Savaşı'na girdi"
+  ],
+  "images": [
+    {
+      "src": "img/007-pearl-harbor-baskini-1941/01.jpg",
+      "alt": "Pearl Harbor baskını çizimi",
+      "caption": "7 Aralık 1941 sabahı Pearl Harbor"
+    },
+    {
+      "src": "img/007-pearl-harbor-baskini-1941/02.jpg",
+      "alt": "Pearl Harbor baskını arşiv fotoğrafı",
+      "caption": "Baskın anından arşiv fotoğrafı (Wikimedia Commons, kamu malı)"
+    },
+    {
+      "src": "img/007-pearl-harbor-baskini-1941/03.jpg",
+      "alt": "Japon uçakları",
+      "caption": "İki dalga hâlinde gelen yüzlerce uçak"
+    }
+  ],
+  "youtube_id": "K9rrIBqRd6c",
+  "instagram_url": "",
+  "sources": [
+    {
+      "title": "The National WWII Museum: Pearl Harbor",
+      "url": "https://www.nationalww2museum.org/war/topics/pearl-harbor-december-7-1941"
+    },
+    {
+      "title": "Naval History and Heritage Command: Pearl Harbor Attack",
+      "url": "https://www.history.navy.mil/browse-by-topic/wars-conflicts-and-operations/world-war-ii/1941/pearl-harbor.html"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Pearl Harbor baskını hangi tarihte yapıldı?",
+      "options": [
+        "1 Eylül 1939",
+        "7 Aralık 1941",
+        "6 Haziran 1944",
+        "4 Haziran 1942"
+      ],
+      "answer": 1,
+      "explain": "Baskın 7 Aralık 1941 Pazar sabahı yapıldı."
+    },
+    {
+      "q": "Japonların en önemli hedefi olan hangi gemiler o sabah limanda değildi?",
+      "options": [
+        "Denizaltılar",
+        "Zırhlılar",
+        "Uçak gemileri",
+        "Muhripler"
+      ],
+      "answer": 2,
+      "explain": "Pasifik'teki üç Amerikan uçak gemisi de başka görevlerdeydi."
+    },
+    {
+      "q": "Baskının en önemli sonucu neydi?",
+      "options": [
+        "ABD'nin İkinci Dünya Savaşı'na girmesi",
+        "Japonya'nın teslim olması",
+        "Hawaii'nin el değiştirmesi",
+        "Savaşın sona ermesi"
+      ],
+      "answer": 0,
+      "explain": "Ertesi gün ABD savaş ilan etti."
+    }
+  ]
+}

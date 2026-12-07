@@ -157,7 +157,7 @@
 11-27|1095|Papa II. Urbanus Clermont'ta Birinci Haçlı Seferi çağrısı yaptı.|Birinci Haçlı Seferi
 11-30|1939|Sovyetler Birliği Finlandiya'ya saldırdı; Kış Savaşı başladı.|Kış Savaşı
 12-02|1805|Austerlitz Muharebesi'nde Napolyon Rus ve Avusturya ordularını yendi.|Austerlitz Muharebesi
-12-07|1941|Japonya Pearl Harbor'daki ABD donanmasına baskın düzenledi.|Pearl Harbor Baskını
+12-07|1941|Japonya Pearl Harbor'daki ABD donanmasına baskın düzenledi.|Pearl Harbor Baskını|007-pearl-harbor-baskini-1941
 12-11|1941|Almanya ve İtalya ABD'ye savaş ilan etti.|İkinci Dünya Savaşı
 12-13|1937|Japon ordusu Çin'in başkenti Nanjing'i ele geçirdi.|Nankin Katliamı
 12-16|1944|Almanya Ardennes'de son büyük taarruzunu başlattı (Bulge Muharebesi).|Ardennes Taarruzu
