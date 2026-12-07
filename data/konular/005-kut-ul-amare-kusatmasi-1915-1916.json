@@ -1,0 +1,94 @@
+{
+  "id": "005-kut-ul-amare-kusatmasi-1915-1916",
+  "title": "147 gün süren kuşatma: Kut'ül Amare",
+  "topic": "Kut'ül Amare Kuşatması (1915-1916)",
+  "series": "Tarihte bugün",
+  "category": "Türk Tarihi",
+  "date": "2026-12-07",
+  "year": 1916,
+  "year_label": "1916: İngiliz garnizonunun teslimi",
+  "place": "Kut'ül Amare, Irak",
+  "lat": 32.51,
+  "lon": 45.82,
+  "summary": "Dicle kıyısındaki Kut kasabasında 147 gün kuşatılan İngiliz garnizonu, erzakı tükenince 29 Nisan 1916'da Osmanlı ordusuna teslim oldu.",
+  "article": [
+    "Birinci Dünya Savaşı'nda İngilizler, Basra'dan Dicle boyunca kuzeye ilerleyip Bağdat'ı almayı hedefliyordu. General Charles Townshend komutasındaki tümen, Kasım 1915'te Bağdat'ın güneyindeki Selman-ı Pak'ta Osmanlı savunmasını aşamadı ve geri çekilmek zorunda kaldı.",
+    "Yorgun birlikler, Dicle'nin büyük bir kıvrımı içinde kalan Kut kasabasına sığındı. Üç yanı nehirle çevrili bu yer savunmaya elverişliydi ama aynı zamanda bir tuzaktı: Osmanlı kuvvetleri Aralık 1915'in başında kasabanın çevresini kapattı.",
+    "Kuşatma başladığında içeride, askerler ve yardımcı personelle birlikte yaklaşık on üç bin kişi vardı. Townshend dışarıdan gelecek yardımı beklemeye karar verdi.",
+    "İngilizler kuşatmayı kırmak için 1916'nın ilk aylarında art arda yardım taarruzları düzenledi. Osmanlı birlikleri Dicle boyunca kurdukları savunma hatlarında bu taarruzları ağır kayıplarla durdurdu.",
+    "Kış ve bahar boyunca kasabada erzak hızla azaldı. Porsiyonlar küçüldü, hastalıklar yayıldı. Havadan erzak atma denemeleri de, nehirden gönderilmeye çalışılan yardım gemisi de garnizonu kurtarmaya yetmedi.",
+    "Sonunda yiyeceği tükenen garnizon, 147 günlük kuşatmanın ardından 29 Nisan 1916'da Halil Paşa komutasındaki Osmanlı kuvvetlerine teslim oldu. Yaklaşık on üç bin kişi esir düştü.",
+    "Kut'ül Amare, savaşların yalnız silahla değil ikmal ve lojistikle de kazanıldığını gösteren en çarpıcı örneklerden biri oldu. Osmanlı ordusu için ise Birinci Dünya Savaşı'nın en önemli zaferlerinden biri olarak hatırlanır."
+  ],
+  "key_facts": [
+    "Süre: 147 gün (Aralık 1915 - 29 Nisan 1916)",
+    "Yer: Dicle kıvrımındaki Kut kasabası",
+    "Teslim tarihi: 29 Nisan 1916",
+    "Esir: yaklaşık 13.000 kişi",
+    "Sonucu belirleyen: erzakın tükenmesi"
+  ],
+  "images": [
+    {
+      "src": "img/005-kut-ul-amare-kusatmasi-1915-1916/01.jpg",
+      "alt": "Kuşatma altındaki Kut kasabası",
+      "caption": "Dicle kıvrımındaki Kut: dışarıdan yardım bekleyen garnizon"
+    },
+    {
+      "src": "img/005-kut-ul-amare-kusatmasi-1915-1916/02.jpg",
+      "alt": "Nehirle çevrili kasaba",
+      "caption": "Üç yanı nehirle çevrili kasaba hem kale hem tuzak oldu"
+    },
+    {
+      "src": "img/005-kut-ul-amare-kusatmasi-1915-1916/03.jpg",
+      "alt": "Kuşatmada kış ve kıtlık",
+      "caption": "Kış, hastalık ve azalan erzak"
+    }
+  ],
+  "youtube_id": "hzD1TvJ2AxA",
+  "instagram_url": "https://www.instagram.com/reel/DgpFvQqMiWX/",
+  "sources": [
+    {
+      "title": "TDV İslâm Ansiklopedisi: Kûtülamâre",
+      "url": "https://islamansiklopedisi.org.tr/kutulamare"
+    },
+    {
+      "title": "Britannica: Siege of Kut",
+      "url": "https://www.britannica.com/event/Siege-of-Kut"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Kut'ül Amare kuşatması kaç gün sürdü?",
+      "options": [
+        "47",
+        "97",
+        "147",
+        "247"
+      ],
+      "answer": 2,
+      "explain": "Kuşatma Aralık 1915'ten 29 Nisan 1916'ya kadar 147 gün sürdü."
+    },
+    {
+      "q": "İngiliz garnizonunun teslim olmasının asıl sebebi neydi?",
+      "options": [
+        "Cephanenin bitmesi",
+        "Erzakın tükenmesi",
+        "Komutanın ölmesi",
+        "Nehrin taşması"
+      ],
+      "answer": 1,
+      "explain": "Dışarıdan yardım ulaşamadı; yiyecek bitince garnizon teslim oldu."
+    },
+    {
+      "q": "Garnizon hangi tarihte teslim oldu?",
+      "options": [
+        "18 Mart 1915",
+        "29 Nisan 1916",
+        "30 Ağustos 1922",
+        "11 Kasım 1918"
+      ],
+      "answer": 1,
+      "explain": "Teslim 29 Nisan 1916 tarihinde gerçekleşti."
+    }
+  ]
+}

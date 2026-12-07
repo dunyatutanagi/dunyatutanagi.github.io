@@ -3,8 +3,8 @@
   "title": "Tanktaki kutular ne işe yarar?",
   "topic": "Reaktif zırh",
   "series": "Nasıl çalışır?",
-  "category": "Silahlar ve teknoloji",
-  "date": "2026-12-07",
+  "category": "Silahlar",
+  "date": "2026-12-08",
   "year": 1982,
   "year_label": "1982: ilk savaş kullanımı",
   "place": "Lübnan",
@@ -26,15 +26,79 @@
     "Her kutu tek kullanımlık",
     "Karşı önlem: iki başlıklı (tandem) füzeler"
   ],
-  "images": [],
+  "images": [
+    {
+      "src": "img/001-reaktif-zirh/01.jpg",
+      "alt": "Tankın üstündeki tuğla gibi kutular: reaktif zırh",
+      "caption": "Tankın üstündeki tuğla gibi kutular: reaktif zırh"
+    },
+    {
+      "src": "img/001-reaktif-zirh/02.jpg",
+      "alt": "Her kutu ayrı bir koruma katmanıdır",
+      "caption": "Her kutu ayrı bir koruma katmanıdır"
+    },
+    {
+      "src": "img/001-reaktif-zirh/03.jpg",
+      "alt": "Tanksavar mermisi çarpınca ince bir metal jet oluşur",
+      "caption": "Tanksavar mermisi çarpınca ince bir metal jet oluşur"
+    },
+    {
+      "src": "img/001-reaktif-zirh/04.jpg",
+      "alt": "Patlayıcı katman plakaları dışarı savurur",
+      "caption": "Patlayıcı katman plakaları dışarı savurur"
+    },
+    {
+      "src": "img/001-reaktif-zirh/05.jpg",
+      "alt": "Fikir 1949, ilk savaş kullanımı 1982",
+      "caption": "Fikir 1949, ilk savaş kullanımı 1982"
+    },
+    {
+      "src": "img/001-reaktif-zirh/06.jpg",
+      "alt": "Her kutu yalnızca bir kez işe yarar",
+      "caption": "Her kutu yalnızca bir kez işe yarar"
+    }
+  ],
   "youtube_id": "",
   "instagram_url": "",
   "sources": [
-    {"title": "Wikipedia: Reactive armour", "url": "https://en.wikipedia.org/wiki/Reactive_armour"}
+    {
+      "title": "Wikipedia: Reactive armour",
+      "url": "https://en.wikipedia.org/wiki/Reactive_armour"
+    }
   ],
   "quiz": [
-    {"q": "Reaktif zırh kutusunun içinde ne vardır?", "options": ["Kum ve su", "İki metal plaka ve patlayıcı katman", "Kauçuk yastık", "Yedek mermi"], "answer": 1, "explain": "Patlayıcı katman patlayınca plakalar dışarı fırlar ve gelen metal mızrağı bozar."},
-    {"q": "Reaktif zırhı savaşta ilk kullanan ülke hangisidir?", "options": ["Sovyetler Birliği", "ABD", "İsrail", "Almanya"], "answer": 2, "explain": "İsrail, 1982 Lübnan Savaşı'nda kullandı. Fikir ise 1949'da Sovyetler Birliği'nde ortaya atılmıştı."},
-    {"q": "Bazı füzeler reaktif zırhı nasıl aşar?", "options": ["Daha yavaş uçarak", "İki patlayıcı başlık taşıyarak", "Tankın altından girerek", "Boyayı eriterek"], "answer": 1, "explain": "İlk başlık kutuyu patlatır, ikincisi asıl zırhı deler."}
+    {
+      "q": "Reaktif zırh kutusunun içinde ne vardır?",
+      "options": [
+        "Kum ve su",
+        "İki metal plaka ve patlayıcı katman",
+        "Kauçuk yastık",
+        "Yedek mermi"
+      ],
+      "answer": 1,
+      "explain": "Patlayıcı katman patlayınca plakalar dışarı fırlar ve gelen metal mızrağı bozar."
+    },
+    {
+      "q": "Reaktif zırhı savaşta ilk kullanan ülke hangisidir?",
+      "options": [
+        "Sovyetler Birliği",
+        "ABD",
+        "İsrail",
+        "Almanya"
+      ],
+      "answer": 2,
+      "explain": "İsrail, 1982 Lübnan Savaşı'nda kullandı. Fikir ise 1949'da Sovyetler Birliği'nde ortaya atılmıştı."
+    },
+    {
+      "q": "Bazı füzeler reaktif zırhı nasıl aşar?",
+      "options": [
+        "Daha yavaş uçarak",
+        "İki patlayıcı başlık taşıyarak",
+        "Tankın altından girerek",
+        "Boyayı eriterek"
+      ],
+      "answer": 1,
+      "explain": "İlk başlık kutuyu patlatır, ikincisi asıl zırhı deler."
+    }
   ]
 }
