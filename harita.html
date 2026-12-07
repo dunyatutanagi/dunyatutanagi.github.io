@@ -20,11 +20,11 @@
 <div class="bg-grid" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="index.html"><img src="logo.png" alt="">DÜNYA TUTANAĞI</a>
 <nav><a href="index.html#konular">Konular</a><a href="tarihte-bugun.html">Tarihte bugün</a><a href="haftanin-testi.html">Test</a><a href="harita.html">Harita</a><a href="zaman.html">Zaman</a></nav></header>
-<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">2 yer</p>
+<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">3 yer</p>
 <div id="map"></div></main>
 <script>
 window.addEventListener('load', function () {
-const pts = [{"id": "001-reaktif-zirh", "t": "Tanktaki kutular ne işe yarar?", "p": "Lübnan", "y": "1982", "lat": 33.85, "lon": 35.86}, {"id": "005-kut-ul-amare-kusatmasi-1915-1916", "t": "147 gün süren kuşatma: Kut'ül Amare", "p": "Kut'ül Amare, Irak", "y": "1916", "lat": 32.51, "lon": 45.82}];
+const pts = [{"id": "001-reaktif-zirh", "t": "Tanktaki kutular ne işe yarar?", "p": "Lübnan", "y": "1982", "lat": 33.85, "lon": 35.86}, {"id": "005-kut-ul-amare-kusatmasi-1915-1916", "t": "147 gün süren kuşatma: Kut'ül Amare", "p": "Kut'ül Amare, Irak", "y": "1916", "lat": 32.51, "lon": 45.82}, {"id": "007-pearl-harbor-baskini-1941", "t": "Pearl Harbor: Uçak gemileri neden limanda değildi?", "p": "Pearl Harbor, Hawaii", "y": "1941", "lat": 21.36, "lon": -157.95}];
 const m = L.map('map').setView([36, 32], 4);
 let errs = 0, osm = false;
 const carto = L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
