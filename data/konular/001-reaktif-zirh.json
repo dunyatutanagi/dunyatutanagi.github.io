@@ -56,6 +56,26 @@
       "src": "img/001-reaktif-zirh/06.jpg",
       "alt": "Her kutu yalnızca bir kez işe yarar",
       "caption": "Her kutu yalnızca bir kez işe yarar"
+    },
+    {
+      "src": "img/001-reaktif-zirh/sema-03-sandwich.jpg",
+      "alt": "İki metal plaka arasında patlayıcı katman şeması",
+      "caption": "Şema: bir kutunun içi, iki metal plaka ve arada patlayıcı katman."
+    },
+    {
+      "src": "img/001-reaktif-zirh/sema-04-jet_disrupt.jpg",
+      "alt": "Fırlayan plakaların metal jeti bozduğunu gösteren şema",
+      "caption": "Şema: fırlayan plakalar metal jeti yandan keser ve dağıtır."
+    },
+    {
+      "src": "img/001-reaktif-zirh/sema-05-danger_zone.jpg",
+      "alt": "Tankın etrafında askerler için tehlike alanı",
+      "caption": "Şema: patlama, tankın yanındaki askerler için de tehlikeli."
+    },
+    {
+      "src": "img/001-reaktif-zirh/sema-06-tandem.jpg",
+      "alt": "İki başlıklı tandem füze şeması",
+      "caption": "Şema: tandem füzede öncü başlık kutuyu patlatır, ana yük zırhı deler."
     }
   ],
   "youtube_id": "",

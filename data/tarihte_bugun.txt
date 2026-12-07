@@ -1,0 +1,166 @@
+# Tarihte bugün: AA-GG|yıl (MÖ için eksi)|olay|Vikipedi arama terimi
+# Sadece kesin bilinen askeri olaylar. Bir güne birden fazla satır eklenebilir.
+01-02|1492|Endülüs'teki son Müslüman devlet Gırnata, Kastilya ve Aragon ordularına teslim oldu.|Gırnata'nın düşüşü
+01-03|1777|Amerikan Bağımsızlık Savaşı'nda Washington, Princeton Muharebesi'nde İngilizleri yendi.|Princeton Muharebesi
+01-08|1815|New Orleans Muharebesi'nde ABD kuvvetleri İngiliz saldırısını püskürttü.|New Orleans Muharebesi
+01-09|1916|Son İtilaf askerleri Gelibolu'dan çekildi; Çanakkale kara savaşları Osmanlı zaferiyle bitti.|Gelibolu Seferi
+01-10|-49|Jül Sezar ordusuyla Rubikon Nehri'ni geçti ve Roma iç savaşı başladı.|Rubikon
+01-10|1921|Kurtuluş Savaşı'nda Birinci İnönü Muharebesi Türk ordusunun başarısıyla sonuçlandı.|Birinci İnönü Muharebesi
+01-11|1879|İngiltere ile Zulu Krallığı arasında Anglo-Zulu Savaşı başladı.|Anglo-Zulu Savaşı
+01-17|1991|Körfez Savaşı'nda Çöl Fırtınası Harekâtı'nın hava saldırıları başladı.|Çöl Fırtınası Harekâtı
+01-18|1871|Fransa-Prusya Savaşı'nın ardından Alman İmparatorluğu Versay Sarayı'nda ilan edildi.|Alman İmparatorluğu
+01-19|1915|Alman zeplinleri İngiltere'ye ilk hava saldırısını yaptı.|Zeplin
+01-21|1954|Dünyanın ilk nükleer denizaltısı USS Nautilus suya indirildi.|USS Nautilus (SSN-571)
+01-22|1517|Ridaniye Muharebesi'nde Yavuz Sultan Selim Memlük ordusunu yendi.|Ridaniye Muharebesi
+01-22|1879|İsandlwana Muharebesi'nde Zulu ordusu bir İngiliz kuvvetini yendi.|İsandlwana Muharebesi
+01-23|1968|Kuzey Kore, ABD casus gemisi USS Pueblo'yu ele geçirdi.|USS Pueblo
+01-26|1885|Sudan'da Hartum, Mehdi kuvvetlerinin eline geçti.|Hartum Kuşatması
+01-29|1856|İngiltere'nin en yüksek askeri cesaret nişanı Victoria Haçı kuruldu.|Victoria Haçı
+01-30|1968|Vietnam Savaşı'nda Tet Saldırısı başladı.|Tet Saldırısı
+01-31|1943|Stalingrad'da Alman 6. Ordusu komutanı Mareşal Paulus teslim oldu.|Stalingrad Muharebesi
+02-02|1943|Stalingrad Muharebesi son Alman birliklerinin teslim olmasıyla sona erdi.|Stalingrad Muharebesi
+02-04|1945|Roosevelt, Churchill ve Stalin savaş sonrasını konuşmak için Yalta'da buluştu.|Yalta Konferansı
+02-08|1904|Japonya'nın Port Arthur'a gece baskınıyla Rus-Japon Savaşı başladı.|Rus-Japon Savaşı
+02-10|1258|Moğol ordusu Bağdat'ı ele geçirdi; Abbasi Halifeliği yıkıldı.|Bağdat Kuşatması (1258)
+02-13|1945|Müttefik uçakları Dresden'i bombalamaya başladı.|Dresden bombardımanı
+02-15|1942|Singapur Japon ordusuna teslim oldu; İngiliz tarihinin en büyük teslimiyetlerinden biri.|Singapur Muharebesi
+02-19|1915|İtilaf donanması Çanakkale Boğazı'ndaki tabyaları bombalamaya başladı.|Çanakkale Deniz Savaşları
+02-19|1945|ABD deniz piyadeleri Iwo Jima Adası'na çıkarma yaptı.|Iwo Jima Muharebesi
+02-21|1916|Birinci Dünya Savaşı'nın en uzun muharebelerinden Verdun başladı.|Verdun Muharebesi
+02-23|1945|Iwo Jima'da Suribachi Dağı'na ABD bayrağı dikildi.|Iwo Jima'da Bayrak Dikilmesi
+02-24|2022|Rusya Ukrayna'ya geniş çaplı bir işgal başlattı.|Rusya'nın Ukrayna'yı işgali
+02-26|1815|Napolyon sürgün edildiği Elba Adası'ndan kaçtı.|Yüz Gün
+02-28|1991|Körfez Savaşı'nda ateşkes ilan edildi.|Körfez Savaşı
+03-03|1918|Brest-Litovsk Antlaşması'yla Rusya Birinci Dünya Savaşı'ndan çekildi.|Brest-Litovsk Antlaşması
+03-06|1836|Alamo Muharebesi Meksika ordusunun zaferiyle sona erdi.|Alamo Muharebesi
+03-07|1945|ABD askerleri Remagen'de Ren Nehri üzerindeki köprüyü sağlam ele geçirdi.|Ludendorff Köprüsü
+03-09|1862|Tarihin ilk zırhlı gemi çarpışması: USS Monitor ile CSS Virginia karşılaştı.|Hampton Roads Muharebesi
+03-10|1945|ABD bombardıman uçakları Tokyo'ya büyük bir yangın bombası saldırısı yaptı.|Tokyo bombardımanı
+03-16|1920|İtilaf devletleri İstanbul'u resmen işgal etti.|İstanbul'un işgali
+03-18|1915|Çanakkale Deniz Zaferi: İtilaf donanması Boğaz'ı geçemedi, üç zırhlısı battı.|18 Mart Çanakkale Deniz Zaferi
+03-20|2003|ABD öncülüğündeki koalisyon Irak'a saldırdı.|Irak'ın işgali (2003)
+03-21|1918|Almanya Batı Cephesi'nde Bahar Taarruzu'nu başlattı.|Bahar Taarruzu
+03-24|1999|NATO Yugoslavya'ya hava harekâtı başlattı.|NATO'nun Yugoslavya'yı bombalaması
+03-29|1973|Son ABD muharip birlikleri Vietnam'dan ayrıldı.|Vietnam Savaşı
+04-01|1921|İkinci İnönü Muharebesi Türk ordusunun zaferiyle sonuçlandı.|İkinci İnönü Muharebesi
+04-01|1945|ABD kuvvetleri Okinawa Adası'na çıkarma yaptı.|Okinawa Muharebesi
+04-02|1982|Arjantin Falkland Adaları'na çıkarma yaptı; Falkland Savaşı başladı.|Falkland Savaşı
+04-04|1949|NATO, Washington'da imzalanan antlaşmayla kuruldu.|NATO
+04-06|1917|ABD Almanya'ya savaş ilan ederek Birinci Dünya Savaşı'na girdi.|Birinci Dünya Savaşı
+04-09|1865|Konfederasyon generali Robert E. Lee Appomattox'ta teslim oldu.|Appomattox Court House Muharebesi
+04-12|1861|Fort Sumter'e ateş açıldı; Amerikan İç Savaşı başladı.|Fort Sumter Muharebesi
+04-16|1945|Kızıl Ordu Berlin'e yönelik son büyük taarruzunu başlattı.|Berlin Muharebesi
+04-17|1961|ABD destekli Kübalı sürgünler Domuzlar Körfezi'ne çıkarma yaptı.|Domuzlar Körfezi Çıkarması
+04-18|1942|ABD uçakları Doolittle Baskını ile Tokyo'yu ilk kez bombaladı.|Doolittle Baskını
+04-19|1775|Lexington ve Concord çatışmalarıyla Amerikan Bağımsızlık Savaşı başladı.|Lexington ve Concord Muharebeleri
+04-22|1915|Ypres'te ilk büyük çaplı zehirli gaz saldırısı yapıldı.|İkinci Ypres Muharebesi
+04-25|1915|İtilaf kuvvetleri Gelibolu Yarımadası'na çıkarma yaptı.|Gelibolu Seferi
+04-26|1937|İspanya İç Savaşı'nda Guernica kasabası bombalandı.|Guernica bombardımanı
+04-29|1916|Kut'ül Amare'de kuşatılan İngiliz kuvvetleri Osmanlı ordusuna teslim oldu.|Kut'ül Amare Kuşatması
+04-30|1975|Saygon düştü; Vietnam Savaşı sona erdi.|Saygon'un düşüşü
+05-02|1945|Berlin Kızıl Ordu'ya teslim oldu.|Berlin Muharebesi
+05-04|1942|Mercan Denizi Muharebesi başladı; uçak gemileri ilk kez birbirini görmeden savaştı.|Mercan Denizi Muharebesi
+05-07|1954|Dien Bien Phu'daki Fransız garnizonu teslim oldu.|Dien Bien Phu Muharebesi
+05-08|1945|Almanya'nın teslimiyeti yürürlüğe girdi; Avrupa'da savaş bitti.|Avrupa'da Zafer Günü
+05-10|1940|Almanya Fransa, Belçika ve Hollanda'ya saldırdı.|Fransa Muharebesi
+05-15|1919|Yunan ordusu İzmir'e çıkarma yaptı.|İzmir'in işgali
+05-16|1943|İngiliz bombardıman uçakları zıplayan bombalarla Alman barajlarına saldırdı.|Chastise Harekâtı
+05-19|1919|Mustafa Kemal Samsun'a çıktı; Kurtuluş Savaşı süreci başladı.|19 Mayıs 1919
+05-20|1941|Almanya Girit'e paraşütçülerle hava indirmesi başlattı.|Girit Muharebesi
+05-24|1941|Alman zırhlısı Bismarck, İngiliz savaş kruvazörü HMS Hood'u batırdı.|Danimarka Boğazı Muharebesi
+05-26|1940|Dunkirk'ten büyük tahliye başladı.|Dunkerque tahliyesi
+05-27|1905|Tsuşima Deniz Muharebesi'nde Japon donanması Rus filosunu yendi.|Tsuşima Muharebesi
+05-27|1941|Alman zırhlısı Bismarck İngiliz donanması tarafından batırıldı.|Bismarck (zırhlı)
+05-29|1453|Fatih Sultan Mehmed İstanbul'u fethetti.|İstanbul'un fethi
+05-31|1916|Birinci Dünya Savaşı'nın en büyük deniz savaşı Jutland başladı.|Jutland Muharebesi
+06-04|1942|Midway Deniz Muharebesi başladı; Japonya dört uçak gemisini kaybetti.|Midway Muharebesi
+06-05|1967|Altı Gün Savaşı başladı.|Altı Gün Savaşı
+06-06|1944|Müttefikler Normandiya'ya çıkarma yaptı (D-Day).|Normandiya Çıkarması
+06-13|1944|Almanya'nın V-1 uçan bombası Londra'ya ilk kez düştü.|V-1 uçan bombası
+06-14|1940|Alman ordusu Paris'e girdi.|Fransa Muharebesi
+06-15|1389|I. Kosova Meydan Muharebesi'nde Osmanlı ordusu Balkan ittifakını yendi.|I. Kosova Muharebesi
+06-17|1775|Amerikan Bağımsızlık Savaşı'nda Bunker Hill Muharebesi yapıldı.|Bunker Hill Muharebesi
+06-18|1815|Waterloo Muharebesi'nde Napolyon son kez yenildi.|Waterloo Muharebesi
+06-19|1944|Filipin Denizi Muharebesi'nde Japon deniz havacılığı ağır kayıp verdi.|Filipin Denizi Muharebesi
+06-22|1941|Almanya Barbarossa Harekâtı ile Sovyetler Birliği'ne saldırdı.|Barbarossa Harekâtı
+06-24|1812|Napolyon'un ordusu Neman Nehri'ni geçerek Rusya'yı işgale başladı.|Fransa'nın Rusya'yı işgali
+06-25|1950|Kuzey Kore Güney Kore'ye saldırdı; Kore Savaşı başladı.|Kore Savaşı
+06-28|1914|Avusturya veliahdı Franz Ferdinand Saraybosna'da öldürüldü; savaşın kıvılcımı çaktı.|Saraybosna suikastı
+07-01|1916|Somme Muharebesi başladı.|Somme Muharebesi
+07-03|1863|Gettysburg Muharebesi Birlik ordusunun zaferiyle sona erdi.|Gettysburg Muharebesi
+07-05|1943|Tarihin en büyük tank muharebelerinden Kursk başladı.|Kursk Muharebesi
+07-10|1943|Müttefikler Sicilya'ya çıkarma yaptı.|Sicilya Çıkarması
+07-14|1789|Paris halkı Bastille Hapishanesi'ni bastı.|Bastille Baskını
+07-15|1099|Birinci Haçlı Seferi'nde Haçlılar Kudüs'ü ele geçirdi.|Kudüs Kuşatması (1099)
+07-16|1945|İlk atom bombası denemesi (Trinity) New Mexico çölünde yapıldı.|Trinity (nükleer test)
+07-20|1974|Kıbrıs Barış Harekâtı başladı.|Kıbrıs Barış Harekâtı
+07-24|1923|Lozan Antlaşması imzalandı.|Lozan Antlaşması
+07-27|1953|Kore Savaşı'nda ateşkes imzalandı.|Kore Ateşkes Antlaşması
+07-28|1402|Ankara Muharebesi'nde Timur, Yıldırım Bayezid'i yendi.|Ankara Muharebesi
+07-28|1914|Avusturya-Macaristan Sırbistan'a savaş ilan etti; Birinci Dünya Savaşı başladı.|Birinci Dünya Savaşı
+08-01|1914|Almanya Rusya'ya savaş ilan etti.|Birinci Dünya Savaşı
+08-02|-216|Cannae Muharebesi'nde Hannibal Roma ordusunu kuşatarak yendi.|Cannae Muharebesi
+08-04|1914|İngiltere Almanya'ya savaş ilan etti.|Birinci Dünya Savaşı
+08-06|1945|Hiroşima'ya atom bombası atıldı.|Hiroşima ve Nagazaki'ye atom bombası atılması
+08-07|1942|ABD deniz piyadeleri Guadalcanal'a çıkarma yaptı.|Guadalcanal Seferi
+08-09|1945|Nagazaki'ye atom bombası atıldı.|Hiroşima ve Nagazaki'ye atom bombası atılması
+08-10|1915|Mustafa Kemal Conkbayırı'nda karşı taarruzla İngiliz kuvvetlerini geri attı.|Conkbayırı
+08-14|1974|Kıbrıs Barış Harekâtı'nın ikinci aşaması başladı.|Kıbrıs Barış Harekâtı
+08-15|1945|Japonya teslim olacağını açıkladı.|Japonya'nın teslim olması
+08-19|1942|Müttefikler Fransa kıyısındaki Dieppe'ye baskın çıkarması yaptı.|Dieppe Baskını
+08-20|1968|Varşova Paktı orduları Çekoslovakya'yı işgal etti.|Çekoslovakya'nın işgali
+08-23|1514|Çaldıran Muharebesi'nde Yavuz Sultan Selim Safevi ordusunu yendi.|Çaldıran Muharebesi
+08-23|1921|Sakarya Meydan Muharebesi başladı.|Sakarya Meydan Muharebesi
+08-24|1516|Mercidabık Muharebesi'nde Osmanlı ordusu Memlükleri yendi.|Mercidabık Muharebesi
+08-24|1814|İngiliz askerleri Washington'a girip Beyaz Saray'ı yaktı.|Washington'un yakılması
+08-25|1944|Paris Alman işgalinden kurtarıldı.|Paris'in kurtuluşu
+08-26|1071|Malazgirt Meydan Muharebesi'nde Sultan Alparslan Bizans ordusunu yendi.|Malazgirt Meydan Muharebesi
+08-26|1922|Büyük Taarruz başladı.|Büyük Taarruz
+08-29|1526|Mohaç Meydan Muharebesi'nde Kanuni Sultan Süleyman Macar ordusunu yendi.|Mohaç Muharebesi
+08-30|1922|Başkomutanlık Meydan Muharebesi Türk ordusunun zaferiyle sonuçlandı.|Başkomutanlık Meydan Muharebesi
+09-01|1939|Almanya Polonya'ya saldırdı; İkinci Dünya Savaşı başladı.|Polonya'nın işgali
+09-02|-31|Aktium Deniz Muharebesi'nde Octavianus, Antonius ve Kleopatra'yı yendi.|Aktium Muharebesi
+09-02|1945|Japonya USS Missouri zırhlısında teslim belgesini imzaladı.|Japonya'nın teslim olması
+09-03|1939|İngiltere ve Fransa Almanya'ya savaş ilan etti.|İkinci Dünya Savaşı
+09-06|1914|Birinci Marne Muharebesi başladı; Alman ilerleyişi Paris önünde durduruldu.|Birinci Marne Muharebesi
+09-07|1940|Alman hava kuvvetleri Londra'yı sistemli olarak bombalamaya başladı (Blitz).|Blitz
+09-08|1941|Alman ordusu Leningrad kuşatmasını başlattı.|Leningrad Kuşatması
+09-09|1922|Türk ordusu İzmir'e girdi.|İzmir'in kurtuluşu
+09-12|1683|II. Viyana Kuşatması Osmanlı ordusunun yenilgisiyle sona erdi.|II. Viyana Kuşatması
+09-13|1921|Sakarya Meydan Muharebesi Türk ordusunun zaferiyle sona erdi.|Sakarya Meydan Muharebesi
+09-14|1812|Napolyon Moskova'ya girdi.|Fransa'nın Rusya'yı işgali
+09-15|1940|Britanya Muharebesi'nin en büyük hava çarpışmaları yaşandı.|Britanya Muharebesi
+09-17|1176|Miryokefalon Muharebesi'nde Anadolu Selçukluları Bizans ordusunu yendi.|Miryokefalon Muharebesi
+09-17|1944|Müttefikler Hollanda'da Market Garden Harekâtı'nı başlattı.|Market Garden Harekâtı
+09-22|1980|Irak'ın saldırısıyla İran-Irak Savaşı başladı.|İran-Irak Savaşı
+09-25|1396|Niğbolu Muharebesi'nde Yıldırım Bayezid Haçlı ordusunu yendi.|Niğbolu Muharebesi
+09-28|1538|Preveze Deniz Muharebesi'nde Barbaros Hayreddin Paşa Haçlı donanmasını yendi.|Preveze Deniz Muharebesi
+10-02|1187|Selahaddin Eyyubi Kudüs'ü ele geçirdi.|Kudüs Kuşatması (1187)
+10-06|1923|Türk ordusu İstanbul'a girdi.|İstanbul'un kurtuluşu
+10-07|1571|İnebahtı Deniz Muharebesi'nde Kutsal İttifak donanması Osmanlı donanmasını yendi.|İnebahtı Deniz Muharebesi
+10-14|1066|Hastings Muharebesi'nde Normanlar İngiltere'yi fethetti.|Hastings Muharebesi
+10-19|1781|Yorktown'da İngiliz ordusu teslim oldu; Amerikan Bağımsızlık Savaşı fiilen bitti.|Yorktown Kuşatması
+10-21|1805|Trafalgar Deniz Muharebesi'nde Amiral Nelson Fransız-İspanyol donanmasını yendi.|Trafalgar Muharebesi
+10-23|1942|İkinci El Alamein Muharebesi başladı.|İkinci El Alamein Muharebesi
+10-24|1944|Tarihin en büyük deniz savaşlarından Leyte Körfezi Muharebesi sürüyordu.|Leyte Körfezi Muharebesi
+10-25|1415|Azincourt Muharebesi'nde İngiliz okçuları Fransız ordusunu yendi.|Azincourt Muharebesi
+10-25|1854|Kırım Savaşı'nda Balaklava'da Hafif Süvari Tugayı'nın hücumu yaşandı.|Balaklava Muharebesi
+10-30|1918|Mondros Mütarekesi imzalandı; Osmanlı Devleti savaştan çekildi.|Mondros Mütarekesi
+11-08|1942|Müttefikler Kuzey Afrika'ya Meşale Harekâtı ile çıkarma yaptı.|Meşale Harekâtı
+11-09|1989|Berlin Duvarı yıkıldı; Soğuk Savaş'ın sonu yaklaştı.|Berlin Duvarı
+11-10|1444|Varna Muharebesi'nde II. Murad Haçlı ordusunu yendi.|Varna Muharebesi
+11-11|1918|Compiègne'de imzalanan ateşkesle Birinci Dünya Savaşı'nda çatışmalar durdu.|Compiègne Mütarekesi
+11-13|1918|İtilaf donanması İstanbul'a girdi.|İstanbul'un işgali
+11-14|1940|Alman uçakları Coventry şehrini bombaladı.|Coventry bombardımanı
+11-19|1942|Kızıl Ordu Stalingrad'da Uranüs Harekâtı ile karşı taarruza geçti.|Uranüs Harekâtı
+11-20|1917|Cambrai Muharebesi'nde tanklar ilk kez büyük kütleler halinde kullanıldı.|Cambrai Muharebesi (1917)
+11-27|1095|Papa II. Urbanus Clermont'ta Birinci Haçlı Seferi çağrısı yaptı.|Birinci Haçlı Seferi
+11-30|1939|Sovyetler Birliği Finlandiya'ya saldırdı; Kış Savaşı başladı.|Kış Savaşı
+12-02|1805|Austerlitz Muharebesi'nde Napolyon Rus ve Avusturya ordularını yendi.|Austerlitz Muharebesi
+12-07|1941|Japonya Pearl Harbor'daki ABD donanmasına baskın düzenledi.|Pearl Harbor Baskını
+12-11|1941|Almanya ve İtalya ABD'ye savaş ilan etti.|İkinci Dünya Savaşı
+12-13|1937|Japon ordusu Çin'in başkenti Nanjing'i ele geçirdi.|Nankin Katliamı
+12-16|1944|Almanya Ardennes'de son büyük taarruzunu başlattı (Bulge Muharebesi).|Ardennes Taarruzu
+12-20|1989|ABD Panama'ya askeri müdahalede bulundu.|ABD'nin Panama'yı işgali
+12-22|1914|Kafkas Cephesi'nde Sarıkamış Harekâtı başladı.|Sarıkamış Harekâtı
+12-24|1979|Sovyet ordusu Afganistan'a girdi.|Sovyet-Afgan Savaşı

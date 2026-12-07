@@ -7,7 +7,8 @@
 <meta name="description" content="Askeri tarih olaylarının haritası.">
 <meta property="og:title" content="Harita | Dünya Tutanağı">
 <meta property="og:description" content="Askeri tarih olaylarının haritası.">
-<meta property="og:image" content="https://dunyatutanagi.github.io/logo.png">
+<meta property="og:image" content="https://dunyatutanagi.github.io/assets/icon-512.png">
+<meta property="og:url" content="https://dunyatutanagi.github.io/harita.html">
 <meta name="theme-color" content="#0f1e1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.png">
@@ -18,16 +19,20 @@
 <body>
 <div class="bg-grid" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="index.html"><img src="logo.png" alt="">DÜNYA TUTANAĞI</a>
-<nav><a href="index.html">Konular</a><a href="harita.html">Harita</a><a href="zaman.html">Zaman çizelgesi</a></nav></header>
-<main class="wide"><h1>Harita</h1><p>Konuların geçtiği yerler. Bir noktaya dokun, konuyu aç. (2 yer)</p>
-<div id="map"></div></main>
+<nav><a href="index.html#konular">Konular</a><a href="tarihte-bugun.html">Tarihte bugün</a><a href="haftanin-testi.html">Test</a><a href="harita.html">Harita</a><a href="zaman.html">Zaman</a></nav></header>
+<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">Konuların geçtiği yerler. Bir noktaya dokun, konuyu aç. Her yeni videoyla yeni noktalar ekleniyor. (2 yer)</p>
+<div id="map" class="up d3"></div></main>
 <script>
+window.addEventListener('load', function () {
 const pts = [{"id": "001-reaktif-zirh", "t": "Tanktaki kutular ne işe yarar?", "p": "Lübnan", "y": "1982", "lat": 33.85, "lon": 35.86}, {"id": "005-kut-ul-amare-kusatmasi-1915-1916", "t": "147 gün süren kuşatma: Kut'ül Amare", "p": "Kut'ül Amare, Irak", "y": "1916", "lat": 32.51, "lon": 45.82}];
-const m = L.map('map').setView([38, 30], 3);
-L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap'}).addTo(m);
+const m = L.map('map').setView([36, 32], 4);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {maxZoom: 18, attribution: '&copy; OpenStreetMap &copy; CARTO'}).addTo(m);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-pts.forEach(p => L.marker([p.lat, p.lon]).addTo(m).bindPopup(`<b>${esc(p.t)}</b><br>${esc(p.p)} ${esc(p.y)}<br><a href="konu/${esc(p.id)}.html">Konuyu aç</a>`));
+const icon = L.divIcon({className: 'pin', html: '<span></span>', iconSize: [22, 22]});
+pts.forEach(p => L.marker([p.lat, p.lon], {icon}).addTo(m).bindPopup(`<b>${esc(p.t)}</b><br>${esc(p.p)} ${esc(p.y)}<br><a href="konu/${esc(p.id)}.html">Konuyu aç</a>`));
+});
 </script>
 <footer><a href="gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="https://www.instagram.com/dunyatutanagi/">Instagram</a> · © Dünya Tutanağı</footer>
+<script src="assets/site.js"></script>
 </body>
 </html>
