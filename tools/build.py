@@ -82,7 +82,7 @@ def load_today_events():
             continue
         parts = line.split("|")
         md, y, text, term = parts[:4]
-        x = {"md": md, "y": int(y), "yt": year_text(y), "t": text, "q": term, "w": wiki(term)}
+        x = {"md": md, "y": int(y), "yt": year_text(y), "t": text, "q": term}
         if len(parts) > 4 and parts[4].strip():
             x["k"] = parts[4].strip()
         ev.append(x)
@@ -165,7 +165,7 @@ def card(d, up="", events=()):
 
 
 def today_block(events, items, up="", big=False):
-    """Günün olayı. HTML derleme günüyle gelir; tarayıcı kendi tarihine göre yeniden çizer ve Vikipedi'den fotoğraf çeker."""
+    """Günün olayı. HTML derleme günüyle gelir; tarayıcı kendi tarihine göre yeniden çizer. Dış siteye bağlantı yok."""
     md = NOW.strftime("%m-%d")
     todays = [x for x in events if x["md"] == md] or [x for x in events if x["md"] > md][:1] or events[:1]
     x = todays[0]
@@ -176,7 +176,7 @@ def today_block(events, items, up="", big=False):
 <div class="tday-img"><img alt="" hidden><span class="tday-year">{e(x["yt"])}</span></div>
 <div class="tday-body"><p class="kicker"><span class="tday-label">Tarihte bugün</span> · <span class="tday-date">{NOW.day} {AYLAR[NOW.month - 1]}</span></p>
 <h2 class="tday-text">{e(x["t"])}</h2><p class="tday-ext"></p>
-<div class="tday-links"><a class="btn tday-more" href="{e(x["w"])}" rel="nofollow">Devamını oku</a></div>
+<div class="tday-links"><a class="btn tday-more" href="#" hidden>Videoyu izle</a></div>
 <div class="tday-dots"></div>{nav}</div></section>"""
 
 
@@ -282,7 +282,14 @@ def build_konu(d, items, events):
             body_html += fig(im)
     facts = "".join(f"<li>{e(f)}</li>" for f in d.get("key_facts", []))
     facts = f'<aside class="facts reveal"><b>Kısaca</b><ul>{facts}</ul></aside>' if facts else ""
-    src = "".join(f'<li><a href="{e(s["url"])}" rel="nofollow">{e(s.get("title", s["url"]))}</a></li>' for s in d.get("sources", []))
+    # Kaynaklar düz yazı (dış bağlantı yok); Vikipedi kaynak sayılmaz
+    seen, src = set(), ""
+    for s_ in d.get("sources", []):
+        t = (s_.get("title") or "").strip()
+        if not t or "wiki" in (t + s_.get("url", "")).lower() or t in seen:
+            continue
+        seen.add(t)
+        src += f"<li>{e(t)}</li>"
     quiz = ""
     if d.get("quiz"):
         qs = [dict(q, topic=d.get("title", ""), id=d["id"]) for q in d["quiz"]]
@@ -297,7 +304,7 @@ def build_konu(d, items, events):
 <h1 class="up d2">{e(d.get('title', ''))}</h1>
 <p class="lead up d3">{e(d.get('summary', ''))}</p>
 {hero}{video}{insta}{facts}{body_html}{quiz}
-<section class="sources"><h2>Kaynaklar</h2><ul>{src}</ul></section>
+{f'<section class="sources"><h2>Kaynaklar</h2><ul>{src}</ul></section>' if src else ''}
 {follow_card(up)}
 {more_html}
 <p><a href="{up}index.html#konular">← Tüm konular</a></p>
@@ -349,7 +356,7 @@ def build_timeline(items, events):
     rows = [(int(d["year"]), 0, f"""<li class="reveal own"><span class="yr">{e(year_text(d['year']))}</span><a href="konu/{e(d['id'])}.html"><b>{e(d.get('title', ''))}</b></a>
 <small>{e(d.get('year_label', '') or d.get('place', ''))}</small></li>""") for d in items if d.get("year") not in (None, "")]
     rows += [(x["y"], 1, f"""<li class="reveal"><span class="yr">{e(x['yt'])}</span><span>{e(x['t'])}</span>
-<small>{int(x['md'][3:])} {AYLAR[int(x['md'][:2]) - 1]} · <a href="{e(x['w'])}" rel="nofollow">Vikipedi</a></small></li>""") for x in events]
+<small>{int(x['md'][3:])} {AYLAR[int(x['md'][:2]) - 1]}</small></li>""") for x in events]
     rows.sort(key=lambda r: (r[0], r[1]))
     body = f"""<main><h1 class="up d1">Zaman çizelgesi</h1><p class="up d2">MÖ 216'dan bugüne.</p>
 <ol class="tl">{"".join(r[2] for r in rows)}</ol></main>"""
@@ -363,7 +370,7 @@ def build_today(events, items):
     cal = ""
     for m in range(1, 13):
         lis = "".join(f'<li data-md="{x["md"]}"><button class="d" data-md="{x["md"]}">{int(x["md"][3:])} {AYLAR[m - 1]}</button><b>{e(x["yt"])}</b> {e(x["t"])} '
-                      + (f'<a class="own" href="konu/{e(x["k"])}.html">Videosu var ▶</a>' if x.get("k") else f'<a href="{e(x["w"])}" rel="nofollow">Oku</a>') + '</li>'
+                      + (f'<a class="own" href="konu/{e(x["k"])}.html">Videosu var ▶</a>' if x.get("k") else '') + '</li>'
                       for x in by_month.get(m, []))
         cal += f'<details class="month reveal" data-m="{m:02d}"><summary>{AYLAR[m - 1]} <small>{len(by_month.get(m, []))} olay</small></summary><ul>{lis}</ul></details>'
     body = f"""<main><p class="datebar up d1"><span class="live"></span><span class="todaystr">{NOW.day} {AYLAR[NOW.month - 1]} {NOW.year}</span></p>

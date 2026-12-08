@@ -124,7 +124,7 @@ window.dtSparkle = function () {
   }
 })();
 
-// Tarihte bugün: günün tarihine göre olay, Vikipedi fotoğrafı ve özeti; birden fazla olay varsa döner
+// Tarihte bugün: günün tarihine göre olay; birden fazla olay varsa döner
 (function () {
   const AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const GUN = ['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'];
@@ -136,20 +136,7 @@ window.dtSparkle = function () {
   const ev = D.ev, up = D.up || '', cache = {};
   const $ = s => box.querySelector(s);
   const img = $('.tday-img img');
-  async function wiki(term) {
-    if (cache[term]) return cache[term];
-    const key = 'wk:' + term;
-    try { const c = sessionStorage.getItem(key); if (c) return cache[term] = JSON.parse(c); } catch (_) {}
-    const u = 'https://tr.wikipedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrlimit=1&gsrsearch=' + encodeURIComponent(term) +
-      '&prop=pageimages|extracts|info&inprop=url&exintro=1&explaintext=1&exsentences=2&piprop=thumbnail&pithumbsize=1000';
-    try {
-      const r = await (await fetch(u)).json();
-      const p = r.query && Object.values(r.query.pages)[0];
-      const out = p ? { img: p.thumbnail && p.thumbnail.source, ext: p.extract || '', url: p.fullurl } : {};
-      try { sessionStorage.setItem(key, JSON.stringify(out)); } catch (_) {}
-      return cache[term] = out;
-    } catch (_) { return {}; }
-  }
+  async function wiki() { return {}; }  // dış kaynak yok: metin bizim
   let day = new Date(now), list = [], idx = 0, timer = null;
   function eventsFor(d) {
     const md = pad(d.getMonth() + 1) + '-' + pad(d.getDate());
@@ -170,8 +157,8 @@ window.dtSparkle = function () {
     $('.tday-ext').textContent = '';
     const k = x.k && D.konu[x.k];
     const more = $('.tday-more');
-    if (k) { more.href = up + 'konu/' + x.k + '.html'; more.textContent = 'Videoyu izle'; more.removeAttribute('rel'); }
-    else { more.href = x.w; more.textContent = 'Devamını oku'; more.rel = 'nofollow'; }
+    if (k) { more.href = up + 'konu/' + x.k + '.html'; more.textContent = 'Videoyu izle'; more.hidden = false; }
+    else { more.hidden = true; more.removeAttribute('href'); }
     $('.tday-dots').innerHTML = list.length > 1 ? list.map((_, j) => `<button class="${j === i ? 'on' : ''}" data-i="${j}" aria-label="Olay ${j + 1}"></button>`).join('') : '';
     $('.tday-dots').querySelectorAll('button').forEach(b => b.onclick = () => { show(+b.dataset.i); loop(); });
     setTimeout(() => box.classList.remove('swap'), 350);
