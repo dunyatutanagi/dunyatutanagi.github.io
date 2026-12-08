@@ -1,11 +1,6 @@
 [
   {
     "series": "Nasıl çalışır?",
-    "topic": "Reaktif zırh",
-    "angle": "Tanklardaki tuğla gibi kutular ne işe yarar?"
-  },
-  {
-    "series": "Nasıl çalışır?",
     "topic": "Gece görüş dürbünü",
     "angle": "Işık güçlendirme ile termal kamera farkı"
   },
@@ -28,5 +23,10 @@
     "series": "Nasıl çalışır?",
     "topic": "Sonar nasıl çalışır?",
     "angle": "Denizaltılar suyun altında nasıl 'görür'?"
+  },
+  {
+    "series": "Dünyayı değiştiren felaketler",
+    "topic": "Halifax patlaması (1917)",
+    "angle": "Limanda çarpışan cephane gemisi: nükleer öncesi en büyük insan yapımı patlama ve doğan acil durum dersleri."
   }
 ]
