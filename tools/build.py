@@ -20,7 +20,7 @@ DATA = ROOT / "data"
 OUT_KONU = ROOT / "konu"
 SITE = "https://dunyatutanagi.github.io"
 INSTAGRAM = "https://www.instagram.com/dunyatutanagi/"
-YOUTUBE = ""  # kanal linki belli olunca eklenecek
+YOUTUBE = "https://www.youtube.com/@dunyatutanagi"
 TZ = dt.timezone(dt.timedelta(hours=3))  # İstanbul
 AYLAR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 SERIES = [
@@ -122,7 +122,7 @@ def page(title, body, desc="", depth=0, extra_head="", path=""):
 <header class="top"><a class="brand" href="{up}index.html"><img src="{up}logo.png" alt="">DÜNYA TUTANAĞI</a>
 <nav><a href="{up}index.html#konular">Konular</a><a href="{up}tarihte-bugun.html">Tarihte bugün</a><a href="{up}haftanin-testi.html">Test</a><a href="{up}harita.html">Harita</a><a href="{up}zaman.html">Zaman</a></nav></header>
 {body}
-<footer><a href="{up}gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="{INSTAGRAM}">Instagram</a> · © Dünya Tutanağı</footer>
+<footer><a href="{up}gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="{INSTAGRAM}">Instagram</a> · <a href="{YOUTUBE}">YouTube</a> · © Dünya Tutanağı</footer>
 <script src="{up}assets/site.js"></script>
 </body>
 </html>
@@ -239,7 +239,7 @@ def build_index(items, events, soon):
 <div><h1 class="up d1"><span class="stamp">DÜNYA TUTANAĞI</span></h1><p class="sub up d2"><span id="typer" data-text="Askeri tarih, bir dakikada.">Askeri tarih, bir dakikada.</span><span class="caret"></span></p>
 <p class="up d3">Savaşlar, silahlar, taktikler ve tarihin dönüm noktaları.</p>
 <div class="stats up d4"><div><b data-count="{len(items)}">0</b><span>konu</span></div><div><b data-count="{nvid}">0</b><span>video</span></div><div><b data-count="{sum(len(d.get('quiz', [])) for d in items)}">0</b><span>soru</span></div></div>
-<div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn ghost" href="#konular">Konular</a></div></div></section>
+<div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn" href="{YOUTUBE}">YouTube</a><a class="btn ghost" href="#konular">Konular</a></div></div></section>
 <div class="duo">{feat}
 <a class="weekly reveal" href="haftanin-testi.html"><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3><span class="btn">Başla</span></a></div>
 <div class="marquee" aria-hidden="true"><div>{MARQ}{MARQ}</div></div>
