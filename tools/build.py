@@ -311,20 +311,35 @@ def build_konu(d, items, events):
 def build_map(items):
     pts = [{"id": d["id"], "t": d.get("title", ""), "p": d.get("place", ""), "y": year_text(d.get("year")),
             "lat": d["lat"], "lon": d["lon"]} for d in items if d.get("lat") is not None and d.get("lon") is not None]
-    head = '<link rel="stylesheet" href="assets/leaflet/leaflet.css"><script src="assets/leaflet/leaflet.js"></script>'
-    body = f"""<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">{len(pts)} yer</p>
-<div id="map"></div></main>
+    # Harita dış sunucuya (karo servisine) bağlı değil: kara şekilleri assets/kara.js içinde (Natural Earth, kamu malı).
+    head = '<link rel="stylesheet" href="assets/leaflet/leaflet.css"><script src="assets/leaflet/leaflet.js"></script><script src="assets/kara.js"></script>'
+    lst = "".join(f'<li><a href="konu/{e(p["id"])}.html"><b>{e(p["y"])}</b> {e(p["t"])} <span>{e(p["p"])}</span></a></li>' for p in sorted(pts, key=lambda x: str(x["y"])))
+    body = f"""<main class="wide"><h1 class="up d1">Harita</h1><p class="up d2">{len(pts)} yer. Bir noktaya dokun, konuyu aç.</p>
+<div id="map" class="savas-haritasi"></div>
+<ul class="maplist">{lst}</ul></main>
 <script>
 window.addEventListener('load', function () {{
 const pts = {json.dumps(pts, ensure_ascii=False)};
-const m = L.map('map').setView([36, 32], 4);
-let errs = 0, osm = false;
-const carto = L.tileLayer('https://{{s}}.basemaps.cartocdn.com/dark_all/{{z}}/{{x}}/{{y}}{{r}}.png', {{maxZoom: 18, attribution: '&copy; OpenStreetMap &copy; CARTO'}}).addTo(m);
-carto.on('tileerror', () => {{ if (++errs > 3 && !osm) {{ osm = true; m.removeLayer(carto);
-  L.tileLayer('https://tile.openstreetmap.org/{{z}}/{{x}}/{{y}}.png', {{maxZoom: 18, className: 'osm-dark', attribution: '&copy; OpenStreetMap'}}).addTo(m); }} }});
+const m = L.map('map', {{zoomSnap: .25, minZoom: 2, maxZoom: 9, worldCopyJump: true, attributionControl: true, preferCanvas: true}});
+m.attributionControl.setPrefix(false).addAttribution('Kıyılar: Natural Earth');
+const grat = [];
+for (let x = -180; x <= 180; x += 15) grat.push([[-85, x], [85, x]]);
+for (let y = -75; y <= 75; y += 15) grat.push([[y, -180], [y, 180]]);
+L.polyline(grat, {{color: '#2d4a48', weight: 1, opacity: .55, interactive: false}}).addTo(m);
+if (window.DT_KARA) {{
+  L.geoJSON(DT_KARA, {{interactive: false, style: {{color: '#f6c14e', weight: 3.5, opacity: .12, fillOpacity: 0}}}}).addTo(m);
+  L.geoJSON(DT_KARA, {{interactive: false, style: {{color: '#c9a24a', weight: 1, opacity: .9, fillColor: '#24362c', fillOpacity: 1}}}}).addTo(m);
+}}
 const esc = s => String(s).replace(/[&<>"]/g, c => ({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}}[c]));
-const icon = L.divIcon({{className: 'pin', html: '<span></span>', iconSize: [22, 22]}});
-pts.forEach(p => L.marker([p.lat, p.lon], {{icon}}).addTo(m).bindPopup(`<b>${{esc(p.t)}}</b><br>${{esc(p.p)}} ${{esc(p.y)}}<br><a href="konu/${{esc(p.id)}}.html">Konuyu aç</a>`));
+const ll = [];
+pts.forEach(p => {{
+  const icon = L.divIcon({{className: 'pin', html: `<span></span><em>${{esc(p.y)}}</em>`, iconSize: [22, 22], iconAnchor: [11, 11]}});
+  L.marker([p.lat, p.lon], {{icon}}).addTo(m).bindPopup(`<b>${{esc(p.t)}}</b><br>${{esc(p.p)}} · ${{esc(p.y)}}<br><a href="konu/${{esc(p.id)}}.html">Konuyu aç →</a>`);
+  ll.push([p.lat, p.lon]);
+}});
+if (ll.length > 1) m.fitBounds(ll, {{padding: [40, 40], maxZoom: 5}}); else m.setView(ll[0] || [36, 32], 4);
+const lbl = () => m.getContainer().classList.toggle('etiketli', m.getZoom() >= 4);
+m.on('zoomend', lbl); lbl();
 }});
 </script>"""
     return page("Harita | Dünya Tutanağı", body, "Askeri tarih olaylarının haritası.", extra_head=head, path="harita.html")
