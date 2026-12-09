@@ -1,0 +1,84 @@
+{
+  "id": "008-gece-gorus-durbunu",
+  "title": "Zifiri Karanlıkta Nasıl Görürüz?",
+  "topic": "Gece görüş dürbünü",
+  "series": "Nasıl çalışır?",
+  "category": "Silahlar ve teknoloji",
+  "date": "2026-12-09",
+  "year": 1965,
+  "year_label": "1965: Gece görüş ve termal teknolojilerin askerî gelişimi",
+  "place": "Fort Belvoir, Virginia",
+  "lat": 38.7189,
+  "lon": -77.1403,
+  "summary": "Gece savaşlarında insan gözünün yetersiz kalması, ışık güçlendirme ve termal kamera gibi optik teknolojilerin geliştirilmesini zorunlu kılmıştır. Bu iki sistem, ortamdaki cılız ışığı çoğaltarak veya doğrudan vücut ısısını algılayarak karanlıkta net bir görüş sağlar.",
+  "article": [
+    "İnsan gözü karanlıkta neredeyse kördür ve bu durum gece yürütülen askerî harekâtlarda büyük bir tehlike oluşturur. Zifiri karanlıkta gizlenen bir hedefi tespit edebilmek amacıyla çeşitli optik yöntemler geliştirilmiştir.",
+    "Karanlığa karşı bulunan ilk etkili çözüm ışık güçlendirme teknolojisi olmuştur. Bu sistem, yıldızlardan ve gökyüzünden gelen en cılız ışık parçacıklarını toplayarak cihazın içerisinde elektronlara dönüştürür.",
+    "Hızlanan elektronlar özel bir ekrana çarparak hedefin parlak ve net bir görüntüsünü ortaya çıkarır. Bu cihazların sunduğu görüntünün yeşil renkte olmasının özel bir nedeni vardır: İnsan gözü diğer renklere kıyasla en çok yeşilin tonlarını ayırt edebilmektedir.",
+    "Işık güçlendirici sistemler az da olsa bir ortam ışığına ihtiyaç duyar. Ortamda hiç ışık bulunmadığında ya da yoğun sis gibi engelleyiciler devreye girdiğinde bu teknoloji yetersiz kalmaya başlar.",
+    "Bu noktada termal kameralar devreye girer. Termal sistemler ortamdaki ışığı değil, doğrudan nesnelerin ve canlıların yaydığı vücut ısısını algılar.",
+    "Termal kameralar sayesinde sıcak bir beden, soğuk arka plan karşısında parlayan belirgin bir siluet hâline gelir. Dumanın ve sisin ardını dahi gösterebilen bu teknoloji, ışık güçlendirmeyle birlikte gece savaşlarının kurallarını temelden değiştirmiştir."
+  ],
+  "key_facts": [
+    "Işık güçlendirme teknolojisi ortamdaki zayıf ışığı elektronlara çevirerek ekranda parlak görüntü oluşturur.",
+    "Gece görüş cihazlarında yeşil renk tercih edilir; çünkü insan gözü en çok yeşilin tonlarını ayırt edebilir.",
+    "Termal kameralar ışık yerine hedeflerin yaydığı vücut ısısını tespit eder.",
+    "Işık güçlendiriciler siste zorlanırken termal sistemler dumanın ve sisin arkasını dahi görebilir."
+  ],
+  "images": [
+    {
+      "src": "img/008-gece-gorus-durbunu/01.jpg",
+      "alt": "Gece görüş dürbünü",
+      "caption": "Gece görüş dürbünü: videodan kare"
+    },
+    {
+      "src": "img/008-gece-gorus-durbunu/02.jpg",
+      "alt": "Gece görüş dürbünü",
+      "caption": "Gece görüş dürbünü: videodan kare"
+    },
+    {
+      "src": "img/008-gece-gorus-durbunu/03.jpg",
+      "alt": "Gece görüş dürbünü",
+      "caption": "Gece görüş dürbünü: videodan kare"
+    }
+  ],
+  "youtube_id": "N3YBJNwCeiY",
+  "instagram_url": "https://www.instagram.com/reel/DgvC3FwyDgq/",
+  "sources": [],
+  "quiz": [
+    {
+      "q": "Işık güçlendirme teknolojisinde cihazın ekranı neden özellikle yeşil renkte görüntü verir?",
+      "options": [
+        "Yeşil ışığın sisten daha kolay geçmesi nedeniyle",
+        "İnsan gözünün en çok yeşilin tonlarını ayırt edebilmesi nedeniyle",
+        "Cihazın daha az enerji harcamasını sağlamak için",
+        "Düşman sensörleri tarafından fark edilmemesi için"
+      ],
+      "answer": 1,
+      "explain": "İnsan gözü diğer renklere göre en fazla yeşil rengin tonlarını ayırt edebildiği için ışık güçlendirme ekranlarında yeşil görüntü kullanılır."
+    },
+    {
+      "q": "Ortamda hiç ışık bulunmadığında veya yoğun duman olduğunda hangi teknoloji hedefleri görmeyi sağlar?",
+      "options": [
+        "Işık güçlendirici",
+        "Yıldız ışığı filtreleri",
+        "Termal kamera",
+        "Optik büyüteç"
+      ],
+      "answer": 2,
+      "explain": "Termal kameralar ışığa ihtiyaç duymadan doğrudan vücut ısısını algılar ve dumanın arkasını bile gösterebilir."
+    },
+    {
+      "q": "Termal kameralar hedefleri görüntülemek için temelde neyi algılar?",
+      "options": [
+        "Yıldızlardan gelen cılız ışığı",
+        "Hedefin yaydığı vücut ısısını",
+        "Elektronların ekrana çarpmasını",
+        "Havadaki ses dalgalarını"
+      ],
+      "answer": 1,
+      "explain": "Termal kameralar ortamdaki ışığı değil, canlıların veya nesnelerin yaydığı vücut ısısını algılayarak soğuk arka planda parlak bir siluet oluşturur."
+    }
+  ],
+  "turk_tarihi": false
+}

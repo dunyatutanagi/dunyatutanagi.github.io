@@ -1,10 +1,5 @@
 [
   {
-    "series": "Nasıl çalışır?",
-    "topic": "Gece görüş dürbünü",
-    "angle": "Işık güçlendirme ile termal kamera farkı"
-  },
-  {
     "series": "Tarihte bugün",
     "topic": "Z Kuvveti: Prince of Wales ve Repulse'un batışı (1941)",
     "angle": "Açık denizde hareket hâlindeki zırhlılar ilk kez yalnız uçaklarla batırıldı: zırhlı çağının sonu."
@@ -28,5 +23,10 @@
     "series": "Dünyayı değiştiren felaketler",
     "topic": "Halifax patlaması (1917)",
     "angle": "Limanda çarpışan cephane gemisi: nükleer öncesi en büyük insan yapımı patlama ve doğan acil durum dersleri."
+  },
+  {
+    "series": "X mi, Y mi?",
+    "topic": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?",
+    "angle": "Sessizlik ve menzil farkı"
   }
 ]
