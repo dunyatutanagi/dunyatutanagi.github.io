@@ -1,10 +1,5 @@
 [
   {
-    "series": "Tarihte bugün",
-    "topic": "Z Kuvveti: Prince of Wales ve Repulse'un batışı (1941)",
-    "angle": "Açık denizde hareket hâlindeki zırhlılar ilk kez yalnız uçaklarla batırıldı: zırhlı çağının sonu."
-  },
-  {
     "series": "Bir taktik, bir dakika",
     "topic": "Yanıltma: Mincemeat Harekatı",
     "angle": "Bir cesetle Nazileri kandıran İngiliz planı (görselsiz, belge odaklı)"
@@ -28,5 +23,10 @@
     "series": "X mi, Y mi?",
     "topic": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?",
     "angle": "Sessizlik ve menzil farkı"
+  },
+  {
+    "series": "Nasıl çalışır?",
+    "topic": "Radar kesit alanı ve hayalet uçaklar",
+    "angle": "Gizli uçaklar neden açılı yüzeylere sahip?"
   }
 ]

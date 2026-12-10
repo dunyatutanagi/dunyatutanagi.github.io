@@ -164,3 +164,4 @@
 12-20|1989|ABD Panama'ya askeri müdahalede bulundu.|ABD'nin Panama'yı işgali
 12-22|1914|Kafkas Cephesi'nde Sarıkamış Harekâtı başladı.|Sarıkamış Harekâtı
 12-24|1979|Sovyet ordusu Afganistan'a girdi.|Sovyet-Afgan Savaşı
+12-10|1941|10 Aralık 1941'de İngiliz donanmasının dev zırhlıları Prince of Wales ve Repulse, hava desteği olmadan yakalandıkları Japon uçakları tarafından açık denizde batırıldı.|Z Kuvveti: Prince of Wales ve Repulse'un batışı|009-z-kuvveti-prince-of-wales-ve-repulse-un-
