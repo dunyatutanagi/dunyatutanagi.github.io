@@ -1,10 +1,5 @@
 [
   {
-    "series": "Bir taktik, bir dakika",
-    "topic": "Yanıltma: Mincemeat Harekatı",
-    "angle": "Bir cesetle Nazileri kandıran İngiliz planı (görselsiz, belge odaklı)"
-  },
-  {
     "series": "Tarihte bugün",
     "topic": "River Plate Muharebesi ve Graf Spee (1939)",
     "angle": "Üç İngiliz kruvazörü bir cep zırhlısını nasıl köşeye sıkıştırdı; kaptan Langsdorff neden gemisini batırdı?"
@@ -28,5 +23,10 @@
     "series": "Nasıl çalışır?",
     "topic": "Radar kesit alanı ve hayalet uçaklar",
     "angle": "Gizli uçaklar neden açılı yüzeylere sahip?"
+  },
+  {
+    "series": "Bir taktik, bir dakika",
+    "topic": "Yanıltma: Mincemeat Harekatı",
+    "angle": "Bir cesetle Nazileri kandıran İngiliz planı (görselsiz, belge odaklı)"
   }
 ]
