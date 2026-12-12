@@ -181,6 +181,15 @@ def card(d, up="", events=()):
 <div class="thumb">{thumb(d, up)}<div class="badges">{badges}</div></div><div class="cb"><span class="meta">{e(meta)}</span><h3>{e(d.get('title', ''))}</h3><p>{e(d.get('summary', ''))}</p></div></a>"""
 
 
+def ago(y):
+    try:
+        y = int(y)
+    except (TypeError, ValueError):
+        return ""
+    n = NOW.year - y - (1 if y < 0 else 0)
+    return f"{n} yıl önce" if n > 0 else ""
+
+
 def today_block(events, items, up="", big=False):
     """Günün olayı. HTML derleme günüyle gelir; tarayıcı kendi tarihine göre yeniden çizer. Dış siteye bağlantı yok."""
     md = NOW.strftime("%m-%d")
@@ -192,7 +201,7 @@ def today_block(events, items, up="", big=False):
     data = e(json.dumps({"ev": events, "konu": konu, "up": up}, ensure_ascii=False))
     nav = '<div class="daynav"><button class="prev" aria-label="Önceki gün">‹</button><button class="go-today">Bugün</button><button class="next" aria-label="Sonraki gün">›</button></div>' if big else ""
     return f"""<section class="tday{' big' if big else ''}" data-tb="{data}">
-<div class="tday-img"><img alt="" hidden><span class="tday-year">{e(x["yt"])}</span></div>
+<div class="tday-img"><img alt="" hidden><span class="tday-ago">{ago(x["y"])}</span><span class="tday-year">{e(x["yt"])}</span></div>
 <div class="tday-body"><p class="kicker"><span class="tday-label">{lab}</span> · <span class="tday-date">{xd}</span></p>
 <h2 class="tday-text">{e(x["t"])}</h2><p class="tday-ext"></p>
 <div class="tday-links"><a class="btn tday-more" href="#" hidden>Videoyu izle</a></div>
@@ -285,7 +294,10 @@ def extras(items, events):
     bf = f"""<div class="xbox bm reveal" data-facts="{e(json.dumps(facts, ensure_ascii=False))}"><p class="kicker">Biliyor muydun?</p>
 <p class="bm-f"></p><a class="bm-l" href="#"></a><div class="bm-nav"><button type="button" class="bm-n" aria-label="Başka bir bilgi">Başka bir bilgi ↻</button></div></div>""" if facts else ""
     bw = f'<div class="xbox bw reveal"><p class="kicker">Bu hafta tarihte</p><ul>{wk}</ul><a class="more-l" href="tarihte-bugun.html">Tüm takvim →</a></div>' if wk else ""
-    return f'<section class="extras">{dq}{bf}{bw}</section>' if (dq or bf or bw) else ""
+    bd = ('<div class="xbox bday reveal"><p class="kicker">Doğum gününde tarihte</p><h3>Senin doğduğun gün neler olmuş?</h3>'
+          '<div class="bday-in"><select class="bd-d" aria-label="Gün"></select><select class="bd-m" aria-label="Ay"></select><button type="button" class="btn bd-go">Göster</button></div>'
+          '<div class="bd-out" hidden></div></div>')
+    return f'<section class="extras">{dq}{bf}{bw}</section><section class="extras2">{bd}</section>' if (dq or bf or bw) else ""
 
 
 def build_index(items, events, soon):
@@ -385,10 +397,21 @@ def build_konu(d, items, events):
         if 0 <= j < len(items):
             pn += f'<a class="pn {cls}" href="{e(items[j]["id"])}.html"><small>{lab}</small><b>{e(items[j].get("title", ""))}</b></a>'
     pn = f'<nav class="prevnext">{pn}</nav>' if pn else ""
+    where = ""
+    if d.get("lat") is not None and d.get("lon") is not None:
+        where = (f'<section class="where reveal"><h2>Nerede oldu?</h2><div class="minimap" data-lat="{d["lat"]}" data-lon="{d["lon"]}" data-up="{up}"></div>'
+                 f'<p class="where-p"><span>📍 {e(d.get("place", ""))}</span><a href="{up}harita.html">Tüm konular haritada →</a></p></section>')
+    same = [x for x in events if str(x["y"]) == str(d.get("year")) and x.get("k") != d["id"]][:5]
+    sameyr = ""
+    if same:
+        li = "".join(f'<li><span class="wd">{int(x["md"][3:])} {AYLAR[int(x["md"][:2]) - 1]}</span>{e(x["t"])}'
+                     + (f' <a href="{e(x["k"])}.html">Konuya git →</a>' if x.get("k") else "") + "</li>" for x in same)
+        sameyr = f'<section class="sameyr reveal"><h2>{e(year_text(d.get("year")))} yılında başka neler oldu?</h2><ul>{li}</ul></section>'
+
     when, _ = event_date(d, events)
     meta = " · ".join(x for x in [d.get("category", ""), "Türk tarihi" if d.get("turk") else "", d.get("place", ""), when or year_text(d.get("year"))] if x)
     minutes = max(1, round(sum(len(p.split()) for p in paras) / 180))
-    info = "".join(f"<li><span>{k}</span><b>{e(str(v))}</b></li>" for k, v in [("Kategori", d.get("category", "")), ("Yer", d.get("place", "")), ("Tarih", when or year_text(d.get("year"))), ("Okuma", f"{minutes} dk")] if v)
+    info = "".join(f"<li><span>{k}</span><b>{e(str(v))}</b></li>" for k, v in [("Kategori", d.get("category", "")), ("Yer", d.get("place", "")), ("Tarih", when or year_text(d.get("year"))), ("Üzerinden", ago(d.get("year"))), ("Okuma", f"{minutes} dk")] if v)
     side_more = "".join(f'<li><a href="{e(x["id"])}.html"><span>{e(x.get("category", ""))}</span>{e(x.get("title", ""))}</a></li>' for x in more)
     side = (f'<aside class="kside"><div class="sbox"><b>Bir bakışta</b><ul class="info">{info}</ul></div>'
             + (f'<div class="sbox"><b>Kısaca</b><ul>{"".join(f"<li>{e(f)}</li>" for f in d.get("key_facts", []))}</ul></div>' if d.get("key_facts") else "")
@@ -401,7 +424,7 @@ def build_konu(d, items, events):
 <h1 class="up d2">{e(d.get('title', ''))}</h1>
 <button class="savebtn up d2" data-id="{e(d['id'])}" data-title="{e(d.get('title', ''))}" data-img="{e((d.get('images') or [{}])[0].get('src', ''))}" data-cat="{e(d.get('category', ''))}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydet</span></button><button class="sharebtn up d2" type="button" data-title="{e(d.get('title', ''))}"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>Paylaş</span></button>
 <p class="lead up d3">{e(d.get('summary', ''))}</p></header>
-{hero}{video}{insta}{facts}{body_html}{quiz}
+{hero}{video}{insta}{facts}{body_html}{where}{sameyr}{quiz}
 {f'<section class="sources"><h2>Kaynaklar</h2><ul>{src}</ul></section>' if src else ''}
 {follow_card(up)}
 {more_html}

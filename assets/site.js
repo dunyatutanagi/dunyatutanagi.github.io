@@ -153,6 +153,7 @@ window.dtSparkle = function () {
     $('.tday-label').textContent = x._exact ? (isToday ? 'Tarihte bugün' : 'Tarihte') : 'Yaklaşan';
     $('.tday-date').textContent = d + ' ' + AY[m - 1];
     $('.tday-year').textContent = x.yt;
+    const ag = $('.tday-ago'); if (ag) { const n = new Date().getFullYear() - x.y - (x.y < 0 ? 1 : 0); ag.textContent = n > 0 ? n + ' yıl önce' : ''; }
     $('.tday-text').textContent = x.t;
     $('.tday-ext').textContent = '';
     const k = x.k && D.konu[x.k];
@@ -405,3 +406,44 @@ document.querySelectorAll('.tile[data-go]').forEach(t => t.addEventListener('cli
   const k = document.getElementById('konular'); if (k) k.scrollIntoView({ behavior: 'smooth' });
 }));
 
+(function () {
+  const el = document.querySelector('.minimap'); if (!el) return;
+  const up = el.dataset.up || '';
+  const load = (src, css) => new Promise(r => { const t = document.createElement(css ? 'link' : 'script'); if (css) { t.rel = 'stylesheet'; t.href = src; } else t.src = src; t.onload = r; document.head.appendChild(t); });
+  const go = async () => {
+    await load(up + 'assets/leaflet/leaflet.css', true); await load(up + 'assets/leaflet/leaflet.js'); await load(up + 'assets/kara.js');
+    const ll = [+el.dataset.lat, +el.dataset.lon];
+    const m = L.map(el, { zoomSnap: .5, zoomControl: false, attributionControl: false, dragging: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false, touchZoom: false }).setView(ll, 3.5);
+    const g = []; for (let x = -360; x <= 360; x += 10) g.push([[-85, x], [85, x]]); for (let y = -80; y <= 80; y += 10) g.push([[y, -360], [y, 360]]);
+    L.polyline(g, { color: '#2d4a48', weight: 1, opacity: .6, interactive: false }).addTo(m);
+    if (window.DT_KARA) {
+      L.geoJSON(DT_KARA, { interactive: false, style: { color: '#f6c14e', weight: 3.5, opacity: .12, fillOpacity: 0 } }).addTo(m);
+      L.geoJSON(DT_KARA, { interactive: false, style: { color: '#c9a24a', weight: 1, opacity: .9, fillColor: '#24362c', fillOpacity: 1 } }).addTo(m);
+    }
+    L.marker(ll, { icon: L.divIcon({ className: 'pin big', html: '<span></span>', iconSize: [26, 26], iconAnchor: [13, 13] }) }).addTo(m);
+  };
+  if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '300px' }); io.observe(el); } else go();
+})();
+(function () {
+  const box = document.querySelector('.bday'); const tb = document.querySelector('[data-tb]'); if (!box || !tb) return;
+  const D = JSON.parse(tb.dataset.tb), AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const sd = box.querySelector('.bd-d'), sm = box.querySelector('.bd-m'), out = box.querySelector('.bd-out');
+  for (let i = 1; i <= 31; i++) sd.add(new Option(i, i)); AY.forEach((a, i) => sm.add(new Option(a, i + 1)));
+  let saved = null; try { saved = JSON.parse(localStorage.getItem('dt-bday') || 'null'); } catch (_) {}
+  if (saved) { sd.value = saved[0]; sm.value = saved[1]; }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const run = () => {
+    const d = +sd.value, m = +sm.value, md = String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+    try { localStorage.setItem('dt-bday', JSON.stringify([d, m])); } catch (_) {}
+    let hits = D.ev.filter(x => x.md === md), note = '';
+    if (!hits.length) {
+      const key = x => { const [a, b] = x.md.split('-').map(Number); return a * 31 + b; }, k = m * 31 + d;
+      const near = D.ev.slice().sort((a, b) => Math.abs(key(a) - k) - Math.abs(key(b) - k))[0];
+      hits = near ? [near] : []; if (near) { const [a, b] = near.md.split('-').map(Number); note = `Tam o gün listemizde yok, en yakını ${b} ${AY[a - 1]}:`; }
+    }
+    out.innerHTML = (note ? `<p class="bd-note">${esc(note)}</p>` : '') + hits.slice(0, 3).map(x =>
+      `<div class="bd-ev"><b>${esc(x.yt)}</b><span>${esc(x.t)}</span>${x.k ? `<a href="konu/${esc(x.k)}.html">Videosunu izle →</a>` : ''}</div>`).join('');
+    out.hidden = false;
+  };
+  box.querySelector('.bd-go').onclick = run; if (saved) run();
+})();
