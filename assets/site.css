@@ -282,3 +282,35 @@ main h2 { font-size:1.5rem; margin:40px 0 14px; }
 .tday-img::before { content:""; position:absolute; inset:0; background:url(../logo.png) 50% 40%/55% no-repeat; opacity:.13; filter:grayscale(.3); }
 .tday-img:has(img:not([hidden]))::before { display:none; }
 .readsec, .startsec { margin-top:34px; } .readsec h2 small { color:var(--muted); font-size:1rem; }
+/* masaüstü */
+@media (min-width:1100px) {
+  main { max-width:1180px; }
+  main.article { max-width:1180px; }
+  .kwrap { display:grid; grid-template-columns:minmax(0,1fr) 320px; gap:48px; align-items:start; }
+  .kmain { max-width:740px; }
+  .kmain > .facts, .kmain > .sources, .kmain > .more { display:none; }
+  .kside { position:sticky; top:84px; display:flex; flex-direction:column; gap:14px; max-height:calc(100vh - 100px); overflow:auto; scrollbar-width:thin; }
+  .article h1 { font-size:2.6rem; }
+  .grid { grid-template-columns:repeat(auto-fill, minmax(250px, 1fr)); }
+}
+@media (max-width:1099px) { .kside { display:none; } }
+.sbox { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px 16px; font-size:.92rem; }
+.sbox > b { display:block; color:var(--gold); font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:8px; }
+.sbox ul { margin:0; padding-left:18px; color:var(--muted); } .sbox li { margin:4px 0; }
+.sbox ul.info, .sbox ul.smore { list-style:none; padding:0; }
+.sbox .info li { display:flex; justify-content:space-between; gap:12px; border-bottom:1px dashed var(--line); padding:5px 0; } .sbox .info li:last-child { border:0; }
+.sbox .info span { color:var(--muted); } .sbox .info b { color:var(--cream); text-align:right; }
+.sbox .smore a { display:block; color:var(--cream); text-decoration:none; padding:6px 0; border-bottom:1px dashed var(--line); font-weight:600; line-height:1.3; }
+.sbox .smore li:last-child a { border:0; } .sbox .smore a:hover { color:var(--gold); }
+.sbox .smore span { display:block; color:var(--gold); font-size:.75rem; font-weight:700; }
+.weekly .wq { position:absolute; right:-10px; bottom:-40px; font-size:12rem; font-weight:900; line-height:1; color:rgba(246,193,78,.08); pointer-events:none; }
+.weekly .wprev { font-style:italic; color:var(--muted); font-size:.95rem; margin:0 0 14px; position:relative; }
+footer { text-align:left; border-top:1px solid var(--line); padding:36px 24px 28px; }
+footer .fcols { max-width:1180px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr 1fr; gap:28px; }
+footer .fcols b { display:block; color:var(--cream); margin-bottom:10px; }
+footer .fcols a { display:block; text-decoration:none; margin:6px 0; } footer .fcols a:hover { color:var(--gold); }
+footer .fabout p { color:var(--muted); max-width:380px; margin:10px 0 0; }
+footer .brand { display:flex; align-items:center; gap:10px; color:var(--cream); font-weight:800; letter-spacing:.06em; } footer .brand img { width:36px; }
+footer .fbottom { max-width:1180px; margin:24px auto 0; font-size:.82rem; text-align:center; }
+@media (max-width:720px) { footer .fcols { grid-template-columns:1fr 1fr; } footer .fabout { grid-column:1 / -1; } }
+@media (max-width:720px) { footer .fbottom { padding-right:60px; } }

@@ -336,3 +336,7 @@ window.dtSparkle = function () {
     left.forEach(c => sec.querySelector('.grid').appendChild(c.cloneNode(true)));
   }
 })();
+document.addEventListener('keydown', ev => {
+  const q = document.getElementById('q');
+  if (ev.key === '/' && q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); q.focus(); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+});

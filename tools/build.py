@@ -124,9 +124,12 @@ def page(title, body, desc="", depth=0, extra_head="", path=""):
 <body data-up="{up}">
 <div class="bg-grid" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="{up}index.html"><img src="{up}logo.png" alt="">DÜNYA TUTANAĞI</a>
-<nav><a href="{up}index.html#konular">Konular</a><a href="{up}tarihte-bugun.html">Tarihte bugün</a><a href="{up}haftanin-testi.html">Test</a><a href="{up}harita.html">Harita</a><a href="{up}zaman.html">Zaman</a></nav></header>
+<nav><a href="{up}index.html#konular">Konular</a><a href="{up}tarihte-bugun.html">Tarihte bugün</a><a href="{up}haftanin-testi.html">Test</a><a href="{up}harita.html">Harita</a><a href="{up}zaman.html">Zaman</a><a href="{up}kaydettiklerim.html">Kaydettiklerim</a></nav></header>
 {body}
-<footer><a href="{up}gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="{INSTAGRAM}">Instagram</a> · <a href="{YOUTUBE}">YouTube</a> · © Dünya Tutanağı</footer>
+<footer><div class="fcols"><div class="fabout"><a class="brand" href="{up}index.html"><img src="{up}logo.png" alt="">DÜNYA TUTANAĞI</a><p>Savaşlar, keşifler, icatlar ve medeniyetler. Tarihin dönüm noktaları, herkesin anlayacağı dilde.</p></div>
+<div><b>Keşfet</b><a href="{up}index.html#konular">Konular</a><a href="{up}tarihte-bugun.html">Tarihte bugün</a><a href="{up}haftanin-testi.html">Haftanın testi</a><a href="{up}harita.html">Harita</a><a href="{up}zaman.html">Zaman çizelgesi</a></div>
+<div><b>Takip et</b><a href="{INSTAGRAM}">Instagram</a><a href="{YOUTUBE}">YouTube</a><a href="{up}kaydettiklerim.html">Kaydettiklerim</a></div></div>
+<p class="fbottom"><a href="{up}gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · © Dünya Tutanağı</p></footer>
 <nav class="tabbar" aria-label="Uygulama menüsü"><a href="{up}index.html" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana sayfa</span></a><a href="{up}tarihte-bugun.html" data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Bugün</span></a><a href="{up}haftanin-testi.html" data-tab="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span>Test</span></a><a href="{up}harita.html" data-tab="map"><svg viewBox="0 0 24 24"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Harita</span></a><a href="{up}kaydettiklerim.html" data-tab="save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydettiklerim</span></a></nav>
 <div class="install" hidden><img src="{up}assets/icon-192.png" alt=""><div><b>Dünya Tutanağı uygulaması</b><span class="install-txt">Ana ekrana ekle, tek dokunuşla aç.</span></div><button class="install-go">Yükle</button><button class="install-x" aria-label="Kapat">×</button></div>
 <script src="{up}assets/site.js"></script>
@@ -235,7 +238,9 @@ def build_index(items, events, soon):
         feat = f"""<a class="featured reveal" href="konu/{e(d['id'])}.html"><div class="fimg">{thumb(d)}{'<span class="play">▶</span>' if has_video(d) else ''}</div>
 <div class="fb"><p class="kicker">Son video</p><span class="meta">{e(meta)}</span><h2>{e(d.get('title', ''))}</h2><p>{e(d.get('summary', ''))}</p>
 <span class="btn">{'İzle' if has_video(d) else 'Oku'}</span></div></a>"""
-    nq = len(weekly_quiz(items))
+    wqs = weekly_quiz(items)
+    nq = len(wqs)
+    wprev = f'<p class="wprev">“{e(wqs[0]["q"])}”</p>' if wqs else ""
     nvid = sum(1 for d in items if has_video(d))
     soon_html = "".join(f'<li class="reveal"><span class="meta">{e(x["series"])}</span><b>{e(x["topic"])}</b><small>{e(x.get("angle", ""))}</small></li>' for x in soon)
     soon_sec = f'<section class="soon"><h2>Sıradaki videolar</h2><ul>{soon_html}</ul></section>' if soon else ""
@@ -248,7 +253,7 @@ def build_index(items, events, soon):
 <div class="stats up d4"><div><b data-count="{len(items)}">0</b><span>konu</span></div><div><b data-count="{nvid}">0</b><span>video</span></div><div><b data-count="{sum(len(d.get('quiz', [])) for d in items)}">0</b><span>soru</span></div></div>
 <div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn" href="{YOUTUBE}">YouTube</a><a class="btn ghost" href="#konular">Konular</a><button class="btn ghost" id="rastgele" type="button">Şansına bir konu</button></div><p class="readprog" hidden></p></div></section>
 <div class="duo">{feat}
-<a class="weekly reveal" href="haftanin-testi.html"><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3><span class="btn">Başla</span></a></div>
+<a class="weekly reveal" href="haftanin-testi.html"><span class="wq" aria-hidden="true">?</span><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3>{wprev}<span class="btn">Başla</span></a></div>
 <div class="marquee" aria-hidden="true"><div>{MARQ}{MARQ}</div></div>
 {library(items, events)}
 {soon_sec}
@@ -313,7 +318,14 @@ def build_konu(d, items, events):
     when, _ = event_date(d, events)
     meta = " · ".join(x for x in [d.get("category", ""), "Türk tarihi" if d.get("turk") else "", d.get("place", ""), when or year_text(d.get("year"))] if x)
     minutes = max(1, round(sum(len(p.split()) for p in paras) / 180))
-    body = f"""<main class="article">
+    info = "".join(f"<li><span>{k}</span><b>{e(str(v))}</b></li>" for k, v in [("Kategori", d.get("category", "")), ("Yer", d.get("place", "")), ("Tarih", when or year_text(d.get("year"))), ("Okuma", f"{minutes} dk")] if v)
+    side_more = "".join(f'<li><a href="{e(x["id"])}.html"><span>{e(x.get("category", ""))}</span>{e(x.get("title", ""))}</a></li>' for x in more)
+    side = (f'<aside class="kside"><div class="sbox"><b>Bir bakışta</b><ul class="info">{info}</ul></div>'
+            + (f'<div class="sbox"><b>Kısaca</b><ul>{"".join(f"<li>{e(f)}</li>" for f in d.get("key_facts", []))}</ul></div>' if d.get("key_facts") else "")
+            + (f'<div class="sbox"><b>Kaynaklar</b><ul>{src}</ul></div>' if src else "")
+            + (f'<div class="sbox"><b>Bunları da oku</b><ul class="smore">{side_more}</ul></div>' if side_more else "")
+            + '</aside>')
+    body = f"""<main class="article"><div class="kwrap"><div class="kmain">
 <p class="meta up d1">{e(meta)} · {minutes} dk okuma</p>
 <h1 class="up d2">{e(d.get('title', ''))}</h1>
 <button class="savebtn up d2" data-id="{e(d['id'])}" data-title="{e(d.get('title', ''))}" data-img="{e((d.get('images') or [{}])[0].get('src', ''))}" data-cat="{e(d.get('category', ''))}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydet</span></button><button class="sharebtn up d2" type="button" data-title="{e(d.get('title', ''))}"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>Paylaş</span></button>
@@ -324,7 +336,7 @@ def build_konu(d, items, events):
 {more_html}
 {pn}
 <p><a href="{up}index.html#konular">← Tüm konular</a></p>
-</main>"""
+</div>{side}</div></main>"""
     og = '<meta property="og:type" content="article">'
     if imgs:
         og += f'<meta property="og:image" content="{SITE}/{e(imgs[0]["src"])}">'
