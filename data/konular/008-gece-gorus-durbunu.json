@@ -10,19 +10,19 @@
   "place": "Fort Belvoir, Virginia",
   "lat": 38.7189,
   "lon": -77.1403,
-  "summary": "Gece savaşlarında insan gözünün yetersiz kalması, ışık güçlendirme ve termal kamera gibi optik teknolojilerin geliştirilmesini zorunlu kılmıştır. Bu iki sistem, ortamdaki cılız ışığı çoğaltarak veya doğrudan vücut ısısını algılayarak karanlıkta net bir görüş sağlar.",
+  "summary": "Gece savaşlarında insan gözünün yetersiz kalması, ışık güçlendirme ve termal kamera gibi optik teknolojilerin geliştirilmesini zorunlu kılmıştır. Bu iki sistem, ortamdaki cılız ışığı çoğaltarak veya doğrudan ısıyı algılayarak karanlıkta net bir görüş sağlar.",
   "article": [
     "İnsan gözü karanlıkta neredeyse kördür ve bu durum gece yürütülen askerî harekâtlarda büyük bir tehlike oluşturur. Zifiri karanlıkta gizlenen bir hedefi tespit edebilmek amacıyla çeşitli optik yöntemler geliştirilmiştir.",
     "Karanlığa karşı bulunan ilk etkili çözüm ışık güçlendirme teknolojisi olmuştur. Bu sistem, yıldızlardan ve gökyüzünden gelen en cılız ışık parçacıklarını toplayarak cihazın içerisinde elektronlara dönüştürür.",
     "Hızlanan elektronlar özel bir ekrana çarparak hedefin parlak ve net bir görüntüsünü ortaya çıkarır. Bu cihazların sunduğu görüntünün yeşil renkte olmasının özel bir nedeni vardır: İnsan gözü diğer renklere kıyasla en çok yeşilin tonlarını ayırt edebilmektedir.",
     "Işık güçlendirici sistemler az da olsa bir ortam ışığına ihtiyaç duyar. Ortamda hiç ışık bulunmadığında ya da yoğun sis gibi engelleyiciler devreye girdiğinde bu teknoloji yetersiz kalmaya başlar.",
-    "Bu noktada termal kameralar devreye girer. Termal sistemler ortamdaki ışığı değil, doğrudan nesnelerin ve canlıların yaydığı vücut ısısını algılar.",
+    "Bu noktada termal kameralar devreye girer. Termal sistemler ortamdaki ışığı değil, doğrudan nesnelerin ve canlıların yaydığı ısıyı algılar.",
     "Termal kameralar sayesinde sıcak bir beden, soğuk arka plan karşısında parlayan belirgin bir siluet hâline gelir. Dumanın ve sisin ardını dahi gösterebilen bu teknoloji, ışık güçlendirmeyle birlikte gece savaşlarının kurallarını temelden değiştirmiştir."
   ],
   "key_facts": [
     "Işık güçlendirme teknolojisi ortamdaki zayıf ışığı elektronlara çevirerek ekranda parlak görüntü oluşturur.",
     "Gece görüş cihazlarında yeşil renk tercih edilir; çünkü insan gözü en çok yeşilin tonlarını ayırt edebilir.",
-    "Termal kameralar ışık yerine hedeflerin yaydığı vücut ısısını tespit eder.",
+    "Termal kameralar ışık yerine hedeflerin yaydığı ısıyı tespit eder.",
     "Işık güçlendiriciler siste zorlanırken termal sistemler dumanın ve sisin arkasını dahi görebilir."
   ],
   "images": [
@@ -66,18 +66,18 @@
         "Optik büyüteç"
       ],
       "answer": 2,
-      "explain": "Termal kameralar ışığa ihtiyaç duymadan doğrudan vücut ısısını algılar ve dumanın arkasını bile gösterebilir."
+      "explain": "Termal kameralar ışığa ihtiyaç duymadan doğrudan ısıyı algılar ve dumanın arkasını bile gösterebilir."
     },
     {
       "q": "Termal kameralar hedefleri görüntülemek için temelde neyi algılar?",
       "options": [
         "Yıldızlardan gelen cılız ışığı",
-        "Hedefin yaydığı vücut ısısını",
+        "Hedefin yaydığı ısıyı",
         "Elektronların ekrana çarpmasını",
         "Havadaki ses dalgalarını"
       ],
       "answer": 1,
-      "explain": "Termal kameralar ortamdaki ışığı değil, canlıların veya nesnelerin yaydığı vücut ısısını algılayarak soğuk arka planda parlak bir siluet oluşturur."
+      "explain": "Termal kameralar ortamdaki ışığı değil, canlıların ve nesnelerin yaydığı ısıyı algılayarak soğuk arka planda parlak bir siluet oluşturur."
     }
   ],
   "turk_tarihi": false

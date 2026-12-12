@@ -28,7 +28,6 @@
 02-19|1945|ABD deniz piyadeleri Iwo Jima Adası'na çıkarma yaptı.|Iwo Jima Muharebesi
 02-21|1916|Birinci Dünya Savaşı'nın en uzun muharebelerinden Verdun başladı.|Verdun Muharebesi
 02-23|1945|Iwo Jima'da Suribachi Dağı'na ABD bayrağı dikildi.|Iwo Jima'da Bayrak Dikilmesi
-02-24|2022|Rusya Ukrayna'ya geniş çaplı bir işgal başlattı.|Rusya'nın Ukrayna'yı işgali
 02-26|1815|Napolyon sürgün edildiği Elba Adası'ndan kaçtı.|Yüz Gün
 02-28|1991|Körfez Savaşı'nda ateşkes ilan edildi.|Körfez Savaşı
 03-03|1918|Brest-Litovsk Antlaşması'yla Rusya Birinci Dünya Savaşı'ndan çekildi.|Brest-Litovsk Antlaşması
@@ -142,7 +141,7 @@
 10-19|1781|Yorktown'da İngiliz ordusu teslim oldu; Amerikan Bağımsızlık Savaşı fiilen bitti.|Yorktown Kuşatması
 10-21|1805|Trafalgar Deniz Muharebesi'nde Amiral Nelson Fransız-İspanyol donanmasını yendi.|Trafalgar Muharebesi
 10-23|1942|İkinci El Alamein Muharebesi başladı.|İkinci El Alamein Muharebesi
-10-24|1944|Tarihin en büyük deniz savaşlarından Leyte Körfezi Muharebesi sürüyordu.|Leyte Körfezi Muharebesi
+10-23|1944|Tarihin en büyük deniz savaşlarından Leyte Körfezi Muharebesi başladı.|Leyte Körfezi Muharebesi
 10-25|1415|Azincourt Muharebesi'nde İngiliz okçuları Fransız ordusunu yendi.|Azincourt Muharebesi
 10-25|1854|Kırım Savaşı'nda Balaklava'da Hafif Süvari Tugayı'nın hücumu yaşandı.|Balaklava Muharebesi
 10-30|1918|Mondros Mütarekesi imzalandı; Osmanlı Devleti savaştan çekildi.|Mondros Mütarekesi
@@ -164,4 +163,4 @@
 12-20|1989|ABD Panama'ya askeri müdahalede bulundu.|ABD'nin Panama'yı işgali
 12-22|1914|Kafkas Cephesi'nde Sarıkamış Harekâtı başladı.|Sarıkamış Harekâtı
 12-24|1979|Sovyet ordusu Afganistan'a girdi.|Sovyet-Afgan Savaşı
-12-10|1941|10 Aralık 1941'de İngiliz donanmasının dev zırhlıları Prince of Wales ve Repulse, hava desteği olmadan yakalandıkları Japon uçakları tarafından açık denizde batırıldı.|Z Kuvveti: Prince of Wales ve Repulse'un batışı|009-z-kuvveti-prince-of-wales-ve-repulse-un-
+12-10|1941|İngiliz zırhlıları Prince of Wales ve Repulse, Malaya açıklarında Japon uçaklarınca batırıldı.|Z Kuvveti: Prince of Wales ve Repulse'un batışı|009-z-kuvveti-prince-of-wales-ve-repulse-un-

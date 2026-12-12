@@ -328,3 +328,20 @@ footer .fbottom { max-width:1180px; margin:24px auto 0; font-size:.82rem; text-a
 .bw ul { list-style:none; padding:0; margin:6px 0 10px; } .bw li { padding:7px 0; border-bottom:1px dashed var(--line); color:var(--muted); font-size:.93rem; line-height:1.35; }
 .bw li b { color:var(--gold); margin-right:4px; } .bw .wd { display:block; font-size:.75rem; font-weight:700; color:var(--teal); text-transform:uppercase; letter-spacing:.06em; }
 .bw li a { color:#ff8a4c; font-weight:700; font-size:.85rem; } .more-l { color:var(--gold); font-weight:700; text-decoration:none; font-size:.9rem; }
+.explore h2 { margin-bottom:12px; }
+.tiles { display:grid; grid-template-columns:repeat(5, 1fr); gap:12px; }
+@media (max-width:900px) { .tiles { grid-template-columns:repeat(2, 1fr); } }
+.tile { --c:#f6c14e; position:relative; overflow:hidden; text-align:left; display:flex; flex-direction:column; gap:4px; padding:16px; border-radius:16px; border:1px solid color-mix(in srgb, var(--c) 45%, transparent);
+  background:linear-gradient(150deg, color-mix(in srgb, var(--c) 22%, #10201f), #0f1c1c 75%); color:var(--cream); font:inherit; cursor:pointer; transition:transform .25s, border-color .25s, box-shadow .25s; }
+.tile:hover { transform:translateY(-3px); border-color:var(--c); box-shadow:0 12px 28px color-mix(in srgb, var(--c) 25%, transparent); }
+.tile svg { width:30px; height:30px; fill:none; stroke:var(--c); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; margin-bottom:6px; }
+.tile b { font-size:.98rem; line-height:1.2; } .tile small { color:var(--c); font-weight:700; font-size:.8rem; }
+.tile.soon { cursor:default; opacity:.6; } .tile.soon:hover { transform:none; box-shadow:none; }
+.tile::after { content:""; position:absolute; right:-30px; bottom:-30px; width:90px; height:90px; border-radius:50%; background:var(--c); opacity:.08; }
+/* dergi düzeni: her kategorinin ilk kartı geniş */
+@media (min-width:900px) {
+  .catsec .grid > .card:first-child { grid-column:span 2; display:grid; grid-template-columns:1.1fr 1fr; }
+  .catsec .grid > .card:first-child .thumb { aspect-ratio:auto; height:100%; min-height:260px; }
+  .catsec .grid > .card:first-child h3 { font-size:1.35rem; }
+  .catsec .grid > .card:first-child .cb p { -webkit-line-clamp:5; }
+}

@@ -178,12 +178,14 @@ def today_block(events, items, up="", big=False):
     md = NOW.strftime("%m-%d")
     todays = [x for x in events if x["md"] == md] or [x for x in events if x["md"] > md][:1] or events[:1]
     x = todays[0]
+    lab = "Tarihte bugün" if x["md"] == md else "Yaklaşan"
+    xd = f'{int(x["md"][3:])} {AYLAR[int(x["md"][:2]) - 1]}'
     konu = {d["id"]: {"t": d.get("title", ""), "s": d.get("summary", ""), "img": (d.get("images") or [{}])[0].get("src", "")} for d in items}
     data = e(json.dumps({"ev": events, "konu": konu, "up": up}, ensure_ascii=False))
     nav = '<div class="daynav"><button class="prev" aria-label="Önceki gün">‹</button><button class="go-today">Bugün</button><button class="next" aria-label="Sonraki gün">›</button></div>' if big else ""
     return f"""<section class="tday{' big' if big else ''}" data-tb="{data}">
 <div class="tday-img"><img alt="" hidden><span class="tday-year">{e(x["yt"])}</span></div>
-<div class="tday-body"><p class="kicker"><span class="tday-label">Tarihte bugün</span> · <span class="tday-date">{NOW.day} {AYLAR[NOW.month - 1]}</span></p>
+<div class="tday-body"><p class="kicker"><span class="tday-label">{lab}</span> · <span class="tday-date">{xd}</span></p>
 <h2 class="tday-text">{e(x["t"])}</h2><p class="tday-ext"></p>
 <div class="tday-links"><a class="btn tday-more" href="#" hidden>Videoyu izle</a></div>
 <div class="tday-dots"></div>{nav}</div></section>"""
@@ -227,6 +229,31 @@ def library(items, events):
     return f"""<section class="lib" id="konular"><h2>Konular</h2><input id="q" type="search" placeholder="Ara: Cannae, denizaltı, Çanakkale..." aria-label="Konu ara">
 <div class="chips">{chips}</div>{secs}
 <p class="empty" id="empty" hidden>Sonuç yok.</p></section>"""
+
+
+CAT_STYLE = {
+    "Muharebeler": ("#e2543a", '<path d="M5 19L19 5M14 5h5v5M5 5l14 14M10 19H5v-5"/>'),
+    "Silahlar ve teknoloji": ("#d9a441", '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.5 2.5M16.5 16.5L19 19M5 19l2.5-2.5M16.5 7.5L19 5"/>'),
+    "Taktik ve strateji": ("#4fb3a9", '<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M8 11l3 3 5-6"/>'),
+    "Komutanlar": ("#c9a3ff", '<path d="M4 18h16l-2-10-4 4-2-6-2 6-4-4z"/>'),
+    "Asker hayatı": ("#8fbf6a", '<path d="M4 14a8 8 0 0 1 16 0v2H4z"/><path d="M2 16h20"/>'),
+    "Keşifler": ("#5aa9e6", '<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>'),
+    "Felaketler": ("#ff8a4c", '<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>'),
+    "Medeniyetler": ("#e8c07a", '<path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/>'),
+    "İcatlar ve bilim": ("#7fd1ff", '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'),
+    "Tarihin gizemleri": ("#b48cff", '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M9.5 9a1.8 1.8 0 1 1 2.5 1.6c-.5.3-.8.7-.8 1.2v.4"/>'),
+}
+
+
+def explore(items):
+    tiles = ""
+    for c, (col, icon) in CAT_STYLE.items():
+        n = sum(1 for d in items if d.get("category") == c)
+        lab = f"{n} konu" if n else "Yakında"
+        attr = f' data-go="{e(c)}"' if n else ""
+        tiles += (f'<button type="button" class="tile{" soon" if not n else ""}"{attr} style="--c:{col}">'
+                  f'<svg viewBox="0 0 24 24">{icon}</svg><b>{e(c)}</b><small>{lab}</small></button>')
+    return f'<section class="explore"><h2>Keşfet</h2><div class="tiles">{tiles}</div></section>'
 
 
 def extras(items, events):
@@ -279,6 +306,7 @@ def build_index(items, events, soon):
 <div class="duo">{feat}
 <a class="weekly reveal" href="haftanin-testi.html"><span class="wq" aria-hidden="true">?</span><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3>{wprev}<span class="btn">Başla</span></a></div>
 {extras(items, events)}
+{explore(items)}
 <div class="marquee" aria-hidden="true"><div>{MARQ}{MARQ}</div></div>
 {library(items, events)}
 {soon_sec}
