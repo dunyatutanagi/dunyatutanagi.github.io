@@ -1,5 +1,5 @@
 # Tarihte bugün: AA-GG|yıl (MÖ için eksi)|olay|Vikipedi arama terimi
-# Sadece kesin bilinen askeri olaylar. Bir güne birden fazla satır eklenebilir.
+# Sadece kesin bilinen olaylar (askeri, bilim, keşif, kültür, Türk tarihi). Bir güne birden fazla satır eklenebilir.
 01-02|1492|Endülüs'teki son Müslüman devlet Gırnata, Kastilya ve Aragon ordularına teslim oldu.|Gırnata'nın düşüşü
 01-03|1777|Amerikan Bağımsızlık Savaşı'nda Washington, Princeton Muharebesi'nde İngilizleri yendi.|Princeton Muharebesi
 01-08|1815|New Orleans Muharebesi'nde ABD kuvvetleri İngiliz saldırısını püskürttü.|New Orleans Muharebesi
@@ -164,3 +164,253 @@
 12-22|1914|Kafkas Cephesi'nde Sarıkamış Harekâtı başladı.|Sarıkamış Harekâtı
 12-24|1979|Sovyet ordusu Afganistan'a girdi.|Sovyet-Afgan Savaşı
 12-10|1941|İngiliz zırhlıları Prince of Wales ve Repulse, Malaya açıklarında Japon uçaklarınca batırıldı.|Z Kuvveti: Prince of Wales ve Repulse'un batışı|009-z-kuvveti-prince-of-wales-ve-repulse-un-
+# --- Bilim, icat, keşif, kültür ve Türk tarihi (2026-12-12) ---
+01-01|1926|Türkiye'de miladi takvim ve uluslararası saat resmen kullanılmaya başlandı.|Takvim
+01-07|1610|Galileo, teleskobuyla Jüpiter'in en büyük uydularını ilk kez gözlemledi.|Galileo
+01-09|2007|Steve Jobs ilk iPhone'u tanıttı.|iPhone
+01-10|1863|Dünyanın ilk metrosu Londra'da yolcu taşımaya başladı.|Londra metrosu
+01-23|1960|Trieste denizaltısı okyanusun en derin noktası Challenger Çukuru'na indi.|Trieste
+01-26|1926|John Logie Baird hareketli görüntüyü ilk kez halka açık şekilde televizyonla gösterdi.|Baird
+01-27|1880|Thomas Edison'a elektrik ampulü için patent verildi.|Edison
+02-12|1809|Evrim kuramının sahibi Charles Darwin doğdu.|Darwin
+02-14|1946|İlk genel amaçlı elektronik bilgisayarlardan ENIAC kamuoyuna tanıtıldı.|ENIAC
+02-15|1564|Modern bilimin öncülerinden Galileo Galilei doğdu.|Galileo
+02-17|1926|Türk Medeni Kanunu kabul edildi.|Medeni Kanun
+02-18|1952|Türkiye NATO'ya katıldı.|NATO
+02-19|1878|Thomas Edison fonografın patentini aldı.|Fonograf
+03-10|1876|Alexander Graham Bell telefonla ilk başarılı görüşmeyi yaptı.|Telefon
+03-12|1989|Tim Berners-Lee, World Wide Web'in temelini oluşturan önerisini sundu.|Web
+03-14|1879|Görelilik kuramının sahibi Albert Einstein doğdu.|Einstein
+03-15|-44|Roma'da Jül Sezar, senato toplantısında suikasta kurban gitti.|Sezar
+03-31|1889|Eiffel Kulesi'nin açılış töreni yapıldı.|Eiffel
+04-03|1973|Martin Cooper cep telefonuyla tarihteki ilk görüşmeyi yaptı.|Cep telefonu
+04-06|1896|İlk modern Olimpiyat Oyunları Atina'da başladı.|Olimpiyat
+04-12|1961|Yuri Gagarin uzaya çıkan ilk insan oldu.|Gagarin
+04-14|2003|İnsan Genom Projesi'nin tamamlandığı açıklandı.|Genom
+04-15|1912|Titanic, buzdağına çarptıktan birkaç saat sonra Kuzey Atlantik'te battı.|Titanic
+04-15|1931|Türk Tarih Kurumu'nun temeli olan Türk Tarihi Tetkik Cemiyeti kuruldu.|TTK
+04-23|1920|Türkiye Büyük Millet Meclisi Ankara'da açıldı.|TBMM
+04-24|1990|Hubble Uzay Teleskobu uzaya fırlatıldı.|Hubble
+04-25|1953|Watson ve Crick, DNA'nın çift sarmal yapısını anlatan makalelerini yayımladı.|DNA
+04-26|1986|Çernobil nükleer santralinin dördüncü reaktöründe patlama meydana geldi.|Çernobil
+05-06|1937|Hindenburg zeplini New Jersey'de inişe geçerken alev aldı.|Hindenburg
+05-10|1869|ABD'nin iki kıyısını bağlayan ilk kıtalararası demiryolu tamamlandı.|Demiryolu
+05-20|1498|Vasco da Gama Hindistan'ın Kalikut kıyısına ulaştı; Avrupa'dan Hindistan'a deniz yolu açıldı.|Vasco da Gama
+05-21|1927|Charles Lindbergh Atlantik'i tek başına ve durmadan uçarak Paris'e indi.|Lindbergh
+05-29|1953|Edmund Hillary ve Tenzing Norgay Everest'in zirvesine ilk kez çıktı.|Everest
+06-15|1215|İngiltere Kralı John, krallık gücünü sınırlayan Magna Carta'yı onayladı.|Magna Carta
+06-16|1963|Valentina Tereşkova uzaya çıkan ilk kadın oldu.|Tereşkova
+06-21|1934|Türkiye'de Soyadı Kanunu kabul edildi.|Soyadı Kanunu
+07-04|1776|Amerikan Bağımsızlık Bildirgesi kabul edildi.|Bağımsızlık Bildirgesi
+07-04|2012|CERN, Higgs bozonunun keşfedildiğini duyurdu.|Higgs
+07-05|1687|Isaac Newton'un hareket yasalarını içeren eseri Principia yayımlandı.|Newton
+07-05|1996|Bir yetişkin hücresinden klonlanan ilk memeli, koyun Dolly doğdu.|Dolly
+07-12|1932|Türk Dil Kurumu'nun temeli olan Türk Dili Tetkik Cemiyeti kuruldu.|TDK
+07-13|1930|İlk FIFA Dünya Kupası Uruguay'da başladı.|Dünya Kupası
+07-15|1799|Mısır hiyerogliflerinin çözülmesini sağlayacak Reşit Taşı bulundu.|Reşit Taşı
+07-20|1936|Boğazlar üzerinde Türk egemenliğini güçlendiren Montrö Sözleşmesi imzalandı.|Montrö
+07-20|1969|Apollo 11'in Ay modülü Ay'a indi; insanlık ilk kez başka bir gök cismine ayak bastı.|Apollo 11
+07-24|1911|Hiram Bingham, İnka kenti Machu Picchu'ya ulaştı ve onu dünyaya tanıttı.|Machu Picchu
+07-25|1978|Tüp bebek yöntemiyle dünyaya gelen ilk bebek Louise Brown doğdu.|Tüp bebek
+08-03|1492|Kristof Kolomb üç gemiyle İspanya'nın Palos limanından yola çıktı.|Kolomb
+08-06|1991|Dünyanın ilk web sitesi yayına girdi.|Web sitesi
+08-12|1981|IBM kişisel bilgisayarı IBM PC'yi tanıttı.|IBM PC
+08-15|1914|Atlantik ile Pasifik'i bağlayan Panama Kanalı açıldı.|Panama Kanalı
+08-17|1999|Gölcük merkezli Marmara depremi büyük can kaybına yol açtı.|Marmara depremi
+08-20|1977|Voyager 2 uzay aracı fırlatıldı; bugün hâlâ yıldızlararası uzaydan veri gönderiyor.|Voyager
+08-27|1883|Krakatoa yanardağının büyük patlaması binlerce kilometre öteden duyuldu.|Krakatoa
+09-06|1522|Macellan seferinden kalan Victoria gemisi İspanya'ya döndü; Dünya'nın çevresi ilk kez dolaşıldı.|Macellan
+09-12|1940|Fransa'da dört genç, tarih öncesi resimlerle dolu Lascaux Mağarası'nı keşfetti.|Lascaux
+09-27|1825|Dünyanın ilk halka açık buharlı yolcu demiryolu İngiltere'de çalışmaya başladı.|Demiryolu
+09-28|1928|Alexander Fleming penisilini keşfetti.|Penisilin
+10-04|1957|Sovyetler Birliği ilk yapay uydu Sputnik 1'i fırlattı.|Sputnik
+10-12|1492|Kolomb'un gemileri Bahamalar'daki bir adaya ulaştı.|Kolomb
+10-15|1582|Gregoryen takvime geçildi; 4 Ekim'in ertesi günü 15 Ekim oldu.|Gregoryen takvim
+10-28|1886|New York'taki Özgürlük Heykeli açıldı.|Özgürlük Heykeli
+10-29|1923|Türkiye Cumhuriyeti ilan edildi.|Cumhuriyet
+10-29|1969|ARPANET üzerinden ilk mesaj gönderildi; internetin ilk adımı atıldı.|ARPANET
+11-01|1755|Büyük Lizbon depremi şehri büyük ölçüde yıktı.|Lizbon depremi
+11-01|1928|Yeni Türk alfabesini kabul eden kanun çıkarıldı.|Harf Devrimi
+11-04|1922|Howard Carter Tutankamon'un mezarına inen basamakları buldu.|Tutankamon
+11-08|1895|Wilhelm Röntgen X ışınlarını keşfetti.|Röntgen
+11-17|1869|Akdeniz ile Kızıldeniz'i bağlayan Süveyş Kanalı açıldı.|Süveyş Kanalı
+11-24|1859|Darwin, evrim kuramını anlatan Türlerin Kökeni'ni yayımladı.|Türlerin Kökeni
+12-03|1967|Christiaan Barnard dünyanın ilk insandan insana kalp naklini yaptı.|Kalp nakli
+12-05|1934|Türk kadınlarına milletvekili seçme ve seçilme hakkı tanındı.|Kadın hakları
+12-10|1901|İlk Nobel ödülleri verildi.|Nobel
+12-12|1901|Marconi Atlantik'in öbür yakasından gelen ilk radyo sinyalini aldı.|Marconi
+12-14|1911|Roald Amundsen ve ekibi Güney Kutbu'na ulaşan ilk insanlar oldu.|Amundsen
+12-17|1903|Wright kardeşler motorlu uçakla ilk kontrollü uçuşu yaptı.|Wright
+12-26|1898|Marie ve Pierre Curie radyum elementini keşfettiklerini duyurdu.|Curie
+12-27|537|Ayasofya, Bizans İmparatoru Justinianus döneminde ibadete açıldı.|Ayasofya
+12-28|1895|Lumière kardeşler ilk ücretli halka açık sinema gösterimini yaptı.|Lumière
+# --- Her gün en az bir olay (2026-12-12) ---
+01-04|1643|Yerçekimi yasasını bulan Isaac Newton doğdu.|Newton
+01-05|1933|San Francisco'daki Golden Gate Köprüsü'nün yapımına başlandı.|Golden Gate
+01-06|1838|Samuel Morse ve Alfred Vail elektrikli telgrafı ilk kez başarıyla gösterdi.|Telgraf
+01-12|1876|Vahşetin Çağrısı'nın yazarı Jack London doğdu.|Jack London
+01-13|1898|Émile Zola, Dreyfus Davası hakkındaki ünlü "Suçluyorum!" mektubunu yayımladı.|Zola
+01-14|1742|Kuyruklu yıldıza adını veren gökbilimci Edmond Halley öldü.|Halley
+01-15|1759|Dünyanın ilk ulusal halk müzelerinden British Museum Londra'da açıldı.|British Museum
+01-16|1547|IV. İvan (Korkunç İvan) Rusya'nın ilk çarı olarak taç giydi.|Korkunç İvan
+01-20|1265|İngiltere'de kasabaların da temsil edildiği ilk parlamento toplandı.|Parlamento
+01-24|1848|Kaliforniya'da altın bulundu; Altına Hücum başladı.|Altına Hücum
+01-25|1924|İlk Kış Olimpiyat Oyunları Fransa'nın Chamonix kasabasında başladı.|Kış Olimpiyatları
+01-28|1986|Challenger uzay mekiği kalkıştan kısa süre sonra parçalandı; yedi astronot hayatını kaybetti.|Challenger
+02-01|2003|Columbia uzay mekiği Dünya'ya dönerken parçalandı.|Columbia
+02-03|1468|Matbaayı Avrupa'da yaygınlaştıran Johannes Gutenberg öldü.|Gutenberg
+02-05|1852|St. Petersburg'daki Ermitaj Müzesi halka açıldı.|Ermitaj
+02-06|1952|II. Elizabeth, babasının ölümüyle İngiltere tahtına çıktı.|II. Elizabeth
+02-07|1812|Oliver Twist'in yazarı Charles Dickens doğdu.|Dickens
+02-09|1969|Dünyanın ilk geniş gövdeli yolcu uçağı Boeing 747 ilk uçuşunu yaptı.|Boeing 747
+02-11|1847|Ampulü ve fonografı geliştiren Thomas Edison doğdu.|Edison
+02-16|1923|Howard Carter, Tutankamon'un mezar odasını açtı.|Tutankamon
+02-20|1962|John Glenn, Dünya'nın çevresinde yörüngede dönen ilk Amerikalı oldu.|John Glenn
+02-22|1732|ABD'nin ilk başkanı George Washington doğdu.|Washington
+02-24|1582|Papa XIII. Gregorius, bugün kullandığımız Gregoryen takvimi ilan etti.|Gregoryen takvim
+02-25|1841|Empresyonist ressam Pierre-Auguste Renoir doğdu.|Renoir
+02-27|1933|Berlin'deki Alman parlamento binası Reichstag yandı.|Reichstag
+02-29|1504|Kolomb, önceden bildiği bir Ay tutulmasıyla Jamaika yerlilerini etkileyip erzak sağladı.|Kolomb
+03-01|1872|Dünyanın ilk milli parkı Yellowstone kuruldu.|Yellowstone
+03-02|1969|Sesten hızlı yolcu uçağı Concorde ilk uçuşunu yaptı.|Concorde
+03-04|1789|ABD Anayasası yürürlüğe girdi.|ABD Anayasası
+03-05|1512|Kendi adıyla anılan harita projeksiyonunu geliştiren Gerardus Mercator doğdu.|Mercator
+03-08|1618|Johannes Kepler gezegen hareketlerinin üçüncü yasasını buldu.|Kepler
+03-11|1955|Penisilini keşfeden Alexander Fleming öldü.|Fleming
+03-13|1781|William Herschel teleskopla Uranüs gezegenini keşfetti.|Uranüs
+03-17|1861|İtalya Krallığı ilan edildi; İtalya'nın birleşmesi büyük ölçüde tamamlandı.|İtalya
+03-19|1932|Sidney Liman Köprüsü açıldı.|Sidney
+03-22|1895|Lumière kardeşler ilk filmlerini küçük bir topluluğa gösterdi.|Lumière
+03-23|1857|Elisha Otis'in güvenlikli yolcu asansörü New York'ta ilk kez kullanıldı.|Asansör
+03-25|1655|Christiaan Huygens, Satürn'ün en büyük uydusu Titan'ı keşfetti.|Titan
+03-26|1827|Besteci Ludwig van Beethoven Viyana'da öldü.|Beethoven
+03-27|1964|Alaska'da Kuzey Amerika tarihinin en güçlü depremi yaşandı.|Alaska depremi
+03-28|1930|Türkiye, yabancı dillerde de şehrin yalnızca İstanbul adıyla anılmasını resmen istedi.|İstanbul
+03-30|1853|Ressam Vincent van Gogh doğdu.|Van Gogh
+04-05|1722|Hollandalı denizci Jacob Roggeveen, Paskalya günü Paskalya Adası'na ulaştı.|Paskalya Adası
+04-07|1795|Fransa metreyi resmi uzunluk birimi olarak kabul etti.|Metre
+04-08|1973|Ressam Pablo Picasso öldü.|Picasso
+04-10|1912|Titanic, ilk ve son yolculuğuna Southampton'dan çıktı.|Titanic
+04-11|1970|Apollo 13 Ay'a doğru fırlatıldı; görev bir kazaya rağmen mürettebatın kurtulmasıyla bitti.|Apollo 13
+04-13|1742|Handel'in ünlü eseri Messiah ilk kez Dublin'de seslendirildi.|Messiah
+04-20|1534|Jacques Cartier, Kanada kıyılarına uzanacak ilk seferine Fransa'dan çıktı.|Cartier
+04-21|-753|Geleneğe göre Roma şehri kuruldu.|Roma
+04-27|1521|Dünya turu seferini başlatan Macellan, Filipinler'de çıkan çatışmada öldü.|Macellan
+04-28|1789|Bounty gemisinde isyan çıktı.|Bounty
+05-01|1851|Londra'da sanayi ürünlerinin sergilendiği Büyük Sergi açıldı.|Büyük Sergi
+05-03|1481|İstanbul'un fatihi II. Mehmed (Fatih Sultan Mehmed) öldü.|Fatih
+05-05|1821|Napolyon Bonapart sürgün edildiği Saint Helena Adası'nda öldü.|Napolyon
+05-09|1950|Avrupa Birliği'nin temeli sayılan Schuman Bildirisi açıklandı.|Schuman
+05-11|1997|IBM'in Deep Blue bilgisayarı satranç dünya şampiyonu Kasparov'u maç sonunda yendi.|Deep Blue
+05-12|1820|Modern hemşireliğin kurucusu Florence Nightingale doğdu.|Nightingale
+05-13|1888|Brezilya köleliği kaldıran son Amerika ülkesi oldu.|Brezilya
+05-14|1796|Edward Jenner ilk çiçek aşısını uyguladı.|Jenner
+05-17|1749|Aşının öncüsü Edward Jenner doğdu.|Jenner
+05-18|1980|ABD'deki St. Helens Yanardağı büyük bir patlamayla püskürdü.|St. Helens
+05-22|1859|Sherlock Holmes'un yaratıcısı Arthur Conan Doyle doğdu.|Conan Doyle
+05-23|1707|Canlıları sınıflandırma sistemini kuran Carl Linnaeus doğdu.|Linnaeus
+05-25|1961|Kennedy, on yıl bitmeden Ay'a insan gönderme hedefini açıkladı.|Kennedy
+05-28|-585|Thales'in önceden bildirdiği güneş tutulması, Anadolu'da Lidya ile Med ordularının savaşını durdurdu.|Thales
+05-30|1431|Jeanne d'Arc Rouen'de yakılarak idam edildi.|Jeanne d'Arc
+06-01|1869|Thomas Edison ilk patentini oy sayma makinesi için aldı.|Edison
+06-02|1953|II. Elizabeth Westminster Manastırı'nda taç giydi.|II. Elizabeth
+06-03|1965|Ed White uzay yürüyüşü yapan ilk Amerikalı oldu.|Ed White
+06-07|1494|İspanya ile Portekiz, yeni keşfedilen toprakları paylaşan Tordesillas Antlaşması'nı imzaladı.|Tordesillas
+06-08|1949|George Orwell'in 1984 romanı yayımlandı.|Orwell
+06-09|1781|Demiryolunun babası sayılan George Stephenson doğdu.|Stephenson
+06-10|1190|Haçlı ordusuyla Anadolu'dan geçen Alman İmparatoru Barbarossa, Silifke yakınlarında Göksu Nehri'nde boğuldu.|Barbarossa
+06-11|1910|Deniz kâşifi Jacques Cousteau doğdu.|Cousteau
+06-12|1942|Anne Frank on üçüncü doğum gününde ünlü günlüğünü hediye olarak aldı.|Anne Frank
+06-20|1837|Kraliçe Victoria İngiltere tahtına çıktı.|Victoria
+06-23|1912|Bilgisayar biliminin öncüsü Alan Turing doğdu.|Turing
+06-26|1945|Birleşmiş Milletler Antlaşması San Francisco'da imzalandı.|BM
+06-27|1880|Görme ve işitme engelini aşan yazar Helen Keller doğdu.|Helen Keller
+06-29|1900|Küçük Prens'in yazarı Antoine de Saint-Exupéry doğdu.|Saint-Exupéry
+06-30|1908|Sibirya'da Tunguska olayı yaşandı; bir göktaşı patlaması milyonlarca ağacı devirdi.|Tunguska
+07-02|1937|Pilot Amelia Earhart dünya turu uçuşunda Pasifik üzerinde kayboldu.|Earhart
+07-06|1885|Louis Pasteur kuduz aşısını ilk kez bir insana uyguladı.|Pasteur
+07-07|1928|Dilimlenmiş ekmek ilk kez ABD'de satışa çıktı.|Ekmek
+07-08|1497|Vasco da Gama Hindistan seferine Lizbon'dan çıktı.|Vasco da Gama
+07-09|1816|Arjantin bağımsızlığını ilan etti.|Arjantin
+07-11|1804|ABD'nin kurucularından Alexander Hamilton, Aaron Burr ile düelloda yaralandı.|Hamilton
+07-17|1955|Disneyland Kaliforniya'da açıldı.|Disneyland
+07-18|64|Roma'da şehrin büyük bölümünü yakan Büyük Yangın başladı.|Roma yangını
+07-19|1848|ABD'de kadın haklarını konu alan ilk büyük toplantı Seneca Falls'ta başladı.|Seneca Falls
+07-21|-356|Dünyanın yedi harikasından Efes'teki Artemis Tapınağı kundaklanarak yandı.|Artemis Tapınağı
+07-22|1933|Wiley Post dünyayı tek başına uçakla dolaşan ilk pilot oldu.|Wiley Post
+07-23|1903|Ford Motor Company ilk otomobilini sattı.|Ford
+07-26|1887|Ortak dünya dili olarak tasarlanan Esperanto'nun ilk kitabı yayımlandı.|Esperanto
+07-29|1958|ABD uzay ajansı NASA'yı kuran yasa imzalandı.|NASA
+07-30|1863|Otomobili seri üretimle herkese ulaştıran Henry Ford doğdu.|Henry Ford
+07-31|1971|Apollo 15 astronotları Ay yüzeyinde ilk kez araçla gezdi.|Apollo 15
+08-05|1858|Atlantik'in altından geçen ilk telgraf kablosu tamamlandı.|Telgraf kablosu
+08-08|1908|Wilbur Wright Fransa'daki gösteri uçuşuyla Avrupa'yı şaşırttı.|Wright
+08-11|1999|Türkiye'den de izlenen yüzyılın son tam güneş tutulması yaşandı.|Güneş tutulması
+08-13|1961|Berlin Duvarı'nın inşasına başlandı.|Berlin Duvarı
+08-16|1896|Kanada'nın Klondike bölgesinde altın bulundu.|Klondike
+08-18|1227|Moğol İmparatorluğu'nun kurucusu Cengiz Han öldü.|Cengiz Han
+08-21|1911|Mona Lisa tablosu Louvre Müzesi'nden çalındı.|Mona Lisa
+08-22|1864|Savaşta yaralılara yardımı düzenleyen ilk Cenevre Sözleşmesi imzalandı.|Cenevre
+08-28|1963|Martin Luther King Washington'da "Bir hayalim var" konuşmasını yaptı.|Martin Luther King
+08-31|1957|Malaya Federasyonu İngiltere'den bağımsızlığını kazandı.|Malezya
+09-04|1882|Edison'un elektrik santrali New York'ta ilk kez binaları aydınlattı.|Edison
+09-05|1977|Voyager 1 uzay aracı fırlatıldı; bugün insan yapımı en uzak cisim.|Voyager 1
+09-10|2008|Dünyanın en büyük parçacık hızlandırıcısı Büyük Hadron Çarpıştırıcısı ilk demetini dolaştırdı.|LHC
+09-11|1609|Henry Hudson, bugün New York'un bulunduğu bölgedeki nehri keşfe başladı.|Henry Hudson
+09-16|1620|Mayflower gemisi İngiltere'den Amerika'ya doğru yola çıktı.|Mayflower
+09-18|1851|The New York Times'ın ilk sayısı yayımlandı.|New York Times
+09-19|1991|Alp Dağları'nda 5.000 yılı aşkın süre buzda kalmış "Buz Adam" Ötzi bulundu.|Ötzi
+09-20|1519|Macellan, Dünya'nın çevresini dolaşacak seferine İspanya'dan çıktı.|Macellan
+09-21|1937|Tolkien'in Hobbit romanı yayımlandı.|Hobbit
+09-23|1846|Neptün gezegeni, hesaplarla tahmin edilen yerde gözlemlenerek keşfedildi.|Neptün
+09-24|1852|Henri Giffard buhar motorlu hava gemisiyle ilk kumandalı uçuşu yaptı.|Giffard
+09-26|1580|Francis Drake Dünya'nın çevresini dolaşarak İngiltere'ye döndü.|Drake
+09-29|1954|Avrupa Nükleer Araştırma Merkezi CERN kuruldu.|CERN
+09-30|1882|Dünyanın ilk hidroelektrik santrallerinden biri ABD'de çalışmaya başladı.|Hidroelektrik
+10-01|1908|Ford Model T satışa çıktı.|Model T
+10-03|1990|Doğu ve Batı Almanya birleşti.|Almanya
+10-05|1910|Portekiz'de monarşi sona erdi ve cumhuriyet ilan edildi.|Portekiz
+10-08|1871|Büyük Chicago Yangını başladı.|Chicago
+10-09|1604|Samanyolu'nda çıplak gözle görülen son süpernova, Kepler süpernovası gözlemlendi.|Kepler
+10-10|1911|Çin'de Vuçang Ayaklanması başladı; imparatorluk dönemi sona erecekti.|Çin
+10-11|1968|İnsanlı ilk Apollo uçuşu Apollo 7 fırlatıldı.|Apollo 7
+10-13|1884|Uluslararası bir konferansta Greenwich başlangıç meridyeni olarak kabul edildi.|Greenwich
+10-16|1846|Boston'da eterle genel anestezi ilk kez halka açık bir ameliyatta gösterildi.|Anestezi
+10-17|1956|Şebekeye büyük ölçekte elektrik veren ilk nükleer santral İngiltere'de açıldı.|Nükleer santral
+10-18|1867|Alaska resmen Rusya'dan ABD'ye devredildi.|Alaska
+10-20|1973|Sidney Opera Binası açıldı.|Sidney Opera
+10-22|1797|André-Jacques Garnerin Paris üzerinde ilk paraşüt atlayışını yaptı.|Paraşüt
+10-24|1945|Birleşmiş Milletler resmen kuruldu.|Birleşmiş Milletler
+10-26|1863|Futbolun kurallarını belirleyen İngiliz Futbol Federasyonu kuruldu.|Futbol
+10-27|1904|New York metrosu açıldı.|New York metrosu
+10-31|1941|ABD'deki Rushmore Dağı anıtının yapımı tamamlandı.|Rushmore
+11-02|1936|BBC dünyanın ilk düzenli yüksek çözünürlüklü televizyon yayınını başlattı.|BBC
+11-03|1957|Sputnik 2 ile köpek Laika uzaya gönderildi.|Laika
+11-05|1605|Londra'da parlamentoyu havaya uçurma planı Barut Komplosu son anda ortaya çıkarıldı.|Barut Komplosu
+11-06|1860|Abraham Lincoln ABD başkanı seçildi.|Lincoln
+11-07|1867|İki Nobel kazanan ilk bilim insanı Marie Curie doğdu.|Marie Curie
+11-12|1840|Düşünen Adam heykelinin yaratıcısı Auguste Rodin doğdu.|Rodin
+11-15|1971|İlk ticari mikroişlemci Intel 4004 tanıtıldı.|Intel 4004
+11-16|1945|UNESCO kuruldu.|UNESCO
+11-18|1883|ABD ve Kanada demiryolları standart saat dilimlerine geçti.|Saat dilimi
+11-21|1783|Montgolfier balonuyla insanlı ilk serbest uçuş Paris'te yapıldı.|Montgolfier
+11-22|1963|ABD Başkanı John F. Kennedy Dallas'ta suikasta kurban gitti.|Kennedy
+11-23|1924|Edwin Hubble'ın Andromeda'nın ayrı bir galaksi olduğunu gösteren bulgusu duyuruldu.|Hubble
+11-25|1915|Einstein genel görelilik kuramının alan denklemlerini sundu.|Einstein
+11-26|1922|Howard Carter Tutankamon'un mezarına ilk kez göz attı.|Tutankamon
+11-28|1520|Macellan'ın gemileri boğazı geçerek Pasifik Okyanusu'na çıktı.|Macellan
+11-29|1877|Edison ses kaydedip çalan fonografını ilk kez gösterdi.|Fonograf
+12-01|1955|Rosa Parks otobüste yerini vermeyi reddetti; sivil haklar hareketi hız kazandı.|Rosa Parks
+12-04|1872|Mary Celeste gemisi Atlantik'te mürettebatsız ve sürüklenirken bulundu.|Mary Celeste
+12-06|1917|Kanada'nın Halifax limanında cephane yüklü bir gemi büyük bir patlamayla infilak etti.|Halifax
+12-08|1987|ABD ve Sovyetler Birliği orta menzilli nükleer füzeleri kaldıran INF Antlaşması'nı imzaladı.|INF
+12-09|1968|Douglas Engelbart bilgisayar faresini ve pencereli ekranı ilk kez tanıttı.|Fare
+12-15|1791|ABD'de temel hakları güvenceye alan Haklar Bildirgesi yürürlüğe girdi.|Haklar Bildirgesi
+12-18|1912|Sonradan sahte olduğu anlaşılan Piltdown Adamı fosili tanıtıldı.|Piltdown
+12-19|1843|Dickens'ın Bir Noel Şarkısı kitabı yayımlandı.|Dickens
+12-21|1968|Ay'ın çevresinde dönen ilk insanlı uçuş Apollo 8 fırlatıldı.|Apollo 8
+12-23|1947|Bell Laboratuvarları'nda transistör ilk kez gösterildi.|Transistör
+12-25|800|Şarlman Roma'da imparator olarak taç giydi.|Şarlman
+12-29|1940|Alman hava saldırısı Londra'da büyük yangınlara yol açtı.|Londra
+12-30|1922|Sovyet Sosyalist Cumhuriyetler Birliği kuruldu.|SSCB
+12-31|1999|Panama Kanalı'nın denetimi Panama'ya devredildi.|Panama Kanalı

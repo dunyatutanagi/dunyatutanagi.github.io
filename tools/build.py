@@ -279,6 +279,9 @@ def extras(items, events):
             for d in items for q in d.get("quiz", [])]
     facts = [dict(f=f, t=d.get("title", ""), id=d["id"]) for d in items for f in d.get("key_facts", [])
              if len(f) > 40 and ":" not in f[:25] and f.rstrip().endswith((".", "!"))]
+    bp = DATA / "biliyor_muydun.txt"
+    if bp.exists():
+        facts += [dict(f=l.strip(), t="", id="") for l in bp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
     week = []
     for k in range(7):
         day = NOW + dt.timedelta(days=k)

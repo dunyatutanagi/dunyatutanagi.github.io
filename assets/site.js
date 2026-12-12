@@ -394,9 +394,13 @@ document.addEventListener('keydown', ev => {
   }
   const bm = document.querySelector('.bm');
   if (bm) {
-    const facts = JSON.parse(bm.dataset.facts || '[]'); let i = seed % Math.max(1, facts.length);
-    const show = () => { const f = facts[i % facts.length]; const el = bm.querySelector('.bm-f'); el.style.opacity = 0;
-      setTimeout(() => { el.textContent = f.f; const l = bm.querySelector('.bm-l'); l.textContent = f.t + ' →'; l.href = 'konu/' + f.id + '.html'; el.style.opacity = 1; }, 200); };
+    const facts = JSON.parse(bm.dataset.facts || '[]');
+    // günün sırası: her gün farklı karışık bir dizi; "Başka bir bilgi" bu dizide ilerler, aynı bilgi tekrar etmez
+    let r = seed; const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+    const order = facts.map((_, k) => k); for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+    let i = 0;
+    const show = () => { const f = facts[order[i % order.length]]; const el = bm.querySelector('.bm-f'); el.style.opacity = 0;
+      setTimeout(() => { el.textContent = f.f; const l = bm.querySelector('.bm-l'); if (f.id) { l.textContent = f.t + ' →'; l.href = 'konu/' + f.id + '.html'; l.hidden = false; } else l.hidden = true; el.style.opacity = 1; }, 200); };
     if (facts.length) { show(); bm.querySelector('.bm-n').onclick = () => { i++; show(); }; }
   }
 })();

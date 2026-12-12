@@ -1,6 +1,6 @@
 // Dünya Tutanağı: çevrimdışı açılış ve hızlı yükleme. Sayfalar: önce ağ (güncel kalsın), yoksa önbellek.
 // Görseller/stiller: önce önbellek. Videolar önbelleğe alınmaz (büyük).
-const V = 'dt-v11';
+const V = 'dt-v12';
 const SHELL = ['/', '/index.html', '/logo.png', '/assets/icon-192.png',
   '/kaydettiklerim.html', '/tarihte-bugun.html', '/haftanin-testi.html'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
