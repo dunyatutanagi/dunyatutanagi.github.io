@@ -336,7 +336,7 @@
 07-17|1955|Disneyland Kaliforniya'da açıldı.|Disneyland
 07-18|64|Roma'da şehrin büyük bölümünü yakan Büyük Yangın başladı.|Roma yangını
 07-19|1848|ABD'de kadın haklarını konu alan ilk büyük toplantı Seneca Falls'ta başladı.|Seneca Falls
-07-21|-356|Dünyanın yedi harikasından Efes'teki Artemis Tapınağı kundaklanarak yandı.|Artemis Tapınağı
+07-21|-356|Geleneğe göre bu gece, dünyanın yedi harikasından Efes'teki Artemis Tapınağı kundaklanarak yandı.|Artemis Tapınağı
 07-22|1933|Wiley Post dünyayı tek başına uçakla dolaşan ilk pilot oldu.|Wiley Post
 07-23|1903|Ford Motor Company ilk otomobilini sattı.|Ford
 07-26|1887|Ortak dünya dili olarak tasarlanan Esperanto'nun ilk kitabı yayımlandı.|Esperanto
@@ -399,7 +399,7 @@
 11-25|1915|Einstein genel görelilik kuramının alan denklemlerini sundu.|Einstein
 11-26|1922|Howard Carter Tutankamon'un mezarına ilk kez göz attı.|Tutankamon
 11-28|1520|Macellan'ın gemileri boğazı geçerek Pasifik Okyanusu'na çıktı.|Macellan
-11-29|1877|Edison ses kaydedip çalan fonografını ilk kez gösterdi.|Fonograf
+11-29|1929|Richard Byrd ve ekibi uçakla Güney Kutbu üzerinden geçen ilk insanlar oldu.|Byrd
 12-01|1955|Rosa Parks otobüste yerini vermeyi reddetti; sivil haklar hareketi hız kazandı.|Rosa Parks
 12-04|1872|Mary Celeste gemisi Atlantik'te mürettebatsız ve sürüklenirken bulundu.|Mary Celeste
 12-06|1917|Kanada'nın Halifax limanında cephane yüklü bir gemi büyük bir patlamayla infilak etti.|Halifax
