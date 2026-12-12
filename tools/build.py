@@ -116,15 +116,19 @@ def page(title, body, desc="", depth=0, extra_head="", path=""):
 <link rel="manifest" href="{up}manifest.webmanifest">
 <link rel="icon" href="{up}logo.png">
 <link rel="apple-touch-icon" href="{up}assets/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dünya Tutanağı">
 <link rel="stylesheet" href="{up}assets/site.css">
 {extra_head}
 </head>
-<body>
+<body data-up="{up}">
 <div class="bg-grid" aria-hidden="true"></div><div class="progress" aria-hidden="true"></div>
 <header class="top"><a class="brand" href="{up}index.html"><img src="{up}logo.png" alt="">DÜNYA TUTANAĞI</a>
 <nav><a href="{up}index.html#konular">Konular</a><a href="{up}tarihte-bugun.html">Tarihte bugün</a><a href="{up}haftanin-testi.html">Test</a><a href="{up}harita.html">Harita</a><a href="{up}zaman.html">Zaman</a></nav></header>
 {body}
 <footer><a href="{up}gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · <a href="{INSTAGRAM}">Instagram</a> · <a href="{YOUTUBE}">YouTube</a> · © Dünya Tutanağı</footer>
+<nav class="tabbar" aria-label="Uygulama menüsü"><a href="{up}index.html" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana sayfa</span></a><a href="{up}tarihte-bugun.html" data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Bugün</span></a><a href="{up}haftanin-testi.html" data-tab="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span>Test</span></a><a href="{up}harita.html" data-tab="map"><svg viewBox="0 0 24 24"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Harita</span></a><a href="{up}kaydettiklerim.html" data-tab="save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydettiklerim</span></a></nav>
+<div class="install" hidden><img src="{up}assets/icon-192.png" alt=""><div><b>Dünya Tutanağı uygulaması</b><span class="install-txt">Ana ekrana ekle, tek dokunuşla aç.</span></div><button class="install-go">Yükle</button><button class="install-x" aria-label="Kapat">×</button></div>
 <script src="{up}assets/site.js"></script>
 </body>
 </html>
@@ -304,6 +308,7 @@ def build_konu(d, items, events):
     body = f"""<main class="article">
 <p class="meta up d1">{e(meta)} · {minutes} dk okuma</p>
 <h1 class="up d2">{e(d.get('title', ''))}</h1>
+<button class="savebtn up d2" data-id="{e(d['id'])}" data-title="{e(d.get('title', ''))}" data-img="{e((d.get('images') or [{}])[0].get('src', ''))}" data-cat="{e(d.get('category', ''))}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydet</span></button>
 <p class="lead up d3">{e(d.get('summary', ''))}</p>
 {hero}{video}{insta}{facts}{body_html}{quiz}
 {f'<section class="sources"><h2>Kaynaklar</h2><ul>{src}</ul></section>' if src else ''}
@@ -401,6 +406,13 @@ def build_misc(items):
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 
 
+def build_saved():
+    body = """<main class="wide"><h1 class="up d1">Kaydettiklerim</h1>
+<p class="up d2 saved-empty">Henüz bir konu kaydetmedin. Bir konunun sayfasında <b>Kaydet</b>'e dokun, burada dursun.</p>
+<div class="grid saved-grid"></div></main>"""
+    return page("Kaydettiklerim | Dünya Tutanağı", body, "Kaydettiğin konular.", path="kaydettiklerim.html")
+
+
 def main():
     items, events = load(), load_today_events()
     soon = load_soon(items)
@@ -414,6 +426,7 @@ def main():
     (ROOT / "zaman.html").write_text(build_timeline(items, events), encoding="utf-8")
     (ROOT / "tarihte-bugun.html").write_text(build_today(events, items), encoding="utf-8")
     (ROOT / "haftanin-testi.html").write_text(build_weekly(items), encoding="utf-8")
+    (ROOT / "kaydettiklerim.html").write_text(build_saved(), encoding="utf-8")
     build_misc(items)
     print(f"{len(items)} konu, {len(events)} tarihte bugün olayı üretildi")
 

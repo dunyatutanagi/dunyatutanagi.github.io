@@ -241,3 +241,53 @@ window.dtSparkle = function () {
   let want = true; try { want = localStorage.getItem('dt-muzik') !== '0'; } catch (_) {}
   if (want) { btn.classList.add('on'); const go = e => { if (e.target.closest && e.target.closest('.music')) return; if (!on) set(true); removeEventListener('pointerdown', go); removeEventListener('keydown', go); }; addEventListener('pointerdown', go); addEventListener('keydown', go); }
 })();
+// Uygulama: service worker, alt menü, kaydet, yükleme önerisi
+(function () {
+  const up = document.body.dataset.up || '';
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register(up + 'sw.js').catch(() => {});
+  // alt menüde bulunduğun sayfa
+  const here = location.pathname.split('/').pop() || 'index.html';
+  document.querySelectorAll('.tabbar a').forEach(a => { if (a.getAttribute('href').endsWith(here)) a.classList.add('on'); });
+  // kaydet
+  const KEY = 'dt-saved';
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (_) { return []; } };
+  const store = l => { try { localStorage.setItem(KEY, JSON.stringify(l)); } catch (_) {} };
+  const btn = document.querySelector('.savebtn');
+  if (btn) {
+    const id = btn.dataset.id;
+    const paint = () => { const on = load().some(x => x.id === id); btn.classList.toggle('on', on); btn.querySelector('span').textContent = on ? 'Kaydedildi' : 'Kaydet'; };
+    btn.addEventListener('click', () => {
+      let l = load();
+      if (l.some(x => x.id === id)) l = l.filter(x => x.id !== id);
+      else l.unshift({ id, t: btn.dataset.title, img: btn.dataset.img, cat: btn.dataset.cat });
+      store(l); paint();
+    });
+    paint();
+  }
+  const grid = document.querySelector('.saved-grid');
+  if (grid) {
+    const esc = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const l = load();
+    document.querySelector('.saved-empty').hidden = l.length > 0;
+    grid.innerHTML = l.map(x => `<a class="card" href="${up}konu/${esc(x.id)}.html"><div class="thumb">${x.img ? `<img src="${up}${esc(x.img)}" alt="" loading="lazy">` : ''}</div><div class="cb"><span class="meta">${esc(x.cat)}</span><h3>${esc(x.t)}</h3></div></a>`).join('');
+  }
+  // yükleme önerisi: Android'de tarayıcı istemi, iPhone'da kısa tarif; kapatılırsa 14 gün sormaz
+  const box = document.querySelector('.install');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let later = 0; try { later = +localStorage.getItem('dt-install-x') || 0; } catch (_) {}
+  if (!box || standalone || Date.now() - later < 14 * 864e5) return;
+  const close = () => { box.hidden = true; try { localStorage.setItem('dt-install-x', Date.now()); } catch (_) {} };
+  box.querySelector('.install-x').onclick = close;
+  let ev = null;
+  addEventListener('beforeinstallprompt', e => { e.preventDefault(); ev = e; setTimeout(() => box.hidden = false, 4000); });
+  box.querySelector('.install-go').onclick = async () => {
+    if (ev) { ev.prompt(); await ev.userChoice; ev = null; box.hidden = true; }
+    else close();
+  };
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+  if (ios) {
+    box.querySelector('.install-txt').textContent = 'Paylaş düğmesine (□↑) dokun, sonra "Ana Ekrana Ekle".';
+    box.querySelector('.install-go').textContent = 'Tamam';
+    setTimeout(() => box.hidden = false, 4000);
+  }
+})();
