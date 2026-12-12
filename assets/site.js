@@ -340,3 +340,29 @@ document.addEventListener('keydown', ev => {
   const q = document.getElementById('q');
   if (ev.key === '/' && q && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { ev.preventDefault(); q.focus(); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
 });
+(function () {
+  const now = new Date(), seed = Math.floor((now - new Date(now.getFullYear(), 0, 0)) / 864e5) + now.getFullYear() * 400;
+  const gq = document.querySelector('.gq');
+  if (gq) {
+    const pool = JSON.parse(gq.dataset.pool || '[]');
+    if (pool.length) {
+      const q = pool[seed % pool.length], key = 'dt-gq-' + now.toISOString().slice(0, 10);
+      gq.querySelector('.gq-q').textContent = q.q;
+      const box = gq.querySelector('.gq-o'), ex = gq.querySelector('.gq-x');
+      const reveal = pick => {
+        box.querySelectorAll('button').forEach((b, i) => { b.disabled = true; if (i === q.a) b.classList.add('ok'); else if (i === pick) b.classList.add('no'); });
+        ex.innerHTML = ''; const s = document.createElement('span'); s.textContent = (pick === q.a ? 'Doğru! ' : 'Yanlış. ') + q.x + ' ';
+        const a = document.createElement('a'); a.href = 'konu/' + q.id + '.html'; a.textContent = q.t + ' →'; ex.append(s, a); ex.hidden = false;
+      };
+      q.o.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = o; b.onclick = () => { try { localStorage.setItem(key, i); } catch (_) {} reveal(i); }; box.appendChild(b); });
+      const prev = localStorage.getItem(key); if (prev !== null) reveal(+prev);
+    }
+  }
+  const bm = document.querySelector('.bm');
+  if (bm) {
+    const facts = JSON.parse(bm.dataset.facts || '[]'); let i = seed % Math.max(1, facts.length);
+    const show = () => { const f = facts[i % facts.length]; const el = bm.querySelector('.bm-f'); el.style.opacity = 0;
+      setTimeout(() => { el.textContent = f.f; const l = bm.querySelector('.bm-l'); l.textContent = f.t + ' →'; l.href = 'konu/' + f.id + '.html'; el.style.opacity = 1; }, 200); };
+    if (facts.length) { show(); bm.querySelector('.bm-n').onclick = () => { i++; show(); }; }
+  }
+})();

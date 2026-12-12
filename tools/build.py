@@ -229,6 +229,30 @@ def library(items, events):
 <p class="empty" id="empty" hidden>Sonuç yok.</p></section>"""
 
 
+def extras(items, events):
+    """Ana sayfa: günün sorusu, biliyor muydun, bu hafta tarihte."""
+    pool = [dict(q=q["q"], o=q["options"], a=int(q["answer"]), x=q.get("explain", ""), t=d.get("title", ""), id=d["id"])
+            for d in items for q in d.get("quiz", [])]
+    facts = [dict(f=f, t=d.get("title", ""), id=d["id"]) for d in items for f in d.get("key_facts", [])
+             if len(f) > 40 and ":" not in f[:25] and f.rstrip().endswith((".", "!"))]
+    week = []
+    for k in range(7):
+        day = NOW + dt.timedelta(days=k)
+        md = day.strftime("%m-%d")
+        for x in events:
+            if x["md"] == md:
+                week.append((day, x))
+    week = week[:6]
+    wk = "".join(f'<li><span class="wd">{day.day} {AYLAR[day.month - 1]}</span><b>{e(x["yt"])}</b> {e(x["t"])}'
+                 + (f' <a href="konu/{e(x["k"])}.html">Videosu var ▶</a>' if x.get("k") else "") + "</li>" for day, x in week)
+    dq = f"""<div class="xbox gq reveal" data-pool="{e(json.dumps(pool, ensure_ascii=False))}"><p class="kicker">Günün sorusu</p>
+<p class="gq-q"></p><div class="opts gq-o"></div><p class="gq-x" hidden></p></div>""" if pool else ""
+    bf = f"""<div class="xbox bm reveal" data-facts="{e(json.dumps(facts, ensure_ascii=False))}"><p class="kicker">Biliyor muydun?</p>
+<p class="bm-f"></p><a class="bm-l" href="#"></a><div class="bm-nav"><button type="button" class="bm-n" aria-label="Başka bir bilgi">Başka bir bilgi ↻</button></div></div>""" if facts else ""
+    bw = f'<div class="xbox bw reveal"><p class="kicker">Bu hafta tarihte</p><ul>{wk}</ul><a class="more-l" href="tarihte-bugun.html">Tüm takvim →</a></div>' if wk else ""
+    return f'<section class="extras">{dq}{bf}{bw}</section>' if (dq or bf or bw) else ""
+
+
 def build_index(items, events, soon):
     feat = ""
     if items:
@@ -254,6 +278,7 @@ def build_index(items, events, soon):
 <div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn" href="{YOUTUBE}">YouTube</a><a class="btn ghost" href="#konular">Konular</a><button class="btn ghost" id="rastgele" type="button">Şansına bir konu</button></div><p class="readprog" hidden></p></div></section>
 <div class="duo">{feat}
 <a class="weekly reveal" href="haftanin-testi.html"><span class="wq" aria-hidden="true">?</span><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3>{wprev}<span class="btn">Başla</span></a></div>
+{extras(items, events)}
 <div class="marquee" aria-hidden="true"><div>{MARQ}{MARQ}</div></div>
 {library(items, events)}
 {soon_sec}

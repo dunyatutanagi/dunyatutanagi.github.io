@@ -3,17 +3,17 @@
   "title": "Tarihi Yeniden Yazan Tapınak: Göbeklitepe",
   "topic": "Göbeklitepe: tarihi yeniden yazan tapınak",
   "series": "Büyük keşifler",
-  "category": "Keşifler",
+  "category": "Medeniyetler",
   "date": "2026-12-11",
   "year": 1994,
-  "year_label": "1994: Göbeklitepe'nin Keşfi",
+  "year_label": "1994: Göbeklitepe'nin önemi anlaşıldı",
   "place": "Şanlıurfa",
   "lat": 37.223,
   "lon": 38.922,
   "summary": "Tarımdan ve yazıdan önce inşa edilen Göbeklitepe, yerleşik hayata geçiş teorilerini kökünden sarstı. Avcı toplayıcı toplulukların ibadet amacıyla bir araya gelerek diktiği tonlarca ağırlıktaki T biçimli sütunlar, insanlığın başlangıç hikâyesini baştan yazıyor.",
   "article": [
     "Tarımdan ve yazıdan bile önce devasa tapınakların inşa edilmiş olması, geleneksel tarih anlayışının sınırlarını zorluyor. İnsanlığın henüz yerleşik düzene geçmediği bir çağda bu denli büyük anıtsal yapıların nasıl yükseldiği sorusu, arkeoloji dünyasını derinden etkiledi.",
-    "1994 yılında Şanlıurfa'da keşfedilen Göbeklitepe, bilinen insanlık tarihini kökünden sarstı. Yapılan kazılar, bölgenin bilinen en eski anıtsal toplanma ve ibadet alanlarından biri olduğunu ortaya koydu.",
+    "İlk kez 1963'teki bir yüzey araştırmasında kayda geçen, 1994'te ise asıl önemi anlaşılan Şanlıurfa'daki Göbeklitepe, bilinen insanlık tarihini kökünden sarstı. Yapılan kazılar, bölgenin bilinen en eski anıtsal toplanma ve ibadet alanlarından biri olduğunu ortaya koydu.",
     "Alanda yer alan T biçimli sütunlar tonlarca ağırlıktadır. Bu anıtsal taşların üzerlerinde tilki, akbaba ve yılan gibi hayvanların kabartmaları yer almaktadır.",
     "İşte tam bu noktada yerleşik hayata dair kabuller değişti; çünkü o dönemde insanlar henüz yerleşik hayata geçmemiş, avcı toplayıcı topluluklar hâlindeydi.",
     "Eski tezlerin aksine, insanları bir araya getiren unsur tarım olmadı; topluluklar ibadet etmek için bir araya toplandılar ve ardından tarıma başladılar.",
@@ -21,7 +21,7 @@
     "Toprağın altından çıkarılan her yeni sütun, insanlığın ortak mirasını ve uygarlığın başlangıç serüvenini aydınlatmaya devam etmektedir."
   ],
   "key_facts": [
-    "Göbeklitepe 1994 yılında Şanlıurfa'da keşfedilmiştir.",
+    "Göbeklitepe 1963'te bir yüzey araştırmasında kayda geçti; 1994'te tarih öncesi bir kült alanı olduğu anlaşıldı, kazılar 1995'te başladı.",
     "Tonlarca ağırlıktaki T biçimli sütunların üzerinde tilki, akbaba ve yılan kabartmaları bulunur.",
     "İnsanların tarım sayesinde değil, ibadet amacıyla toplanıp ardından tarıma başladığını göstermiştir.",
     "Alanın kasıtlı gömüldüğü iddiasının aksine son araştırmalar doğal erozyon ve heyelanla dolduğunu ortaya koymuştur."
@@ -57,7 +57,7 @@
   ],
   "quiz": [
     {
-      "q": "Göbeklitepe hangi yılda keşfedilmiştir?",
+      "q": "Göbeklitepe'nin tarih öncesi bir kült alanı olduğu hangi yıl anlaşıldı?",
       "options": [
         "1984",
         "1994",
@@ -65,7 +65,7 @@
         "2014"
       ],
       "answer": 1,
-      "explain": "Göbeklitepe, Şanlıurfa'da 1994 yılında keşfedilmiştir."
+      "explain": "Alan 1963'te bir yüzey araştırmasında kayda geçti; 1994'te asıl önemi anlaşıldı, kazılar 1995'te başladı."
     },
     {
       "q": "Göbeklitepe'deki T biçimli sütunların üzerinde hangi hayvan kabartmaları yer almaktadır?",
