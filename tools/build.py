@@ -289,6 +289,19 @@ def build_index(items, events, soon):
         feat = f"""<a class="featured reveal" href="konu/{e(d['id'])}.html"><div class="fimg">{thumb(d)}{'<span class="play">▶</span>' if has_video(d) else ''}</div>
 <div class="fb"><p class="kicker">Son video</p><span class="meta">{e(meta)}</span><h2>{e(d.get('title', ''))}</h2><p>{e(d.get('summary', ''))}</p>
 <span class="btn">{'İzle' if has_video(d) else 'Oku'}</span></div></a>"""
+    vids = [x for x in items if has_video(x) and x.get("images")][:4] or items[:1]
+    slides = ""
+    for n, d in enumerate(vids):
+        when, _ = event_date(d, events)
+        img = (d.get("images") or [{}])[0].get("src", "")
+        meta = " · ".join(x for x in [d.get("category", ""), when or year_text(d.get("year"))] if x)
+        slides += f"""<a class="slide{' on' if n == 0 else ''}" href="konu/{e(d['id'])}.html" aria-label="{e(d.get('title', ''))}">
+<div class="sbg" style="background-image:url('{e(img)}')"></div>
+<div class="stext"><p class="kicker">{'Son video' if n == 0 else 'Video'}</p><span class="meta">{e(meta)}</span><h2>{e(d.get('title', ''))}</h2><p>{e(d.get('summary', ''))}</p>
+<span class="btn">{'▶ İzle' if has_video(d) else 'Oku'}</span></div>
+<div class="sphone">{f'<img src="{e(img)}" alt="">' if img else ''}{'<span class="play">▶</span>' if has_video(d) else ''}</div></a>"""
+    dots = "".join(f'<button type="button" class="{"on" if n == 0 else ""}" aria-label="{n + 1}. video"></button>' for n in range(len(vids))) if len(vids) > 1 else ""
+    cine = f'<section class="cine">{slides}<div class="cdots">{dots}</div></section>' if vids else ""
     wqs = weekly_quiz(items)
     nq = len(wqs)
     wprev = f'<p class="wprev">“{e(wqs[0]["q"])}”</p>' if wqs else ""
@@ -296,17 +309,17 @@ def build_index(items, events, soon):
     soon_html = "".join(f'<li class="reveal"><span class="meta">{e(x["series"])}</span><b>{e(x["topic"])}</b><small>{e(x.get("angle", ""))}</small></li>' for x in soon)
     soon_sec = f'<section class="soon"><h2>Sıradaki videolar</h2><ul>{soon_html}</ul></section>' if soon else ""
     body = f"""<main>
+{cine}
 <p class="datebar up d1"><span class="live"></span><span class="todaystr">{NOW.day} {AYLAR[NOW.month - 1]} {NOW.year}</span></p>
-{today_block(events, items)}
+<div class="duo2">{today_block(events, items)}
+<a class="weekly reveal" href="haftanin-testi.html"><span class="wq" aria-hidden="true">?</span><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3>{wprev}<span class="btn">Başla</span></a></div>
+{extras(items, events)}
+{explore(items)}
 <section class="hero mini"><div class="eye"><span class="ring"></span><span class="ring r2"></span><img src="logo.png" alt="Dünya Tutanağı logosu: altın çerçeveli göz"><span class="beam"></span></div>
 <div><h1 class="up d1"><span class="stamp">DÜNYA TUTANAĞI</span></h1><p class="sub up d2"><span id="typer" data-text="Tarihin dönüm noktaları, bir dakikada.">Tarihin dönüm noktaları, bir dakikada.</span><span class="caret"></span></p>
 <p class="up d3">Savaşlar, keşifler, icatlar ve medeniyetler.</p>
 <div class="stats up d4"><div><b data-count="{len(items)}">0</b><span>konu</span></div><div><b data-count="{nvid}">0</b><span>video</span></div><div><b data-count="{sum(len(d.get('quiz', [])) for d in items)}">0</b><span>soru</span></div></div>
 <div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn" href="{YOUTUBE}">YouTube</a><a class="btn ghost" href="#konular">Konular</a><button class="btn ghost" id="rastgele" type="button">Şansına bir konu</button></div><p class="readprog" hidden></p></div></section>
-<div class="duo">{feat}
-<a class="weekly reveal" href="haftanin-testi.html"><span class="wq" aria-hidden="true">?</span><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3>{wprev}<span class="btn">Başla</span></a></div>
-{extras(items, events)}
-{explore(items)}
 <div class="marquee" aria-hidden="true"><div>{MARQ}{MARQ}</div></div>
 {library(items, events)}
 {soon_sec}
@@ -379,10 +392,11 @@ def build_konu(d, items, events):
             + (f'<div class="sbox"><b>Bunları da oku</b><ul class="smore">{side_more}</ul></div>' if side_more else "")
             + '</aside>')
     body = f"""<main class="article"><div class="kwrap"><div class="kmain">
+<header class="kcover"><div class="kcbg" style="background-image:url('{up}{e((d.get('images') or [{}])[0].get('src', ''))}')"></div>
 <p class="meta up d1">{e(meta)} · {minutes} dk okuma</p>
 <h1 class="up d2">{e(d.get('title', ''))}</h1>
 <button class="savebtn up d2" data-id="{e(d['id'])}" data-title="{e(d.get('title', ''))}" data-img="{e((d.get('images') or [{}])[0].get('src', ''))}" data-cat="{e(d.get('category', ''))}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydet</span></button><button class="sharebtn up d2" type="button" data-title="{e(d.get('title', ''))}"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>Paylaş</span></button>
-<p class="lead up d3">{e(d.get('summary', ''))}</p>
+<p class="lead up d3">{e(d.get('summary', ''))}</p></header>
 {hero}{video}{insta}{facts}{body_html}{quiz}
 {f'<section class="sources"><h2>Kaynaklar</h2><ul>{src}</ul></section>' if src else ''}
 {follow_card(up)}

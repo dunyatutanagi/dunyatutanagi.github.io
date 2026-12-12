@@ -197,6 +197,14 @@ window.dtSparkle = function () {
   btn.className = 'music'; btn.setAttribute('aria-label', 'Müziği aç/kapat');
   btn.innerHTML = '<span class="bars"><i></i><i></i><i></i><i></i></span>';
   document.body.appendChild(btn);
+  let vol = .6; try { const v = parseFloat(localStorage.getItem('dt-vol')); if (!isNaN(v)) vol = v; } catch (_) {}
+  const panel = document.createElement('div'); panel.className = 'mvol'; panel.hidden = true;
+  panel.innerHTML = '<span class="mvol-i" aria-hidden="true">🔉</span><input type="range" min="0" max="100" aria-label="Müzik sesi"><span class="mvol-v"></span>';
+  document.body.appendChild(panel);
+  const rng = panel.querySelector('input'), vv = panel.querySelector('.mvol-v');
+  const paint = () => { rng.value = Math.round(vol * 100); vv.textContent = rng.value; rng.style.setProperty('--p', rng.value + '%'); panel.querySelector('.mvol-i').textContent = vol === 0 ? '🔇' : vol < .5 ? '🔉' : '🔊'; };
+  paint();
+  rng.addEventListener('input', () => { vol = rng.value / 100; paint(); try { localStorage.setItem('dt-vol', vol); } catch (_) {} if (master) master.gain.setTargetAtTime(1.2 * vol, ctx.currentTime, .05); });
   let ctx = null, master = null, on = false, timer = null, next = 0, step = 0;
   const hz = m => 440 * Math.pow(2, (m - 69) / 12);
   // Dm - Bb - F - C ; Dm - Gm - Bb - A
@@ -253,14 +261,14 @@ window.dtSparkle = function () {
     const rv = reverb(), wet = ctx.createGain(); wet.gain.value = .45;
     master.bus.connect(master); master.bus.connect(rv); rv.connect(wet); wet.connect(master); master.dry.connect(master);
     next = ctx.currentTime + .1; step = 0; schedule(); timer = setInterval(schedule, 100);
-    master.gain.linearRampToValueAtTime(1.2, ctx.currentTime + 2);
+    master.gain.linearRampToValueAtTime(1.2 * vol, ctx.currentTime + 2);
   }
   function stop() {
     clearInterval(timer); if (!master) return;
     const m = master, t = ctx.currentTime; m.gain.cancelScheduledValues(t); m.gain.setValueAtTime(m.gain.value, t); m.gain.linearRampToValueAtTime(0, t + .8);
     setTimeout(() => m.disconnect(), 1000); master = null;
   }
-  function set(v) { on = v; btn.classList.toggle('on', on); try { localStorage.setItem('dt-muzik2', on ? '1' : '0'); } catch (_) {} on ? start() : stop(); }
+  function set(v) { on = v; btn.classList.toggle('on', on); panel.hidden = !on; try { localStorage.setItem('dt-muzik2', on ? '1' : '0'); } catch (_) {} on ? start() : stop(); }
   btn.onclick = () => set(!on);
   // Sadece kullanıcı daha önce açtıysa, sayfadaki ilk dokunuşta devam et
   let want = false; try { want = localStorage.getItem('dt-muzik2') === '1'; } catch (_) {}
@@ -396,3 +404,14 @@ document.querySelectorAll('.tile[data-go]').forEach(t => t.addEventListener('cli
   if (chip) chip.click();
   const k = document.getElementById('konular'); if (k) k.scrollIntoView({ behavior: 'smooth' });
 }));
+(function () {
+  const c = document.querySelector('.cine'); if (!c) return;
+  const sl = [...c.querySelectorAll('.slide')], dt = [...c.querySelectorAll('.cdots button')]; if (sl.length < 2) return;
+  let i = 0, t;
+  const go = n => { sl[i].classList.remove('on'); dt[i] && dt[i].classList.remove('on'); i = (n + sl.length) % sl.length; sl[i].classList.add('on'); dt[i] && dt[i].classList.add('on'); };
+  const auto = () => { clearInterval(t); t = setInterval(() => go(i + 1), 7000); };
+  dt.forEach((b, n) => b.addEventListener('click', () => { go(n); auto(); }));
+  let x0 = null; c.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  c.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { e.preventDefault(); go(i + (dx < 0 ? 1 : -1)); auto(); } x0 = null; });
+  auto();
+})();
