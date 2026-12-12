@@ -204,7 +204,8 @@ def quiz_html(qs, up="", show_topic=False):
     for n, q in enumerate(qs):
         opts = "".join(f'<button data-i="{i}">{e(o)}</button>' for i, o in enumerate(q["options"]))
         src = f' <a class="from" href="{up}konu/{e(q["id"])}.html">Konuya git →</a>' if show_topic else ""
-        out += (f'<div class="q" data-answer="{int(q["answer"])}"><p><b>{n + 1}.</b> {e(q["q"])}</p>'
+        tag = f'<span class="qtopic">{e(q.get("topic", ""))}</span>' if show_topic and q.get("topic") else ""
+        out += (f'<div class="q" data-answer="{int(q["answer"])}">{tag}<p><b>{n + 1}.</b> {e(q["q"])}</p>'
                 f'<div class="opts">{opts}</div><p class="ex" hidden>{e(q.get("explain", ""))}{src}</p></div>')
     return out
 
@@ -303,6 +304,12 @@ def build_konu(d, items, events):
     others = [x for x in items if x["id"] != d["id"]]
     more = ([x for x in others if x.get("category") == d.get("category")] + [x for x in others if x.get("category") != d.get("category")])[:3]
     more_html = f'<section class="more"><h2>Bunları da oku</h2><div class="grid">{"".join(card(x, up, events) for x in more)}</div></section>' if more else ""
+    idx = next(i for i, x in enumerate(items) if x["id"] == d["id"])
+    pn = ""
+    for j, lab, cls in ((idx + 1, "← Önceki konu", "prev"), (idx - 1, "Sonraki konu →", "next")):
+        if 0 <= j < len(items):
+            pn += f'<a class="pn {cls}" href="{e(items[j]["id"])}.html"><small>{lab}</small><b>{e(items[j].get("title", ""))}</b></a>'
+    pn = f'<nav class="prevnext">{pn}</nav>' if pn else ""
     when, _ = event_date(d, events)
     meta = " · ".join(x for x in [d.get("category", ""), "Türk tarihi" if d.get("turk") else "", d.get("place", ""), when or year_text(d.get("year"))] if x)
     minutes = max(1, round(sum(len(p.split()) for p in paras) / 180))
@@ -315,6 +322,7 @@ def build_konu(d, items, events):
 {f'<section class="sources"><h2>Kaynaklar</h2><ul>{src}</ul></section>' if src else ''}
 {follow_card(up)}
 {more_html}
+{pn}
 <p><a href="{up}index.html#konular">← Tüm konular</a></p>
 </main>"""
     og = '<meta property="og:type" content="article">'
@@ -407,10 +415,14 @@ def build_misc(items):
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
 
 
-def build_saved():
-    body = """<main class="wide"><h1 class="up d1">Kaydettiklerim</h1>
+def build_saved(items=(), events=()):
+    pool = "".join(card(d, "", events) for d in items)
+    body = f"""<main class="wide"><h1 class="up d1">Kaydettiklerim</h1>
 <p class="up d2 saved-empty">Henüz bir konu kaydetmedin. Bir konunun sayfasında <b>Kaydet</b>'e dokun, burada dursun.</p>
-<div class="grid saved-grid"></div></main>"""
+<div class="grid saved-grid"></div>
+<section class="readsec" hidden><h2>Okuduklarım <small></small></h2><div class="grid read-grid"></div></section>
+<section class="startsec" hidden><h2>Buradan başla</h2><div class="grid start-grid"></div></section>
+<template id="pool">{pool}</template></main>"""
     return page("Kaydettiklerim | Dünya Tutanağı", body, "Kaydettiğin konular.", path="kaydettiklerim.html")
 
 
@@ -427,7 +439,7 @@ def main():
     (ROOT / "zaman.html").write_text(build_timeline(items, events), encoding="utf-8")
     (ROOT / "tarihte-bugun.html").write_text(build_today(events, items), encoding="utf-8")
     (ROOT / "haftanin-testi.html").write_text(build_weekly(items), encoding="utf-8")
-    (ROOT / "kaydettiklerim.html").write_text(build_saved(), encoding="utf-8")
+    (ROOT / "kaydettiklerim.html").write_text(build_saved(items, events), encoding="utf-8")
     build_misc(items)
     print(f"{len(items)} konu, {len(events)} tarihte bugün olayı üretildi")
 

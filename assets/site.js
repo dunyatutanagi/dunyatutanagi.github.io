@@ -318,3 +318,21 @@ window.dtSparkle = function () {
     } catch (_) {}
   });
 })();
+(function () {
+  const pool = document.getElementById('pool'); if (!pool) return;
+  let read = []; try { read = JSON.parse(localStorage.getItem('dt-read') || '[]'); } catch (_) {}
+  const cards = [...pool.content.querySelectorAll('a.card')];
+  cards.forEach(c => c.classList.remove('reveal'));
+  const rd = cards.filter(c => read.includes(c.dataset.id));
+  if (rd.length) {
+    const sec = document.querySelector('.readsec'); sec.hidden = false;
+    sec.querySelector('small').textContent = rd.length + ' / ' + cards.length;
+    rd.forEach(c => sec.querySelector('.grid').appendChild(c.cloneNode(true)));
+  }
+  const left = cards.filter(c => !read.includes(c.dataset.id)).slice(0, 3);
+  const saved = (() => { try { return JSON.parse(localStorage.getItem('dt-saved') || '[]'); } catch (_) { return []; } })();
+  if (!saved.length && left.length) {
+    const sec = document.querySelector('.startsec'); sec.hidden = false;
+    left.forEach(c => sec.querySelector('.grid').appendChild(c.cloneNode(true)));
+  }
+})();
