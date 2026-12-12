@@ -474,3 +474,10 @@ p, li { font-size:1rem; } .article .kmain > p { font-size:1.08rem; line-height:1
 .jd .jtt { background:rgba(8,22,23,.95); border:1px solid rgba(246,193,78,.5); border-radius:10px; padding:6px 10px; z-index:4; box-shadow:0 10px 24px rgba(0,0,0,.5); }
 .jd.up .jtt { bottom:auto; top:16px; } .jd.down .jtt { top:auto; bottom:16px; }
 @media (max-width:820px) { .journey .rhead::after { content:"Kaydır →"; color:var(--teal); font-size:.8rem; font-weight:700; } }
+/* çizimler */
+.tile.hasart { background:linear-gradient(180deg, rgba(10,20,20,.15) 0%, rgba(10,20,20,.88) 70%), var(--bg) center/cover; min-height:150px; justify-content:flex-end; }
+.tile.hasart svg { position:absolute; top:12px; left:12px; background:rgba(10,20,20,.6); border-radius:10px; padding:5px; width:34px; height:34px; }
+.tile.hasart::after { display:none; }
+.tile.hasart.soon { opacity:.75; filter:saturate(.7); }
+.tday.hasart .tday-img { background:linear-gradient(0deg, rgba(10,20,20,.55), rgba(10,20,20,.15)), var(--art) center/cover; }
+.bm.hasart { background:linear-gradient(180deg, rgba(14,26,26,0) 0, rgba(14,26,26,.15) 70px, #10201f 175px), var(--art) center top/100% auto no-repeat, #10201f; padding-top:165px; display:flex; flex-direction:column; justify-content:flex-start; }

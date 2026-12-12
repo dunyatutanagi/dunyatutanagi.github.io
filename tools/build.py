@@ -200,7 +200,9 @@ def today_block(events, items, up="", big=False):
     konu = {d["id"]: {"t": d.get("title", ""), "s": d.get("summary", ""), "img": (d.get("images") or [{}])[0].get("src", "")} for d in items}
     data = e(json.dumps({"ev": events, "konu": konu, "up": up}, ensure_ascii=False))
     nav = '<div class="daynav"><button class="prev" aria-label="Önceki gün">‹</button><button class="go-today">Bugün</button><button class="next" aria-label="Sonraki gün">›</button></div>' if big else ""
-    return f"""<section class="tday{' big' if big else ''}" data-tb="{data}">
+    tb_art = art("tarihte-bugun", up)
+    tb_style = f' style="--art:url(\'{tb_art}\')"' if tb_art else ""
+    return f"""<section class="tday{' big' if big else ''}{' hasart' if tb_art else ''}" data-tb="{data}"{tb_style}>
 <div class="tday-img"><img alt="" hidden><div class="leaf" aria-hidden="true"><span class="lm">{AYLAR[int(x["md"][:2]) - 1]}</span><b class="ld">{int(x["md"][3:])}</b><i></i><i></i></div><span class="tday-ago">{ago(x["y"])}</span><span class="tday-year">{e(x["yt"])}</span></div>
 <div class="tday-body"><p class="kicker"><span class="tday-label">{lab}</span> · <span class="tday-date">{xd}</span></p>
 <h2 class="tday-text">{e(x["t"])}</h2><p class="tday-ext"></p>
@@ -295,13 +297,25 @@ def journey(items):
             f'<div class="jwrap"><div class="jline">{ticks}{dots}<span class="jnow">Bugün</span></div></div></section>')
 
 
+ART_SLUG = {"Muharebeler": "muharebeler", "Silahlar ve teknoloji": "silahlar", "Taktik ve strateji": "taktik",
+            "Komutanlar": "komutanlar", "Asker hayatı": "asker-hayati", "Keşifler": "kesifler", "Felaketler": "felaketler",
+            "Medeniyetler": "medeniyetler", "İcatlar ve bilim": "icatlar", "Tarihin gizemleri": "gizemler"}
+
+
+def art(slug, up=""):
+    """assets/art/<slug>.jpg varsa yolunu döndürür (yoksa boş)."""
+    return f"/assets/art/{slug}.jpg?v={_ver('assets/art/'+slug+'.jpg')}" if (ROOT / "assets" / "art" / f"{slug}.jpg").exists() else ""
+
+
 def explore(items):
     tiles = ""
     for c, (col, icon) in CAT_STYLE.items():
         n = sum(1 for d in items if d.get("category") == c)
         lab = f"{n} konu" if n else "Yakında"
         attr = f' data-go="{e(c)}"' if n else ""
-        tiles += (f'<button type="button" class="tile{" soon" if not n else ""}"{attr} style="--c:{col}">'
+        bg = art(ART_SLUG.get(c, ""))
+        bgs = f";--bg:url('{bg}')" if bg else ""
+        tiles += (f'<button type="button" class="tile{" soon" if not n else ""}{" hasart" if bg else ""}"{attr} style="--c:{col}{bgs}">'
                   f'<svg viewBox="0 0 24 24">{icon}</svg><b>{e(c)}</b><small>{lab}</small></button>')
     return f'<section class="explore"><h2>Keşfet</h2><div class="tiles">{tiles}</div></section>'
 
@@ -327,7 +341,7 @@ def extras(items, events):
                  + (f' <a href="konu/{e(x["k"])}.html">Videosu var ▶</a>' if x.get("k") else "") + "</li>" for day, x in week)
     dq = f"""<div class="xbox gq reveal" data-pool="{e(json.dumps(pool, ensure_ascii=False))}"><p class="kicker">Günün sorusu</p>
 <p class="gq-q"></p><div class="opts gq-o"></div><p class="gq-x" hidden></p></div>""" if pool else ""
-    bf = f"""<div class="xbox bm reveal" data-facts="{e(json.dumps(facts, ensure_ascii=False))}"><p class="kicker">Biliyor muydun?</p>
+    bf = f"""<div class="xbox bm reveal{' hasart' if art('biliyor-muydun') else ''}" style="--art:url('{art('biliyor-muydun')}')" data-facts="{e(json.dumps(facts, ensure_ascii=False))}"><p class="kicker">Biliyor muydun?</p>
 <p class="bm-f"></p><a class="bm-l" href="#"></a><div class="bm-nav"><button type="button" class="bm-n" aria-label="Başka bir bilgi">Başka bir bilgi ↻</button></div></div>""" if facts else ""
     bw = f'<div class="xbox bw reveal"><p class="kicker">Bu hafta tarihte</p><ul>{wk}</ul><a class="more-l" href="tarihte-bugun.html">Tüm takvim →</a></div>' if wk else ""
     bd = ('<div class="xbox bday reveal"><p class="kicker">Doğum gününde tarihte</p><h3>Senin doğduğun gün neler olmuş?</h3>'
