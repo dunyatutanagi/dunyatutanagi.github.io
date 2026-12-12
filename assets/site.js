@@ -152,6 +152,7 @@ window.dtSparkle = function () {
     const isToday = day.toDateString() === now.toDateString();
     $('.tday-label').textContent = x._exact ? (isToday ? 'Tarihte bugün' : 'Tarihte') : 'Yaklaşan';
     $('.tday-date').textContent = d + ' ' + AY[m - 1];
+    const lf = box.querySelector('.leaf'); if (lf) { lf.querySelector('.lm').textContent = AY[m - 1]; lf.querySelector('.ld').textContent = d; lf.style.animation = 'none'; void lf.offsetWidth; lf.style.animation = ''; }
     $('.tday-year').textContent = x.yt;
     const ag = $('.tday-ago'); if (ag) { const n = new Date().getFullYear() - x.y - (x.y < 0 ? 1 : 0); ag.textContent = n > 0 ? n + ' yıl önce' : ''; }
     $('.tday-text').textContent = x.t;
@@ -454,3 +455,12 @@ document.querySelectorAll('.tile[data-go]').forEach(t => t.addEventListener('cli
   };
   box.querySelector('.bd-go').onclick = run; if (saved) run();
 })();
+
+// Kartlarda fareyle hafif 3B eğilme (yalnız masaüstü, hareket azaltma tercihine saygı)
+if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.card, .reel .rimg, .tile').forEach(el => {
+    el.addEventListener('mousemove', ev => { const r = el.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width - .5, y = (ev.clientY - r.top) / r.height - .5;
+      el.style.transform = `perspective(900px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`; });
+    el.addEventListener('mouseleave', () => { el.style.transform = ''; });
+  });
+}

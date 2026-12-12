@@ -201,7 +201,7 @@ def today_block(events, items, up="", big=False):
     data = e(json.dumps({"ev": events, "konu": konu, "up": up}, ensure_ascii=False))
     nav = '<div class="daynav"><button class="prev" aria-label="Önceki gün">‹</button><button class="go-today">Bugün</button><button class="next" aria-label="Sonraki gün">›</button></div>' if big else ""
     return f"""<section class="tday{' big' if big else ''}" data-tb="{data}">
-<div class="tday-img"><img alt="" hidden><span class="tday-ago">{ago(x["y"])}</span><span class="tday-year">{e(x["yt"])}</span></div>
+<div class="tday-img"><img alt="" hidden><div class="leaf" aria-hidden="true"><span class="lm">{AYLAR[int(x["md"][:2]) - 1]}</span><b class="ld">{int(x["md"][3:])}</b><i></i><i></i></div><span class="tday-ago">{ago(x["y"])}</span><span class="tday-year">{e(x["yt"])}</span></div>
 <div class="tday-body"><p class="kicker"><span class="tday-label">{lab}</span> · <span class="tday-date">{xd}</span></p>
 <h2 class="tday-text">{e(x["t"])}</h2><p class="tday-ext"></p>
 <div class="tday-links"><a class="btn tday-more" href="#" hidden>Videoyu izle</a></div>
@@ -260,6 +260,39 @@ CAT_STYLE = {
     "İcatlar ve bilim": ("#7fd1ff", '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/>'),
     "Tarihin gizemleri": ("#b48cff", '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/><path d="M9.5 9a1.8 1.8 0 1 1 2.5 1.6c-.5.3-.8.7-.8 1.2v.4"/>'),
 }
+
+
+def journey(items):
+    """Ana sayfa: konuları 'kaç yıl önce'ye göre logaritmik bir zaman şeridine dizer."""
+    import math
+    pts = []
+    for d in items:
+        try:
+            y = int(d.get("year"))
+        except (TypeError, ValueError):
+            continue
+        pts.append((max(1, NOW.year - y), y, d))
+    if len(pts) < 2:
+        return ""
+    amax = max(a for a, _, _ in pts)
+    if amax > 600:  # çok eski konular varsa logaritmik ölçek
+        lo, hi = math.log10(5), math.log10(amax * 1.6)
+        pos = lambda a: 100 - (math.log10(max(a, 5)) - lo) / (hi - lo) * 100
+        marks = [(a, f"{a:,} yıl önce".replace(",", ".")) for a in (10000, 1000, 100, 10) if 5 <= a <= amax * 1.6]
+    else:  # yıl ekseninde doğrusal
+        y0 = (min(y for _, y, _ in pts) // 10) * 10 - 10
+        pos = lambda a: ((NOW.year - a) - y0) / (NOW.year - y0) * 92 + 2
+        marks = [(NOW.year - yy, str(yy)) for yy in range(y0 + (10 - y0 % 25) % 25, NOW.year, 25)]
+    ticks = "".join(f'<span class="jt" style="left:{pos(a):.2f}%"><i></i>{lab}</span>' for a, lab in marks)
+    dots = ""
+    for n, (a, y, d) in enumerate(sorted(pts, key=lambda t: -t[0])):
+        img = (d.get("images") or [{}])[0].get("src", "")
+        side = "up" if n % 2 == 0 else "down"
+        dots += (f'<a class="jd {side}" style="left:{pos(a):.2f}%" href="konu/{e(d["id"])}.html">'
+                 f'<span class="jimg">{f"<img src=\"{e(img)}\" alt=\"\" loading=\"lazy\">" if img else ""}</span>'
+                 f'<span class="jy">{e(year_text(y))}</span><span class="jtt">{e(d.get("title", ""))}</span></a>')
+    return (f'<section class="journey reveal"><div class="rhead"><div><p class="kicker">Zaman yolculuğu</p><h2>Konularımız zaman şeridinde</h2></div></div>'
+            f'<div class="jwrap"><div class="jline">{ticks}{dots}<span class="jnow">Bugün</span></div></div></section>')
 
 
 def explore(items):
@@ -334,6 +367,7 @@ def build_index(items, events, soon):
 <a class="weekly reveal" href="haftanin-testi.html"><span class="wq" aria-hidden="true">?</span><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3>{wprev}<span class="btn">Başla</span></a></div>
 {extras(items, events)}
 {explore(items)}
+{journey(items)}
 <section class="hero mini"><div class="eye"><span class="ring"></span><span class="ring r2"></span><img src="logo.png" alt="Dünya Tutanağı logosu: altın çerçeveli göz"><span class="beam"></span></div>
 <div><h1 class="up d1"><span class="stamp">DÜNYA TUTANAĞI</span></h1><p class="sub up d2"><span id="typer" data-text="Tarihin dönüm noktaları, bir dakikada.">Tarihin dönüm noktaları, bir dakikada.</span><span class="caret"></span></p>
 <p class="up d3">Savaşlar, keşifler, icatlar ve medeniyetler.</p>
