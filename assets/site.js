@@ -195,7 +195,7 @@ window.dtSparkle = function () {
 (function () {
   const btn = document.createElement('button');
   btn.className = 'music'; btn.setAttribute('aria-label', 'Müziği aç/kapat');
-  btn.innerHTML = '<span class="bars"><i></i><i></i><i></i><i></i></span>';
+  btn.innerHTML = '<svg class="note" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="bars"><i></i><i></i><i></i><i></i></span>';
   document.body.appendChild(btn);
   let vol = .6; try { const v = parseFloat(localStorage.getItem('dt-vol')); if (!isNaN(v)) vol = v; } catch (_) {}
   const panel = document.createElement('div'); panel.className = 'mvol'; panel.hidden = true;
@@ -404,14 +404,4 @@ document.querySelectorAll('.tile[data-go]').forEach(t => t.addEventListener('cli
   if (chip) chip.click();
   const k = document.getElementById('konular'); if (k) k.scrollIntoView({ behavior: 'smooth' });
 }));
-(function () {
-  const c = document.querySelector('.cine'); if (!c) return;
-  const sl = [...c.querySelectorAll('.slide')], dt = [...c.querySelectorAll('.cdots button')]; if (sl.length < 2) return;
-  let i = 0, t;
-  const go = n => { sl[i].classList.remove('on'); dt[i] && dt[i].classList.remove('on'); i = (n + sl.length) % sl.length; sl[i].classList.add('on'); dt[i] && dt[i].classList.add('on'); };
-  const auto = () => { clearInterval(t); t = setInterval(() => go(i + 1), 7000); };
-  dt.forEach((b, n) => b.addEventListener('click', () => { go(n); auto(); }));
-  let x0 = null; c.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
-  c.addEventListener('touchend', e => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { e.preventDefault(); go(i + (dx < 0 ? 1 : -1)); auto(); } x0 = null; });
-  auto();
-})();
+

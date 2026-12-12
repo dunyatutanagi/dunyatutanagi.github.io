@@ -289,19 +289,15 @@ def build_index(items, events, soon):
         feat = f"""<a class="featured reveal" href="konu/{e(d['id'])}.html"><div class="fimg">{thumb(d)}{'<span class="play">▶</span>' if has_video(d) else ''}</div>
 <div class="fb"><p class="kicker">Son video</p><span class="meta">{e(meta)}</span><h2>{e(d.get('title', ''))}</h2><p>{e(d.get('summary', ''))}</p>
 <span class="btn">{'İzle' if has_video(d) else 'Oku'}</span></div></a>"""
-    vids = [x for x in items if has_video(x) and x.get("images")][:4] or items[:1]
-    slides = ""
+    vids = [x for x in items if has_video(x) and x.get("images")][:8]
+    reels = ""
     for n, d in enumerate(vids):
-        when, _ = event_date(d, events)
         img = (d.get("images") or [{}])[0].get("src", "")
-        meta = " · ".join(x for x in [d.get("category", ""), when or year_text(d.get("year"))] if x)
-        slides += f"""<a class="slide{' on' if n == 0 else ''}" href="konu/{e(d['id'])}.html" aria-label="{e(d.get('title', ''))}">
-<div class="sbg" style="background-image:url('{e(img)}')"></div>
-<div class="stext"><p class="kicker">{'Son video' if n == 0 else 'Video'}</p><span class="meta">{e(meta)}</span><h2>{e(d.get('title', ''))}</h2><p>{e(d.get('summary', ''))}</p>
-<span class="btn">{'▶ İzle' if has_video(d) else 'Oku'}</span></div>
-<div class="sphone">{f'<img src="{e(img)}" alt="">' if img else ''}{'<span class="play">▶</span>' if has_video(d) else ''}</div></a>"""
-    dots = "".join(f'<button type="button" class="{"on" if n == 0 else ""}" aria-label="{n + 1}. video"></button>' for n in range(len(vids))) if len(vids) > 1 else ""
-    cine = f'<section class="cine">{slides}<div class="cdots">{dots}</div></section>' if vids else ""
+        reels += (f'<a class="reel" href="konu/{e(d["id"])}.html"><div class="rimg"><img src="{e(img)}" alt="" loading="{"eager" if n < 4 else "lazy"}">'
+                  f'<span class="rplay" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span>'
+                  + f'</div><span class="meta">' + ('<span class="rnew">YENİ</span>' if n == 0 else "") + f'{e(d.get("category", ""))}</span><b>{e(d.get("title", ""))}</b></a>')
+    cine = (f'<section class="reels"><div class="rhead"><div><p class="kicker">Son videolar</p><h2>Bir dakikada tarih</h2></div>'
+            f'<a class="btn ghost" href="{YOUTUBE}">Tümü YouTube\'ta</a></div><div class="rail">{reels}</div></section>') if vids else ""
     wqs = weekly_quiz(items)
     nq = len(wqs)
     wprev = f'<p class="wprev">“{e(wqs[0]["q"])}”</p>' if wqs else ""
