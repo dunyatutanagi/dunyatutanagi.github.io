@@ -291,3 +291,30 @@ window.dtSparkle = function () {
     setTimeout(() => box.hidden = false, 4000);
   }
 })();
+(function () {
+  const KEY = 'dt-read';
+  let read = []; try { read = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (_) {}
+  const save = btn => btn && btn.dataset.id;
+  const sb = document.querySelector('.savebtn');
+  // Konu sayfası: okundu olarak işaretle
+  if (save(sb) && !read.includes(sb.dataset.id)) { read.push(sb.dataset.id); try { localStorage.setItem(KEY, JSON.stringify(read)); } catch (_) {} }
+  document.querySelectorAll('a.card[data-id]').forEach(c => {
+    if (read.includes(c.dataset.id) && !c.querySelector('.okundu')) { const s = document.createElement('span'); s.className = 'okundu'; s.textContent = '✓ Okundu'; c.appendChild(s); }
+  });
+  const cards = [...new Set([...document.querySelectorAll('#konular a.card[data-id]')].map(c => c.dataset.id))];
+  const rp = document.querySelector('.readprog');
+  if (rp && cards.length) { const n = cards.filter(i => read.includes(i)).length; if (n) { rp.textContent = cards.length + ' konunun ' + n + ' tanesini okudun.'; rp.hidden = false; } }
+  const rb = document.getElementById('rastgele');
+  if (rb) rb.addEventListener('click', () => {
+    const pool = cards.filter(i => !read.includes(i)); const list = pool.length ? pool : cards;
+    if (list.length) location.href = 'konu/' + list[Math.floor(Math.random() * list.length)] + '.html';
+  });
+  const sh = document.querySelector('.sharebtn');
+  if (sh) sh.addEventListener('click', async () => {
+    const url = location.href.split('#')[0], title = sh.dataset.title;
+    try {
+      if (navigator.share) await navigator.share({ title, text: title + ' | Dünya Tutanağı', url });
+      else { await navigator.clipboard.writeText(url); sh.querySelector('span').textContent = 'Bağlantı kopyalandı'; setTimeout(() => sh.querySelector('span').textContent = 'Paylaş', 2000); }
+    } catch (_) {}
+  });
+})();

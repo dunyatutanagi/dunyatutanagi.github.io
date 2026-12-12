@@ -166,7 +166,7 @@ def card(d, up="", events=()):
     meta = " · ".join(x for x in [d.get("category", ""), when or year_text(d.get("year"))] if x)
     q = (d.get("title", "") + " " + d.get("topic", "") + " " + d.get("summary", "") + " " + d.get("place", "")).lower()
     badges = ('<span class="badge">▶ Video</span>' if has_video(d) else "") + ('<span class="badge tr">Türk tarihi</span>' if d.get("turk") else "")
-    return f"""<a class="card reveal" href="{up}konu/{e(d['id'])}.html" data-cat="{e(d.get('category', ''))}" data-turk="{1 if d.get('turk') else 0}" data-q="{e(q)}">
+    return f"""<a class="card reveal" href="{up}konu/{e(d['id'])}.html" data-cat="{e(d.get('category', ''))}" data-turk="{1 if d.get('turk') else 0}" data-q="{e(q)}" data-id="{e(d['id'])}">
 <div class="thumb">{thumb(d, up)}<div class="badges">{badges}</div></div><div class="cb"><span class="meta">{e(meta)}</span><h3>{e(d.get('title', ''))}</h3><p>{e(d.get('summary', ''))}</p></div></a>"""
 
 
@@ -242,10 +242,10 @@ def build_index(items, events, soon):
 <p class="datebar up d1"><span class="live"></span><span class="todaystr">{NOW.day} {AYLAR[NOW.month - 1]} {NOW.year}</span></p>
 {today_block(events, items)}
 <section class="hero mini"><div class="eye"><span class="ring"></span><span class="ring r2"></span><img src="logo.png" alt="Dünya Tutanağı logosu: altın çerçeveli göz"><span class="beam"></span></div>
-<div><h1 class="up d1"><span class="stamp">DÜNYA TUTANAĞI</span></h1><p class="sub up d2"><span id="typer" data-text="Askeri tarih, bir dakikada.">Askeri tarih, bir dakikada.</span><span class="caret"></span></p>
-<p class="up d3">Savaşlar, silahlar, taktikler ve tarihin dönüm noktaları.</p>
+<div><h1 class="up d1"><span class="stamp">DÜNYA TUTANAĞI</span></h1><p class="sub up d2"><span id="typer" data-text="Tarihin dönüm noktaları, bir dakikada.">Tarihin dönüm noktaları, bir dakikada.</span><span class="caret"></span></p>
+<p class="up d3">Savaşlar, keşifler, icatlar ve medeniyetler.</p>
 <div class="stats up d4"><div><b data-count="{len(items)}">0</b><span>konu</span></div><div><b data-count="{nvid}">0</b><span>video</span></div><div><b data-count="{sum(len(d.get('quiz', [])) for d in items)}">0</b><span>soru</span></div></div>
-<div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn" href="{YOUTUBE}">YouTube</a><a class="btn ghost" href="#konular">Konular</a></div></div></section>
+<div class="up d4"><a class="btn" href="{INSTAGRAM}">Instagram</a><a class="btn" href="{YOUTUBE}">YouTube</a><a class="btn ghost" href="#konular">Konular</a><button class="btn ghost" id="rastgele" type="button">Şansına bir konu</button></div><p class="readprog" hidden></p></div></section>
 <div class="duo">{feat}
 <a class="weekly reveal" href="haftanin-testi.html"><p class="kicker">Haftanın testi</p><h3>{nq} soru. Kaçını bilirsin?</h3><span class="btn">Başla</span></a></div>
 <div class="marquee" aria-hidden="true"><div>{MARQ}{MARQ}</div></div>
@@ -300,7 +300,8 @@ def build_konu(d, items, events):
     if d.get("quiz"):
         qs = [dict(q, topic=d.get("title", ""), id=d["id"]) for q in d["quiz"]]
         quiz = f'<section class="quiz reveal"><h2>Kendini dene</h2>{quiz_html(qs, up)}<p class="score" hidden></p></section>'
-    more = [x for x in items if x["id"] != d["id"]][:3]
+    others = [x for x in items if x["id"] != d["id"]]
+    more = ([x for x in others if x.get("category") == d.get("category")] + [x for x in others if x.get("category") != d.get("category")])[:3]
     more_html = f'<section class="more"><h2>Bunları da oku</h2><div class="grid">{"".join(card(x, up, events) for x in more)}</div></section>' if more else ""
     when, _ = event_date(d, events)
     meta = " · ".join(x for x in [d.get("category", ""), "Türk tarihi" if d.get("turk") else "", d.get("place", ""), when or year_text(d.get("year"))] if x)
@@ -308,7 +309,7 @@ def build_konu(d, items, events):
     body = f"""<main class="article">
 <p class="meta up d1">{e(meta)} · {minutes} dk okuma</p>
 <h1 class="up d2">{e(d.get('title', ''))}</h1>
-<button class="savebtn up d2" data-id="{e(d['id'])}" data-title="{e(d.get('title', ''))}" data-img="{e((d.get('images') or [{}])[0].get('src', ''))}" data-cat="{e(d.get('category', ''))}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydet</span></button>
+<button class="savebtn up d2" data-id="{e(d['id'])}" data-title="{e(d.get('title', ''))}" data-img="{e((d.get('images') or [{}])[0].get('src', ''))}" data-cat="{e(d.get('category', ''))}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydet</span></button><button class="sharebtn up d2" type="button" data-title="{e(d.get('title', ''))}"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>Paylaş</span></button>
 <p class="lead up d3">{e(d.get('summary', ''))}</p>
 {hero}{video}{insta}{facts}{body_html}{quiz}
 {f'<section class="sources"><h2>Kaynaklar</h2><ul>{src}</ul></section>' if src else ''}
