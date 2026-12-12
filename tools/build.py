@@ -8,6 +8,7 @@ Girdi:  data/konular/*.json, data/tarihte_bugun.txt, data/yakinda.json
 gizlilik.html'e dokunulmaz (Google OAuth onayı bu adrese bağlı).
 """
 import datetime as dt
+import hashlib
 import html
 import json
 import pathlib
@@ -99,6 +100,13 @@ def load_soon(items):
     return [x for x in soon if x.get("topic") not in done][:6]
 
 
+def _ver(rel):
+    try:
+        return hashlib.md5((ROOT / rel).read_bytes()).hexdigest()[:8]
+    except OSError:
+        return "1"
+
+
 def page(title, body, desc="", depth=0, extra_head="", path=""):
     up = "../" * depth
     return f"""<!DOCTYPE html>
@@ -118,7 +126,7 @@ def page(title, body, desc="", depth=0, extra_head="", path=""):
 <link rel="apple-touch-icon" href="{up}assets/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Dünya Tutanağı">
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css?v={_ver("assets/site.css")}">
 {extra_head}
 </head>
 <body data-up="{up}">
@@ -132,7 +140,7 @@ def page(title, body, desc="", depth=0, extra_head="", path=""):
 <p class="fbottom"><a href="{up}gizlilik.html">Gizlilik Politikası / Privacy Policy</a> · © Dünya Tutanağı</p></footer>
 <nav class="tabbar" aria-label="Uygulama menüsü"><a href="{up}index.html" data-tab="home"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Ana sayfa</span></a><a href="{up}tarihte-bugun.html" data-tab="cal"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Bugün</span></a><a href="{up}haftanin-testi.html" data-tab="quiz"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.5v.5"/></svg><span>Test</span></a><a href="{up}harita.html" data-tab="map"><svg viewBox="0 0 24 24"><path d="M9 4l-6 2v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></svg><span>Harita</span></a><a href="{up}kaydettiklerim.html" data-tab="save"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydettiklerim</span></a></nav>
 <div class="install" hidden><img src="{up}assets/icon-192.png" alt=""><div><b>Dünya Tutanağı uygulaması</b><span class="install-txt">Ana ekrana ekle, tek dokunuşla aç.</span></div><button class="install-go">Yükle</button><button class="install-x" aria-label="Kapat">×</button></div>
-<script src="{up}assets/site.js"></script>
+<script src="{up}assets/site.js?v={_ver("assets/site.js")}"></script>
 </body>
 </html>
 """
