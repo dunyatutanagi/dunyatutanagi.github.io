@@ -432,9 +432,12 @@ document.querySelectorAll('.tile[data-go]').forEach(t => t.addEventListener('cli
   const box = document.querySelector('.bday'); const tb = document.querySelector('[data-tb]'); if (!box || !tb) return;
   const D = JSON.parse(tb.dataset.tb), AY = ['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
   const sd = box.querySelector('.bd-d'), sm = box.querySelector('.bd-m'), out = box.querySelector('.bd-out');
-  for (let i = 1; i <= 31; i++) sd.add(new Option(i, i)); AY.forEach((a, i) => sm.add(new Option(a, i + 1)));
+  AY.forEach((a, i) => sm.add(new Option(a, i + 1)));
+  const GUN = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+  const fill = () => { const cur = +sd.value || 1, n = GUN[(+sm.value || 1) - 1]; sd.innerHTML = ''; for (let i = 1; i <= n; i++) sd.add(new Option(i, i)); sd.value = Math.min(cur, n); };
+  sm.addEventListener('change', fill); fill();
   let saved = null; try { saved = JSON.parse(localStorage.getItem('dt-bday') || 'null'); } catch (_) {}
-  if (saved) { sd.value = saved[0]; sm.value = saved[1]; }
+  if (saved) { sm.value = saved[1]; fill(); sd.value = saved[0]; }
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const run = () => {
     const d = +sd.value, m = +sm.value, md = String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
