@@ -1,0 +1,88 @@
+{
+  "id": "011-river-plate-muharebesi-ve-graf-spee-1939",
+  "title": "Bir Savaş Gemisi Neden İntihar Eder?",
+  "topic": "River Plate Muharebesi ve Graf Spee (1939)",
+  "series": "Tarihte bugün",
+  "category": "Muharebeler",
+  "date": "2026-12-14",
+  "year": 1939,
+  "year_label": "1939: River Plate Muharebesi ve Graf Spee'nin Batırılışı",
+  "place": "Montevideo, Uruguay",
+  "lat": -34.9011,
+  "lon": -56.1645,
+  "summary": "1939 yılında River Plate açıklarında üç İngiliz kruvazörü tarafından köşeye sıkıştırılan Alman cep zırhlısı Graf Spee, komutanının emriyle kendi kendini sulara gömdü.",
+  "article": [
+    "İkinci Dünya Savaşı'nın ilk aylarında Alman cep zırhlısı Graf Spee, Güney Atlantik'te İngiliz ticaret gemilerini avlayarak büyük bir tehdit oluşturuyordu. Bu güçlü zırhlının peşine düşen İngiliz Kraliyet Donanması, onu durdurmak için üç kruvazör görevlendirdi.",
+    "13 Aralık 1939 tarihinde River Plate açıklarında taraflar karşı karşıya geldi. Graf Spee'nin ana bataryaları İngiliz gemilerinin toplarından çok daha büyük çaptaydı ve çok daha uzun menzile sahipti.",
+    "Çatışma başladığında Alman zırhlısı ağır toplarıyla İngiliz kruvazörlerine ciddi hasar verdi. Ancak İngilizler geri çekilmek yerine üç koldan cesurca taarruza devam etti.",
+    "Taktiksel baskı sonucunda bir kurdun av köpekleri tarafından kuşatılması gibi köşeye sıkışan Graf Spee, Uruguay'ın Montevideo limanına sığınmak zorunda kaldı. Ancak tarafsız bir limanda uluslararası kurallar gereği sadece 72 saat kalma hakkı vardı.",
+    "Bu süreçte gemi komutanı Kaptan Langsdorff, limanın hemen çıkışında devasa bir İngiliz filosunun kendisini beklediğine inandırıldı. Mürettebatını kesin bir ölümden kurtarmak isteyen Langsdorff, gemisini düşmana teslim etmemek için kendi elleriyle batırma kararı aldı."
+  ],
+  "key_facts": [
+    "Graf Spee, peşindeki üç İngiliz kruvazöründen çok daha büyük ve menzilli toplara sahipti.",
+    "13 Aralık 1939'daki River Plate Muharebesi sonrası Alman gemisi Montevideo limanına sığındı.",
+    "Tarafsız liman kuralları nedeniyle gemiye yalnızca 72 saatlik bir kalış süresi tanındı.",
+    "Kaptan Langsdorff, dışarıda dev bir filonun beklediğine inandırılınca mürettebatını kurtarmak için gemiyi batırdı."
+  ],
+  "images": [
+    {
+      "src": "img/011-river-plate-muharebesi-ve-graf-spee-1939/01.jpg",
+      "alt": "River Plate Muharebesi ve Graf Spee (1939)",
+      "caption": "River Plate Muharebesi ve Graf Spee (1939): videodan kare"
+    },
+    {
+      "src": "img/011-river-plate-muharebesi-ve-graf-spee-1939/02.jpg",
+      "alt": "River Plate Muharebesi ve Graf Spee (1939)",
+      "caption": "River Plate Muharebesi ve Graf Spee (1939): videodan kare"
+    },
+    {
+      "src": "img/011-river-plate-muharebesi-ve-graf-spee-1939/03.jpg",
+      "alt": "River Plate Muharebesi ve Graf Spee (1939)",
+      "caption": "River Plate Muharebesi ve Graf Spee (1939): videodan kare"
+    }
+  ],
+  "youtube_id": "VkBvBMvul-I",
+  "instagram_url": "https://www.instagram.com/reel/Dg73cpjPoNO/",
+  "sources": [
+    {
+      "title": "Imperial War Museums (IWM)",
+      "url": "https://www.iwm.org.uk/history/the-battle-of-the-river-plate"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Graf Spee'nin peşine düşen İngiliz kuvveti kaç kruvazörden oluşuyordu?",
+      "options": [
+        "2",
+        "3",
+        "4",
+        "5"
+      ],
+      "answer": 1,
+      "explain": "Alman cep zırhlısını durdurmak için peşine 3 İngiliz kruvazörü takılmıştı."
+    },
+    {
+      "q": "Graf Spee, çatışmanın ardından hangi tarafsız limana sığınmak zorunda kaldı?",
+      "options": [
+        "Buenos Aires",
+        "Rio de Janeiro",
+        "Montevideo",
+        "Valparaíso"
+      ],
+      "answer": 2,
+      "explain": "Köşeye sıkışan Alman zırhlısı Uruguay'daki Montevideo limanına sığınmıştır."
+    },
+    {
+      "q": "Kaptan Langsdorff'un gemisini batırma kararındaki temel amacı neydi?",
+      "options": [
+        "Mürettebatını kesin bir ölümden kurtarmak",
+        "İngiliz gemilerini limana çekip pusuya düşürmek",
+        "Liman girişini düşman gemilerine kapatmak",
+        "Almanya'dan gelecek destek filosunu beklemek"
+      ],
+      "answer": 0,
+      "explain": "Dışarıda dev bir filonun beklediğine inandırılan Kaptan Langsdorff, mürettebatını kurtarmak ve gemiyi teslim etmemek amacıyla Graf Spee'yi batırmıştır."
+    }
+  ],
+  "turk_tarihi": false
+}
