@@ -1,0 +1,99 @@
+{
+  "id": "003-sonar-nasil-calisir",
+  "title": "Denizaltılar Suyun Altında Nasıl 'Görür'?",
+  "topic": "Sonar nasıl çalışır?",
+  "series": "Nasıl çalışır?",
+  "category": "Silahlar ve teknoloji",
+  "date": "2026-12-06",
+  "year": 1914,
+  "year_label": "1914: Titanik sonrası denizaltı avı için sonar teknolojisinin doğuşu",
+  "place": "Kuzey Atlantik",
+  "lat": 41.7269,
+  "lon": -49.9483,
+  "summary": "Zifiri karanlık deniz derinliklerinde ışık hızla kaybolurken, denizaltılar ses dalgalarının sudaki yayılım hızından yararlanan sonar sistemleriyle yönlerini ve hedeflerini bulurlar.",
+  "article": [
+    "Yüz metre derinlikte ve zifiri karanlıkta bulunan bir denizaltının önünü görmesi imkânsızdır. Su altında ışık çabucak kaybolduğu için gözler ya da klasik optik araçlar derin sularda hiçbir işe yaramaz.",
+    "Buna karşılık ses, suda havadakine oranla yaklaşık dört kat daha hızlı yayılır. Sonar teknolojisi de suyun bu fiziksel özelliğini kullanarak çalışır.",
+    "Aktif sonar, bir vadide bağırıp geri dönen yankıyı dinlemeye benzer. Denizaltı etrafa bir ses dalgası gönderir; bu dalganın bir cisme çarpıp geri dönüş süresi hesaplanarak hedefin uzaklığı tam olarak belirlenir.",
+    "Ancak aktif sonar kullanmak, zifiri karanlıkta fener yakmak gibidir. Yankı sayesinde hedef tespit edilirken aynı zamanda düşmana da denizaltının tam konumu belli edilmiş olur.",
+    "Bu sebeple denizaltılar operasyonlarda çoğunlukla pasif sonar yöntemini tercih eder ve ses çıkarmadan sadece çevredeki sesleri dinlerler.",
+    "Sonar fikri, meşhur Titanik faciasının ardından doğmuş, Birinci Dünya Savaşı döneminde ise düşman denizaltılarını avlamak amacıyla askerî alana uyarlanmıştır.",
+    "Günümüzde sonar teknolojisi askerî amaçların yanı sıra deniz tabanını haritalamak ve balık sürülerini tespit etmek için de yaygın olarak kullanılmaktadır."
+  ],
+  "key_facts": [
+    "Ses dalgaları su altında havadakinden dört kat daha hızlı yayılır.",
+    "Aktif sonar ses dalgası gönderip yankıyı ölçerken, pasif sonar sadece dinleme yapar.",
+    "Aktif sonar kullanmak düşmana kendi yerini açığa çıkarma riski taşır.",
+    "Sonar teknolojisi geliştirme fikri Titanik faciasından sonra ortaya çıkmıştır.",
+    "Doğada yunuslar ve yarasalar da benzer şekilde yönlerini yankı yardımıyla bulurlar."
+  ],
+  "images": [
+    {
+      "src": "img/003-sonar-nasil-calisir/01.jpg",
+      "alt": "Sonar nasıl çalışır?",
+      "caption": "Sonar nasıl çalışır?: videodan kare"
+    },
+    {
+      "src": "img/003-sonar-nasil-calisir/02.jpg",
+      "alt": "Sonar nasıl çalışır?",
+      "caption": "Sonar nasıl çalışır?: videodan kare"
+    },
+    {
+      "src": "img/003-sonar-nasil-calisir/03.jpg",
+      "alt": "Sonar nasıl çalışır?",
+      "caption": "Sonar nasıl çalışır?: videodan kare"
+    }
+  ],
+  "youtube_id": "ekf7EVI1IaQ",
+  "instagram_url": "https://www.instagram.com/reel/Dg-j7yhIFqT/",
+  "sources": [
+    {
+      "title": "NOAA Ocean Exploration, \"Sonar\"",
+      "url": "https://oceanexplorer.noaa.gov/technology/sonar/sonar.html"
+    },
+    {
+      "title": "Britannica, 'Sonar' (tarihçe: Fessenden osilatörü)",
+      "url": "https://www.britannica.com/technology/sonar"
+    },
+    {
+      "title": "NOAA Ocean Service, \"What is sonar?\"",
+      "url": "https://oceanservice.noaa.gov/facts/sonar.html"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Ses dalgaları suda havaya kıyasla nasıl yayılır?",
+      "options": [
+        "Aynı hızda yayılır",
+        "İki kat daha yavaş yayılır",
+        "Dört kat daha hızlı yayılır",
+        "Su altında hiç yayılmaz"
+      ],
+      "answer": 2,
+      "explain": "Ses dalgaları, suyun yoğunluğu sebebiyle suda havadakinden dört kat daha hızlı yayılır."
+    },
+    {
+      "q": "Denizaltıların aktif sonar yerine çoğunlukla pasif sonarı tercih etme sebebi nedir?",
+      "options": [
+        "Aktif sonarın menzilinin çok kısa olması",
+        "Aktif sonarın ses yayarak denizaltının yerini düşmana açık etmesi",
+        "Pasif sonarın su yüzeyindeki hedefleri daha net göstermesi",
+        "Aktif sonarın su altında çalışmaması"
+      ],
+      "answer": 1,
+      "explain": "Aktif sonar ses gönderdiğinde etraftaki diğer unsurlar ve düşmanlar da bu sesi duyarak denizaltının yerini hemen tespit edebilir."
+    },
+    {
+      "q": "Sonar fikrinin doğmasında hangi tarihi olay etkili olmuştur?",
+      "options": [
+        "Titanik faciası",
+        "İkinci Dünya Savaşı'nın sonu",
+        "Süveyş Kanalı Krizi",
+        "İlk nükleer denizaltının batması"
+      ],
+      "answer": 0,
+      "explain": "Sonar fikri Titanik faciasından sonra buzdağlarını ve engelleri fark edebilmek amacıyla doğmuştur."
+    }
+  ],
+  "turk_tarihi": false
+}
