@@ -397,8 +397,9 @@ p, li { font-size:1rem; } .article .kmain > p { font-size:1.08rem; line-height:1
 @media (max-width:900px) { .duo2 { grid-template-columns:1fr; } .duo2 .tday { grid-template-columns:1fr; } }
 /* konu kapağı */
 .kcover { position:relative; padding:34px 30px 26px; margin:0 0 20px; border-radius:22px; overflow:hidden; border:1px solid var(--line); }
-.kcbg { position:absolute; inset:-40px; background-size:cover; background-position:center; filter:blur(24px) brightness(.4) saturate(1.2); z-index:-1; }
-.kcover::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(10,20,20,.2), rgba(10,20,20,.75)); }
+.kcover { background:var(--card); }
+.kcimg { display:block; width:calc(100% + 60px); margin:-34px -30px 22px; aspect-ratio:16/9; object-fit:cover; object-position:center 40%; }
+@media (max-width:720px) { .kcimg { width:calc(100% + 36px); margin:-24px -18px 18px; } }
 .kcover { isolation:isolate; } .kcover .lead { margin-bottom:0; color:var(--cream); }
 .kcover h1 { font-size:clamp(2rem, 3.6vw, 3rem); line-height:1.1; text-shadow:0 4px 24px rgba(0,0,0,.5); }
 @media (max-width:720px) { .kcover { padding:24px 18px 20px; margin:0 -8px 18px; } }

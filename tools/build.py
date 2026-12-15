@@ -470,7 +470,7 @@ def build_konu(d, items, events):
             + (f'<div class="sbox"><b>Bunları da oku</b><ul class="smore">{side_more}</ul></div>' if side_more else "")
             + '</aside>')
     body = f"""<main class="article"><div class="kwrap"><div class="kmain">
-<header class="kcover"><div class="kcbg" style="background-image:url('{up}{e((d.get('images') or [{}])[0].get('src', ''))}')"></div>
+<header class="kcover">{f'<img class="kcimg" src="{up}{e(d["images"][0]["src"])}" alt="" loading="eager">' if d.get('images') else ''}
 <p class="meta up d1">{e(meta)} · {minutes} dk okuma</p>
 <h1 class="up d2">{e(d.get('title', ''))}</h1>
 <button class="savebtn up d2" data-id="{e(d['id'])}" data-title="{e(d.get('title', ''))}" data-img="{e((d.get('images') or [{}])[0].get('src', ''))}" data-cat="{e(d.get('category', ''))}"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg><span>Kaydet</span></button><button class="sharebtn up d2" type="button" data-title="{e(d.get('title', ''))}"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5M5 14v6h14v-6"/></svg><span>Paylaş</span></button>
