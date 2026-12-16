@@ -402,7 +402,7 @@
 11-29|1929|Richard Byrd ve ekibi uçakla Güney Kutbu üzerinden geçen ilk insanlar oldu.|Byrd
 12-01|1955|Rosa Parks otobüste yerini vermeyi reddetti; sivil haklar hareketi hız kazandı.|Rosa Parks
 12-04|1872|Mary Celeste gemisi Atlantik'te mürettebatsız ve sürüklenirken bulundu.|Mary Celeste
-12-06|1917|Kanada'nın Halifax limanında cephane yüklü bir gemi büyük bir patlamayla infilak etti.|Halifax
+12-06|1917|Kanada'nın Halifax limanında cephane yüklü bir gemi büyük bir patlamayla infilak etti.|Halifax|017-halifax-patlamasi-1917
 12-08|1987|ABD ve Sovyetler Birliği orta menzilli nükleer füzeleri kaldıran INF Antlaşması'nı imzaladı.|INF
 12-09|1968|Douglas Engelbart bilgisayar faresini ve pencereli ekranı ilk kez tanıttı.|Fare
 12-15|1791|ABD'de temel hakları güvenceye alan Haklar Bildirgesi yürürlüğe girdi.|Haklar Bildirgesi

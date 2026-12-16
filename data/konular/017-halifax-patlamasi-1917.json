@@ -1,0 +1,95 @@
+{
+  "id": "017-halifax-patlamasi-1917",
+  "title": "Halifax Limanında Nükleer Öncesi En Büyük İnsan Yapımı Patlama Nasıl Gerçekleşti?",
+  "topic": "Halifax patlaması (1917)",
+  "series": "Dünyayı değiştiren felaketler",
+  "category": "Felaketler",
+  "date": "2026-12-16",
+  "year": 1917,
+  "year_label": "1917: Halifax Patlaması",
+  "place": "Halifax, Nova Scotia, Kanada",
+  "lat": 44.6667,
+  "lon": -63.5833,
+  "summary": "1917 yılında Kanada'nın Halifax limanında patlayıcı yüklü bir geminin çarpışması, nükleer çağ öncesi tarihin en büyük insan yapımı patlamasına yol açtı. Şehri haritadan silen ve tsunami oluşturan bu yıkım, modern afet ve acil durum yönetiminin temelini attı.",
+  "article": [
+    "Birinci Dünya Savaşı sırasında Kanada'nın Halifax limanı, Avrupa'daki cephelere cephane ve mühimmat taşıyan gemilerin en kritik toplanma merkezlerinden biri haline gelmişti.",
+    "6 Aralık 1917 sabahında, ağzına kadar patlayıcı yüklü Fransız kargo gemisi Mont-Blanc, Halifax limanının dar boğazında bir başka gemiyle çarpıştı.",
+    "Çarpışma ilk başta ufak çaplıydı ancak güvertedeki yanıcı varillerin devrilmesiyle gemide hızla alev alan küçük bir yangın başladı.",
+    "Kıyıdaki halk tehlikenin boyutundan habersizdi ve limandaki dumanları merakla izlemek için kıyı şeridinde toplanmaya başladı.",
+    "Yangının başlamasından yaklaşık 20 dakika sonra Mont-Blanc, taşıdığı yaklaşık 3000 tonluk patlayıcıyla infilak etti.",
+    "İnfilak şehri neredeyse haritadan silerken limanda 18 metre yüksekliğinde devasa bir tsunami meydana getirdi.",
+    "Yaşanan bu büyük felaket, modern acil durum yönetiminin ve afet tıbbının temelini attı; tehlikeli maddelerin taşınması ve korunması konusundaki kurallar uluslararası düzeyde yeniden yazıldı."
+  ],
+  "key_facts": [
+    "Patlama, 6 Aralık 1917'de Kanada'nın Halifax limanında meydana geldi.",
+    "Yaklaşık 3000 ton patlayıcı taşıyan Mont-Blanc adlı mühimmat gemisi infilak etti.",
+    "İnfilak sonucunda limanda 18 metre yüksekliğinde bir tsunami oluştu.",
+    "Nükleer silahlar öncesinde insan eliyle gerçekleşmiş en büyük patlama olarak kabul edilir.",
+    "Felaket, modern afet yönetimi ve afet tıbbının doğmasına yol açtı."
+  ],
+  "images": [
+    {
+      "src": "img/017-halifax-patlamasi-1917/01.jpg",
+      "alt": "Halifax patlaması (1917)",
+      "caption": "Halifax patlaması (1917): videodan kare"
+    },
+    {
+      "src": "img/017-halifax-patlamasi-1917/02.jpg",
+      "alt": "Halifax patlaması (1917)",
+      "caption": "Halifax patlaması (1917): videodan kare"
+    },
+    {
+      "src": "img/017-halifax-patlamasi-1917/03.jpg",
+      "alt": "Halifax patlaması (1917)",
+      "caption": "Halifax patlaması (1917): videodan kare"
+    }
+  ],
+  "youtube_id": "2loeUdSBb1E",
+  "instagram_url": "https://www.instagram.com/reel/DhBDTdch0y3/",
+  "sources": [
+    {
+      "title": "The Canadian Encyclopedia",
+      "url": "https://www.thecanadianencyclopedia.ca/en/article/halifax-explosion"
+    },
+    {
+      "title": "Maritime Museum of the Atlantic",
+      "url": "https://maritimemuseum.novascotia.ca/what-see-do/halifax-explosion"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Halifax limanında patlayan mühimmat gemisinin adı nedir?",
+      "options": [
+        "Mont-Blanc",
+        "Titanic",
+        "Lusitania",
+        "Bismarck"
+      ],
+      "answer": 0,
+      "explain": "Ağzına kadar patlayıcı yüklü olan ve boğazda çarpışan gemi Mont-Blanc'tır."
+    },
+    {
+      "q": "Patlamanın ardından limanda kaç metre yüksekliğinde tsunami oluşmuştur?",
+      "options": [
+        "5 metre",
+        "10 metre",
+        "18 metre",
+        "30 metre"
+      ],
+      "answer": 2,
+      "explain": "Patlamanın oluşturduğu şok dalgası ve su hareketi 18 metre yüksekliğinde bir tsunami meydana getirdi."
+    },
+    {
+      "q": "Mont-Blanc gemisinde yangın çıktıktan yaklaşık ne kadar süre sonra büyük patlama gerçekleşti?",
+      "options": [
+        "2 dakika",
+        "20 dakika",
+        "1 saat",
+        "3 saat"
+      ],
+      "answer": 1,
+      "explain": "Çarpışma sonrası başlayan yangından yaklaşık 20 dakika sonra gemideki yaklaşık 3000 ton patlayıcı infilak etti."
+    }
+  ],
+  "turk_tarihi": false
+}
