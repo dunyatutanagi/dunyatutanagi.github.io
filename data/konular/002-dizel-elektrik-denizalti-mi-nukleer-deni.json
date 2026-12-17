@@ -1,0 +1,93 @@
+{
+  "id": "002-dizel-elektrik-denizalti-mi-nukleer-deni",
+  "title": "Dizel mi Nükleer mi: Okyanusun Gerçek Avcısı Kim?",
+  "topic": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?",
+  "series": "X mi, Y mi?",
+  "category": "Silahlar ve teknoloji",
+  "date": "2026-12-07",
+  "year": 2005,
+  "year_label": "2005: Gotland tatbikat başarısı",
+  "place": "San Diego",
+  "lat": 32.7157,
+  "lon": -117.1611,
+  "summary": "Nükleer denizaltılar sınırsız menzilleri ve derinlerde aylarca kalabilmeleriyle öne çıkarken, dizel-elektrik denizaltılar aküyle ilerlerken yakaladıkları mutlak sessizlikle ölümcül birer avcıya dönüşür.",
+  "article": [
+    "Denizaltılar, modern deniz savaşlarının en görünmez ve tehlikeli unsurları arasında yer alır. Ancak bu araçların gücü, kullandıkları tahrik sistemine göre köklü bir değişim gösterir. Askerî planlamacılar için asıl soru, menzil üstünlüğünün mü yoksa tam sessizliğin mi daha belirleyici olduğudur.",
+    "Dizel-elektrik denizaltılar su altında akü gücüyle ilerler. Bu esnada motor gürültüsü bulunmadığından suda neredeyse hiç ses çıkarmazlar ve sonar sistemleri tarafından tespit edilmeleri son derece zordur. Ancak bu sessizliğin bir sınırı vardır; aküleri boşaldığında yüzeye yaklaşarak dizel motorlarını çalıştırmak ve şarj olmak zorundadırlar.",
+    "Nükleer denizaltılarda ise durum tamamen farklıdır. Gücünü nükleer bir reaktörden alan bu denizaltılar, yakıt ikmali için yüzeye çıkma ihtiyacı duymaz. Su altında kalma sürelerini teknoloji değil, yalnızca mürettebatın taşıdığı erzak miktarı sınırlar.",
+    "Buna karşın nükleer denizaltıların en büyük zaafı reaktör soğutma pompalarıdır. Reaktörün aşırı ısınmasını önleyen bu sistemler sürekli çalışmak zorundadır ve suda hafif de olsa kesintisiz bir uğultu yayar. Bu mekanik ses, nükleer gemileri tamamen sessiz olmaktan alıkoyar.",
+    "Bu iki konseptin çarpışması tatbikatlarda çarpıcı sonuçlar vermiştir. Örneğin 2005 yılında yapılan bir tatbikatta, İsveç'e ait Gotland sınıfı sessiz dizel-elektrik denizaltı, devasa bir Amerikan uçak gemisini tespit edilmeden sanal olarak vurmayı başarmıştır.",
+    "Sonuç olarak açık denizlerde küresel güç gösterisi ve sınırsız menzil için nükleer denizaltılar vazgeçilmezken; dar denizlerde, kıyı savunmasında ve pusu operasyonlarında dizel-elektrik denizaltılar sessizlik avantajıyla kritik birer tehdit olmayı sürdürmektedir."
+  ],
+  "key_facts": [
+    "Dizel-elektrik denizaltılar su altında aküyle ilerlerken neredeyse hiç ses yaymaz.",
+    "Nükleer denizaltıların su altında kalma süresini belirleyen asıl sınır mürettebatın erzakıdır.",
+    "Nükleer reaktörleri soğutan pompalar su içinde sürekli ve hafif bir uğultu üretir.",
+    "İsveç'in Gotland denizaltısı 2005'teki bir tatbikatta bir Amerikan uçak gemisini batırmış sayılmıştır."
+  ],
+  "images": [
+    {
+      "src": "img/002-dizel-elektrik-denizalti-mi-nukleer-deni/01.jpg",
+      "alt": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?",
+      "caption": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?: videodan kare"
+    },
+    {
+      "src": "img/002-dizel-elektrik-denizalti-mi-nukleer-deni/02.jpg",
+      "alt": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?",
+      "caption": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?: videodan kare"
+    },
+    {
+      "src": "img/002-dizel-elektrik-denizalti-mi-nukleer-deni/03.jpg",
+      "alt": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?",
+      "caption": "Dizel-elektrik denizaltı mı, nükleer denizaltı mı?: videodan kare"
+    }
+  ],
+  "youtube_id": "pKEbU32VLGU",
+  "instagram_url": "",
+  "sources": [
+    {
+      "title": "U.S. Naval Institute (USNI) News / The National Interest",
+      "url": "https://nationalinterest.org/blog/buzz/how-swedish-submarine-defeated-us-navy-aircraft-carrier-battle-105267"
+    },
+    {
+      "title": "Encyclopedia Britannica - Submarine Propulsion",
+      "url": "https://www.britannica.com/technology/submarine-naval-vessel"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Dizel-elektrik denizaltıların su altında ilerlerken sağladığı en büyük avantaj nedir?",
+      "options": [
+        "Sınırsız yakıt menziline sahip olmaları",
+        "Akü gücüyle ilerlerken neredeyse hiç ses çıkarmamaları",
+        "Soğutma pompalarına ihtiyaç duymamaları",
+        "Erzak taşımadan aylarca su altında kalabilmeleri"
+      ],
+      "answer": 1,
+      "explain": "Dizel-elektrik denizaltılar su altında akülerini kullandıkları için son derece sessizdir ve neredeyse hiç mekanik ses yaymazlar."
+    },
+    {
+      "q": "Nükleer denizaltıların su altındaki görev süresini temel olarak sınırlayan etken hangisidir?",
+      "options": [
+        "Yakıt depolarının kapasitesi",
+        "Akülerinin hızla tükenmesi",
+        "Mürettebatın erzak ihtiyacı",
+        "Dizel motorların hava ihtiyacı"
+      ],
+      "answer": 2,
+      "explain": "Nükleer reaktörler yakıt için yüzeye çıkma ihtiyacını ortadan kaldırır; geminin derinlerde kalma süresini mürettebatın yiyecek ve erzak durumu belirler."
+    },
+    {
+      "q": "2005 yılındaki askerî tatbikatta bir Amerikan uçak gemisini vurmuş sayılan denizaltı hangisidir?",
+      "options": [
+        "İsveç'in Gotland denizaltısı",
+        "Bir Amerikan nükleer denizaltısı",
+        "İngiliz dizel denizaltısı",
+        "Alman araştırma denizaltısı"
+      ],
+      "answer": 0,
+      "explain": "2005 yılındaki askerî tatbikatta İsveç'e ait Gotland adlı sessiz denizaltı, fark edilmeden Amerikan uçak gemisini sanal olarak hedef almayı başarmıştır."
+    }
+  ],
+  "turk_tarihi": false
+}
