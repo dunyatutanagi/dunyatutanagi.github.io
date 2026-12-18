@@ -1,0 +1,93 @@
+{
+  "id": "019-radar-kesit-alani-ve-hayalet-ucaklar",
+  "title": "Hayalet Uçaklar Radarda Nasıl Kuş Gibi Görünür?",
+  "topic": "Radar kesit alanı ve hayalet uçaklar",
+  "series": "Nasıl çalışır?",
+  "category": "Silahlar ve teknoloji",
+  "date": "2026-12-18",
+  "year": 1981,
+  "year_label": "1981: İlk F-117 uçuşu ve operasyonel gizlilik çağı",
+  "place": "Tonopah Test Sahası, Nevada",
+  "lat": 37.798,
+  "lon": -116.782,
+  "summary": "Devasa savaş uçaklarının radarda neredeyse tamamen kaybolmasını sağlayan temel unsur, dalgaları emen kaplamalar ve yönünü saptıran özel açılı geometrik tasarımlardır.",
+  "article": [
+    "Klasik radar sistemleri, gökyüzüne sürekli olarak radyo dalgaları göndererek çalışır. Bir hedefe çarpan bu dalgalar geri dönerek radar alıcısına ulaşır ve uçağın tam konumunu ele verir.",
+    "Bu çalışma mantığı, karanlık bir odada aynaya el feneri tutmaya benzer. Aynaya dik gelen ışık doğrudan kaynağına geri yansır ve nesneyi çok net biçimde görünür kılar.",
+    "Hayalet uçaklar ise bu mantığı kırmak için alışılagelmiş yuvarlak gövdeler yerine keskin açılı yüzeylerle tasarlanır. Bu özel şekil, radar dalgalarını tamamen yok etmek yerine dalgaların yönünü değiştirir.",
+    "Tıpkı eğik tutulan bir aynanın ışığı başka tarafa saptırması gibi, gelen radar dalgaları da kaynağına değil bambaşka yönlere doğru seker.",
+    "İlk operasyonel hayalet uçak olan F-117, bu açılı geometri tasarımından dolayı uçan bir piramidi andırıyordu. Uçağın gövdesi dalgaları hedeften uzağa saçacak şekilde planlanmıştı.",
+    "Gövdedeki açılı yüzeylerin yanı sıra kullanılan özel kaplamalar da kalan radar enerjisini emer. Sonuç olarak dev bir savaş uçağı, radar ekranında küçük bir kuş gibi görünerek tespit edilmekten kurtulur."
+  ],
+  "key_facts": [
+    "Klasik radarlar radyo dalgaları yayarak ve geri dönen yansımaları toplayarak uçakları tespit eder.",
+    "Hayalet uçakların keskin açılı yüzeyleri radar dalgalarını yok etmez, yönlerini saptırarak kaynağa dönmesini engeller.",
+    "İlk operasyonel hayalet uçak olan F-117, bu tasarım sebebiyle uçan bir piramide benzer.",
+    "Açılı geometrinin yanında uçak yüzeyindeki özel kaplama malzemeleri kalan radar enerjisini emerek görünürlüğü azaltır."
+  ],
+  "images": [
+    {
+      "src": "img/019-radar-kesit-alani-ve-hayalet-ucaklar/01.jpg",
+      "alt": "Radar kesit alanı ve hayalet uçaklar",
+      "caption": "Radar kesit alanı ve hayalet uçaklar: videodan kare"
+    },
+    {
+      "src": "img/019-radar-kesit-alani-ve-hayalet-ucaklar/02.jpg",
+      "alt": "Radar kesit alanı ve hayalet uçaklar",
+      "caption": "Radar kesit alanı ve hayalet uçaklar: videodan kare"
+    },
+    {
+      "src": "img/019-radar-kesit-alani-ve-hayalet-ucaklar/03.jpg",
+      "alt": "Radar kesit alanı ve hayalet uçaklar",
+      "caption": "Radar kesit alanı ve hayalet uçaklar: videodan kare"
+    }
+  ],
+  "youtube_id": "wus3V2lukho",
+  "instagram_url": "https://www.instagram.com/reel/DhGMlNwTRi0/",
+  "sources": [
+    {
+      "title": "Lockheed Martin - Stealth Technology",
+      "url": "https://www.lockheedmartin.com/en-us/news/features/history/stealth.html"
+    },
+    {
+      "title": "National Museum of the USAF",
+      "url": "https://www.nationalmuseum.af.mil/Visit/Museum-Exhibits/Fact-Sheets/Display/Article/198056/lockheed-f-117a-nighthawk/"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Hayalet uçakların keskin açılı yüzeylerinin temel görevi nedir?",
+      "options": [
+        "Uçağın maksimum hızını iki katına çıkarmak",
+        "Radar dalgalarını kaynağına geri dönmeyecek şekilde saptırmak",
+        "Uçağın motor sesini tamamen kesmek",
+        "Gözle görülmeyi engelleyen optik kamuflaj oluşturmak"
+      ],
+      "answer": 1,
+      "explain": "Açılı yüzeyler, gelen radar dalgalarını yok etmez; eğik bir ayna gibi dalganın kaynağına dönmesini engelleyip farklı yönlere sektirir."
+    },
+    {
+      "q": "Uçan bir piramide benzeyen ilk operasyonel hayalet uçak hangisidir?",
+      "options": [
+        "F-117",
+        "B-52",
+        "F-16",
+        "Spitfire"
+      ],
+      "answer": 0,
+      "explain": "İlk operasyonel hayalet uçak olan F-117, radar dalgalarını saptırmak için kullanılan açılı geometrisi yüzünden uçan bir piramide benzetilmektedir."
+    },
+    {
+      "q": "Hayalet uçaklarda geometrik açılara ek olarak radar dalgalarını zayıflatmak için ne kullanılır?",
+      "options": [
+        "Ayna kaplı paneller",
+        "Güneş enerjisi panelleri",
+        "Enerjiyi emen özel yüzey kaplamaları",
+        "Sürekli su püskürten nozullar"
+      ],
+      "answer": 2,
+      "explain": "Keskin açılı gövdenin yanı sıra yüzeydeki özel kaplamalar çarpan radar enerjisini emerek uçağın ekranda kaybolmasına yardımcı olur."
+    }
+  ],
+  "turk_tarihi": false
+}
