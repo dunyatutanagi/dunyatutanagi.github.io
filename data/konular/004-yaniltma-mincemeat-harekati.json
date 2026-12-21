@@ -1,0 +1,89 @@
+{
+  "id": "004-yaniltma-mincemeat-harekati",
+  "title": "Bir Ceset Koca Bir Orduyu Nasıl Kandırdı?",
+  "topic": "Yanıltma: Mincemeat Harekatı",
+  "series": "Bir taktik, bir dakika",
+  "category": "Taktik ve strateji",
+  "date": "2026-12-07",
+  "year": 1943,
+  "year_label": "1943: Mincemeat Harekâtı",
+  "place": "Sicilya, İtalya",
+  "lat": 37.599994,
+  "lon": 14.015356,
+  "summary": "1943 yılında İngiliz istihbaratı, Müttefiklerin Sicilya çıkarmasını gizlemek için bir cesede sahte belgeler yerleştirerek Alman ordusunu Yunanistan'a yönlendirmeyi başardı.",
+  "article": [
+    "İkinci Dünya Savaşı sırasında Müttefik kuvvetler Sicilya'ya çıkarma yapmaya hazırlanıyordu. Ancak Sicilya, coğrafi konumu gereği herkesin ve özellikle Mihver devletlerinin en çok tahmin edebileceği açık bir hedefti.",
+    "İngiliz istihbaratı, Alman savunmasını bölmek ve dikkati Sicilya'dan başka yöne çekmek için Mincemeat Harekâtı adını verdikleri sıra dışı bir aldatmaca planı hazırladı.",
+    "Plan kapsamında, hayatını kaybetmiş bir adama sahte bir subay kimliği verildi: Binbaşı William Martin. Cesedin üzerine, Müttefiklerin asıl hedefinin Yunanistan olduğunu belirten gizli ve sahte mektuplar yerleştirildi.",
+    "Hazırlanan ceset, gizlice İspanya kıyılarına bırakıldı. Tarafsız gibi görünen İspanya'da ele geçen bu mektupların kopyaları kısa bir süre sonra Alman istihbaratının eline ulaştı.",
+    "Yemi yutan Hitler, asıl saldırının Yunanistan'a yapılacağına inanarak bu bölgeye ek birlikler gönderdi. Bu hamle sonucunda Sicilya'daki Alman savunması beklenenden çok daha zayıf kaldı.",
+    "Sicilya çıkarması yine de 38 gün süren çetin çarpışmalara sahne oldu. Ancak Mincemeat Harekâtı sayesinde elde edilen stratejik sürpriz, harekâtın ilk günlerinde binlerce Müttefik askerinin hayatını kurtardı."
+  ],
+  "key_facts": [
+    "İngiliz istihbaratının hazırladığı yanıltma harekâtında sahte bir subay kimliği (Binbaşı William Martin) kullanıldı.",
+    "Cesedin üzerindeki sahte belgelerde asıl çıkarma hedefinin Yunanistan olduğu bilgisi yer aldı.",
+    "Belgeleri ele geçiren Hitler, Yunanistan'ı savunmak için Sicilya yerine oraya ek birlikler sevk etti.",
+    "Sicilya çıkarması 38 gün süren zorlu muharebelere sahne olsa da ilk günlerdeki zayıf savunma Müttefik kayıplarını azalttı."
+  ],
+  "images": [
+    {
+      "src": "img/004-yaniltma-mincemeat-harekati/01.jpg",
+      "alt": "Yanıltma: Mincemeat Harekatı",
+      "caption": "Yanıltma: Mincemeat Harekatı: videodan kare"
+    },
+    {
+      "src": "img/004-yaniltma-mincemeat-harekati/02.jpg",
+      "alt": "Yanıltma: Mincemeat Harekatı",
+      "caption": "Yanıltma: Mincemeat Harekatı: videodan kare"
+    },
+    {
+      "src": "img/004-yaniltma-mincemeat-harekati/03.jpg",
+      "alt": "Yanıltma: Mincemeat Harekatı",
+      "caption": "Yanıltma: Mincemeat Harekatı: videodan kare"
+    }
+  ],
+  "youtube_id": "QI2wmShcJCw",
+  "instagram_url": "https://www.instagram.com/reel/DhN8KOsO6xS/",
+  "sources": [
+    {
+      "title": "Britannica, 'Operation Mincemeat'",
+      "url": "https://www.britannica.com/event/Operation-Mincemeat"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Mincemeat Harekâtı'nda kullanılan sahte subay kimliği aşağıdakilerden hangisidir?",
+      "options": [
+        "Binbaşı William Martin",
+        "Yüzbaşı Antony Beevor",
+        "Albay Ben Macintyre",
+        "Teğmen Sicilya"
+      ],
+      "answer": 0,
+      "explain": "İngiliz istihbaratı, hayatını kaybetmiş adama sahte bir kimlik vererek üzerine 'Binbaşı William Martin' adını yazmıştır."
+    },
+    {
+      "q": "Cesedin üzerindeki sahte mektuplara göre Müttefiklerin asıl hedefi neresi olarak gösterilmiştir?",
+      "options": [
+        "Fransa",
+        "Yunanistan",
+        "Almanya",
+        "İspanya"
+      ],
+      "answer": 1,
+      "explain": "Sahte belgelerde Müttefik kuvvetlerinin asıl çıkarma hedefinin Yunanistan olduğu belirtilmiş ve Almanlar buna inandırılmıştır."
+    },
+    {
+      "q": "Yanıltma harekâtının ardından Sicilya'daki çarpışmalar kaç gün sürmüştür?",
+      "options": [
+        "15 gün",
+        "28 gün",
+        "38 gün",
+        "60 gün"
+      ],
+      "answer": 2,
+      "explain": "Aldatmaca sayesinde ilk günler daha az kayıpla geçilse de Sicilya'daki çarpışmalar otuz sekiz gün sürmüştür."
+    }
+  ],
+  "turk_tarihi": false
+}
