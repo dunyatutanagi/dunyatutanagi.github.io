@@ -1,0 +1,93 @@
+{
+  "id": "020-sarikamis-harek-ti-1914-1915",
+  "title": "Sarıkamış: Karda Kalan Kuşatma Planı",
+  "topic": "Sarıkamış Harekâtı (1914-1915)",
+  "series": "Tarihte bugün",
+  "category": "Muharebeler",
+  "date": "2026-12-22",
+  "year": 1914,
+  "year_label": "1914: Sarıkamış Harekâtı'nın Başlaması",
+  "place": "Sarıkamış, Kars",
+  "lat": 40.3292,
+  "lon": 42.5906,
+  "summary": "Aralık 1914'te Osmanlı kurmaylarının Rus ordusunu kuşatma amacıyla başlattığı Sarıkamış Harekâtı, ağır kış şartları ve yetersiz lojistik destek nedeniyle büyük bir felakete dönüştü. İkmal gemilerinin batırılması ve dondurucu soğuklar, ordunun hedefine ulaşamadan erimesine yol açtı.",
+  "article": [
+    "Aralık 1914'te Osmanlı kurmay heyeti, Rus birliklerini hazırlıksız yakalayıp kuşatmak amacıyla Kafkas Cephesi'nde süratli bir kış taarruzu tasarladı. Hedef, düşman kuvvetlerini çevirerek Sarıkamış üzerinden kesin bir darbeyle bölgedeki inisiyatifi ele geçirmekti.",
+    "Harekâtın en zayıf halkası baştan beri lojistik hazırlıklardı. Karadeniz üzerinden bölgedeki orduya kışlık giysi, erzak ve mühimmat getirmesi planlanan ikmal gemileri düşman tarafından batırılınca, askerler zorlu Kafkas kışına karşı korunmasız kaldı.",
+    "Doğa koşulları, kâğıt üzerinde çizilen tüm planları kısa sürede altüst etti. Eksi 30 dereceyi bulan dondurucu fırtına altında 3000 metreyi aşan zirvelere tırmanan birlikler, doğrudan düşmandan önce amansız soğuk ve tipiye karşı hayatta kalma savaşı verdi.",
+    "Ağır kış donanımından yoksun olan askerler, dağ geçitlerinde ve derin karda ilerlemekte zorlandı. Yetersiz beslenme, donma vakaları ve ulaşılamayan ikmal hatları nedeniyle ordu birlikleri planlanan toplanma noktalarına vaktinde varamadı.",
+    "Birliklerin büyük bir kısmı daha çatışma alanına tam olarak erişemeden tükendi. Sarıkamış Harekâtı, askerî stratejide sadece cesaret veya taktik kuşatmanın yeterli olmadığını, bir ordunun asıl kaderini lojistiğin belirlediğini tarihe kazıdı."
+  ],
+  "key_facts": [
+    "Harekât, Rus birliklerini çevirip kuşatmak amacıyla Aralık 1914'te başlatıldı.",
+    "Orduya kışlık giysi ve malzeme taşıyan Karadeniz ikmal gemileri batırıldı.",
+    "Askerler eksi 30 dereceye varan dondurucu fırtınada ve 3000 metrelik zirvelerde ilerlemeye çalıştı.",
+    "Yetersiz ikmal ve ağır donanım eksikliği birliklerin hedefe varamadan tükenmesine yol açtı.",
+    "Sarıkamış, askerî harekâtlarda lojistik hazırlığın önemini ortaya koyan en acı tecrübelerden biri oldu."
+  ],
+  "images": [
+    {
+      "src": "img/020-sarikamis-harek-ti-1914-1915/01.jpg",
+      "alt": "Sarıkamış Harekâtı (1914-1915)",
+      "caption": "Sarıkamış Harekâtı (1914-1915): videodan kare"
+    },
+    {
+      "src": "img/020-sarikamis-harek-ti-1914-1915/02.jpg",
+      "alt": "Sarıkamış Harekâtı (1914-1915)",
+      "caption": "Sarıkamış Harekâtı (1914-1915): videodan kare"
+    },
+    {
+      "src": "img/020-sarikamis-harek-ti-1914-1915/03.jpg",
+      "alt": "Sarıkamış Harekâtı (1914-1915)",
+      "caption": "Sarıkamış Harekâtı (1914-1915): videodan kare"
+    }
+  ],
+  "youtube_id": "zS9DLjr86Ig",
+  "instagram_url": "https://www.instagram.com/reel/DhQhL-hBYVj/",
+  "sources": [
+    {
+      "title": "TDV İslâm Ansiklopedisi: Sarıkamış Harekâtı",
+      "url": "https://islamansiklopedisi.org.tr/sarikamis-harekati"
+    },
+    {
+      "title": "Türk Tarih Kurumu Belleten: Sarıkamış Harekâtı ve Lojistik Hizmetler",
+      "url": "https://belleten.gov.tr/tam-metin/2153/tur"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Sarıkamış Harekâtı'nda orduya kışlık malzeme getirmesi beklenen ikmal gemileri nerede batırılmıştır?",
+      "options": [
+        "Akdeniz",
+        "Ege Denizi",
+        "Karadeniz",
+        "Marmara Denizi"
+      ],
+      "answer": 2,
+      "explain": "Orduya kışlık giysi ve lojistik malzeme taşıyan ikmal gemileri Karadeniz üzerinden seyrederken batırılmıştır."
+    },
+    {
+      "q": "Harekât sırasında askerlerin karşılaştığı dondurucu hava sıcaklığı kaç dereceleri bulmuştur?",
+      "options": [
+        "Eksi 10 derece",
+        "Eksi 30 derece",
+        "Sıfır derece",
+        "Eksi 5 derece"
+      ],
+      "answer": 1,
+      "explain": "Askerler 3000 metrelik dağ zirvelerinde eksi 30 dereceyi bulan fırtına ve dondurucu soğukla mücadele etmek zorunda kalmıştır."
+    },
+    {
+      "q": "Osmanlı kurmaylarının Sarıkamış Harekâtı'ndaki temel askerî stratejisi neydi?",
+      "options": [
+        "Hızlı bir kış taarruzuyla Rus birliklerini kuşatmak",
+        "Mevcut mevzilerde uzun süreli savunma savaşı yürütmek",
+        "Deniz yoluyla Kafkasya'ya çıkarma yapmak",
+        "Bölgedeki şehirleri doğrudan kuşatmadan geri çekilmek"
+      ],
+      "answer": 0,
+      "explain": "Plan, hızlı bir kış harekâtıyla Rus birliklerini çevirip kuşatarak kesin sonuç almayı amaçlıyordu."
+    }
+  ],
+  "turk_tarihi": true
+}
