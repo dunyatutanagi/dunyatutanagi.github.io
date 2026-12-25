@@ -1,0 +1,93 @@
+{
+  "id": "023-istanbul-un-fethi-2-bolum-karadan-yuruye",
+  "title": "Gemiler Karadan Nasıl Yürüdü?",
+  "topic": "İstanbul'un Fethi 2. bölüm: Karadan yürüyen gemiler ve son saldırı",
+  "series": "Çok bölümlü seri",
+  "category": "Muharebeler",
+  "date": "2026-12-25",
+  "year": 1453,
+  "year_label": "1453: İstanbul'un Fethi ve Haliç Hamlesi",
+  "place": "İstanbul (Haliç ve Çevresi)",
+  "lat": 41.0287,
+  "lon": 28.9739,
+  "summary": "Haliç'teki demir zinciri aşmak için karadan yürütülen Osmanlı donanması, Bizans savunmasını ikiye bölerek fethin yolunu açtı. 29 Mayıs 1453 sabahı yapılan son taarruzla bin yılı aşkın Doğu Roma İmparatorluğu sona erdi.",
+  "article": [
+    "İstanbul kuşatmasında kara surları ağır toplarla dövülürken, Haliç girişine gerilen devasa demir zincir Osmanlı donanmasının körfeze girmesini bütünüyle engelliyordu.",
+    "Fatih Sultan Mehmet, savunmayı deniz tarafından da baskı altına alabilmek için gemilerin karadan yürütülmesini emretti.",
+    "Yağlı kütükler üzerinde kaydırılan yetmiş iki parça gemi, bir gece içinde Haliç'in sularına indirildi.",
+    "Körfezde beliren filoyu gören Bizans kuvvetleri, zaten yetersiz olan savunma güçlerini bölmek ve Haliç surlarına da asker kaydırmak zorunda kaldı.",
+    "Elli üç gün boyunca devam eden yıpratma süreci, zayıflayan surlarda nihayet kapanması imkânsız gedikler açtı.",
+    "29 Mayıs 1453 şafağında başlayan genel taarruzla savunma yarıldı, şehre giriş sağlandı ve Doğu Roma İmparatorluğu tarihe karıştı."
+  ],
+  "key_facts": [
+    "Haliç girişini kapatan devasa demir zincir nedeniyle donanma içeriye doğrudan giremedi.",
+    "Yetmiş iki gemi yağlı kütükler üzerinden kaydırılarak bir gecede Haliç'e indirildi.",
+    "Haliç'e inen gemiler Bizans savunmasını ikiye bölünmeye zorladı.",
+    "53 gün süren kuşatma, 29 Mayıs 1453 sabahı yapılan genel taarruzla zaferle sonuçlandı."
+  ],
+  "images": [
+    {
+      "src": "img/023-istanbul-un-fethi-2-bolum-karadan-yuruye/01.jpg",
+      "alt": "İstanbul'un Fethi 2. bölüm: Karadan yürüyen gemiler ve son saldırı",
+      "caption": "İstanbul'un Fethi 2. bölüm: Karadan yürüyen gemiler ve son saldırı: videodan kare"
+    },
+    {
+      "src": "img/023-istanbul-un-fethi-2-bolum-karadan-yuruye/02.jpg",
+      "alt": "İstanbul'un Fethi 2. bölüm: Karadan yürüyen gemiler ve son saldırı",
+      "caption": "İstanbul'un Fethi 2. bölüm: Karadan yürüyen gemiler ve son saldırı: videodan kare"
+    },
+    {
+      "src": "img/023-istanbul-un-fethi-2-bolum-karadan-yuruye/03.jpg",
+      "alt": "İstanbul'un Fethi 2. bölüm: Karadan yürüyen gemiler ve son saldırı",
+      "caption": "İstanbul'un Fethi 2. bölüm: Karadan yürüyen gemiler ve son saldırı: videodan kare"
+    }
+  ],
+  "youtube_id": "bCg0taJrCLQ",
+  "instagram_url": "https://www.instagram.com/reel/DhYO6bdyCsk/",
+  "sources": [
+    {
+      "title": "TDV İslâm Ansiklopedisi: İstanbul (Fethin Gerçekleşmesi)",
+      "url": "https://islamansiklopedisi.org.tr/istanbul#1-tarih"
+    },
+    {
+      "title": "Britannica: Fall of Constantinople (1453)",
+      "url": "https://www.britannica.com/event/Fall-of-Constantinople-1453"
+    }
+  ],
+  "quiz": [
+    {
+      "q": "Osmanlı gemilerinin Haliç'e doğrudan denizden girememesinin ana sebebi neydi?",
+      "options": [
+        "Sığ sular ve bataklıklar",
+        "Haliç girişine gerilen devasa demir zincir",
+        "Rüzgârın ters yönden esmesi",
+        "Venedik donanmasının körfezi tamamen kapatması"
+      ],
+      "answer": 1,
+      "explain": "Körfezin ağzına gerilmiş olan devasa demir zincir, donanmanın Haliç'e girişini engelliyordu."
+    },
+    {
+      "q": "Karadan yürütülerek Haliç'e indirilen gemi sayısı kaçtır?",
+      "options": [
+        "30",
+        "53",
+        "72",
+        "100"
+      ],
+      "answer": 2,
+      "explain": "Metinde yağlı kütükler üzerinden bir gecede Haliç'e yetmiş iki geminin indirildiği belirtilir."
+    },
+    {
+      "q": "Kuşatma toplam kaç gün sürmüştür?",
+      "options": [
+        "29 gün",
+        "40 gün",
+        "53 gün",
+        "72 gün"
+      ],
+      "answer": 2,
+      "explain": "İstanbul'un fethi, surlarda açılan gediklerle 53 gün süren kuşatmanın ardından tamamlanmıştır."
+    }
+  ],
+  "turk_tarihi": true
+}
